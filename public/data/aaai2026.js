@@ -7,7 +7,7 @@ window.CONFERENCES["aaai2026"] = {
   "year": "2026",
   "mainSubject": {
     "headline": "From General-Purpose Foundation Models to Grounded Multimodal & Embodied Intelligence",
-    "summary": "Held in Singapore for its milestone 40th edition, AAAI 2026 saw a historic surge to 23,680 reviewed submissions and a razor-thin 17.6% acceptance rate. Across Computer Vision and Multimodal tracks, breakthroughs shifted decisively from passive visual recognition toward LLM-unlocked cross-modal alignment, reconstructive Vision-Language-Action robotics, cache-guided narrative video generation, and planet-scale geospatial and ecological imaging.",
+    "summary": "Held in Singapore for its milestone 40th edition, AAAI 2026 saw a historic surge to 23,680 reviewed submissions and a razor-thin 17.6% acceptance rate. Across Computer Vision and Multimodal tracks, breakthroughs shifted decisively from passive visual recognition toward **LLM-unlocked cross-modal alignment**, **reconstructive Vision-Language-Action robotics**, **cache-guided narrative video generation**, and **geospatial and ecological imaging**.",
     "tags": [
       "LLM-Enhanced Vision Encoders",
       "Reconstructive & Sparse VLA Robotics",
@@ -86,25 +86,25 @@ window.CONFERENCES["aaai2026"] = {
       "paperKey": "llm2clip",
       "award": "★ Outstanding Paper",
       "title": "LLM2CLIP: LLMs as Cross-Modal Vision Teachers",
-      "oneLiner": "Caption-contrastive fine-tuning unlocks Llama-3 as a drop-in CLIP text encoder, delivering double-digit retrieval gains across long captions and multilingual benchmarks."
+      "oneLiner": "**Caption-contrastive fine-tuning** unlocks **Llama-3** as a drop-in **CLIP text encoder**, delivering double-digit retrieval gains across long captions and multilingual benchmarks."
     },
     {
       "paperKey": "reconvla",
       "award": "★ Outstanding Paper",
       "title": "ReconVLA: Implicit Grounding for Robot Perception",
-      "oneLiner": "A diffusion transformer reconstructs target gaze regions from VLA visual tokens, sharpening robotic attention to achieve 3.95 Avg. Len on CALVIN ABC→D."
+      "oneLiner": "A **diffusion transformer** reconstructs target **gaze regions** from **VLA visual tokens**, sharpening robotic attention to achieve 3.95 Avg. Len on **CALVIN ABC→D**."
     },
     {
       "paperKey": "gram-slum",
       "award": "★ Social Impact Best Paper",
       "title": "GRAM: Cross-Continental Slum Mapping via MoE",
-      "oneLiner": "Region-aware Mixture-of-Experts with consensus-filtered test-time adaptation reaches 0.86 mIoU across unseen African cities without target-region labels."
+      "oneLiner": "**Region-aware Mixture-of-Experts** with **consensus-filtered test-time adaptation** reaches 0.86 **mIoU** across unseen African cities without target-region labels."
     },
     {
       "paperKey": "semanticvla",
       "award": "Oral Presentation",
       "title": "SemanticVLA: 2.7× Faster Semantic-Aligned Manipulation",
-      "oneLiner": "Dual visual token pruning and hierarchical fusion beat OpenVLA by +21.1% on LIBERO while cutting inference latency by 2.7× and training cost by 3.0×."
+      "oneLiner": "**Dual visual token pruning** and **hierarchical fusion** beat **OpenVLA** by +21.1% on **LIBERO** while cutting inference latency by 2.7× and training cost by 3.0×."
     }
   ],
   "takeaways": [
@@ -112,35 +112,35 @@ window.CONFERENCES["aaai2026"] = {
       "num": "01",
       "color": "blue",
       "title": "LLMs Now Upgrade Vision Backbones Directly",
-      "desc": "Rather than merely bolting CLIP onto an LLM, AAAI-26 showed that contrastively adapted LLMs (LLM2CLIP) and training-free thought-card retrieval (AStar) retroactively elevate visual encoders and small 7B multimodal reasoners beyond proprietary baselines."
+      "desc": "Rather than merely bolting **CLIP** onto an **LLM**, AAAI-26 showed that **contrastively adapted LLMs** (LLM2CLIP) and **thought-card retrieval** (AStar) retroactively elevate **visual encoders** and small 7B multimodal reasoners beyond proprietary baselines."
     },
     {
       "num": "02",
       "color": "emerald",
       "title": "Embodied VLAs Shift to Active Perception & Sparsity",
-      "desc": "Standard VLA policies suffer from scattered visual attention and heavy token bloat. Reconstructive gaze grounding (ReconVLA) and instruction-guided visual pruning (SemanticVLA) simultaneously raise manipulation precision and slash latency."
+      "desc": "Standard **VLA policies** suffer from scattered visual attention and heavy token bloat. **Reconstructive gaze grounding** (ReconVLA) and **instruction-guided visual pruning** (SemanticVLA) simultaneously raise manipulation precision and slash latency."
     },
     {
       "num": "03",
       "color": "amber",
       "title": "Video & 3D Generation Become Multi-Round & Unified",
-      "desc": "Single-shot synthesis is giving way to persistent, controllable world editors: cache-guided multi-shot diffusion (FilmWeaver), unified generation-and-understanding video models (OmniVDiff), and 3D-engine-like multi-round image editing (FFSE)."
+      "desc": "Single-shot synthesis is giving way to persistent, controllable world editors: **cache-guided multi-shot diffusion** (FilmWeaver), **unified generation-and-understanding video models** (OmniVDiff), and **multi-round image editing** (FFSE)."
     },
     {
       "num": "04",
       "color": "rose",
       "title": "Real-World Robustness Beats Clean Lab Assumptions",
-      "desc": "From rainy 3D Gaussian Splatting (REVR-GSNet) and sparse-frame 4D reconstruction (Sparse4DGS) to low-bit quantized video super-resolution (QuantVSR) and label-free satellite mapping (GRAM), AAAI-26 rewarded methods built for messy field conditions."
+      "desc": "From rainy **3D Gaussian Splatting** (REVR-GSNet) and **sparse-frame 4D reconstruction** (Sparse4DGS) to **low-bit quantized video super-resolution** (QuantVSR) and **label-free satellite mapping** (GRAM), AAAI-26 rewarded methods built for messy field conditions."
     }
   ],
   "fieldSummaries": {
-    "3d4d": "From clean, dense-view Gaussian Splatting that breaks under rain or sparse timestamps → to all-weather deraining 3DGS (REVR-GSNet) and texture-regularized sparse-frame 4D reconstruction (Sparse4DGS).",
-    "3dgen": "From drifting score-distillation 3D synthesis and single-pass 2D photo edits → to state-anchored text-to-3D distillation (AnchorDS) and persistent, 3D-engine-like multi-round scene editing (FFSE).",
-    "genvid": "From isolated single-shot video generators and task-siloed dense predictors → to cache-guided multi-shot narrative synthesis (FilmWeaver) and unified generation-and-understanding video diffusion (OmniVDiff).",
-    "vlm": "From 77-token CLIP text bottlenecks and costly test-time search or RL post-training → to caption-contrastive LLM vision teachers (LLM2CLIP) and training-free structured thought-card retrieval (AStar).",
-    "embodied": "From unfocused, token-bloated Vision-Language-Action policies → to implicit gaze-reconstructive visual grounding (ReconVLA) and instruction-guided dual-encoder token pruning (SemanticVLA).",
-    "classic": "From heavy FP32 video restorers and scarce manually labeled 3D indoor scans → to flicker-free low-bit quantized VSR (QuantVSR) and LLM-guided synthetic 3D instance segmentation (ASSIST-3D).",
-    "medical": "From region-locked satellite detectors and sparse manual ecological field surveys → to label-free cross-continental MoE slum mapping (GRAM) and uncertainty-aware planetary plant trait inference (PlantTraitNet)."
+    "3d4d": "From clean, dense-view **Gaussian Splatting** that breaks under rain or sparse timestamps → to **all-weather deraining 3DGS** (REVR-GSNet) and **texture-regularized sparse-frame 4D reconstruction** (Sparse4DGS).",
+    "3dgen": "From drifting **score-distillation 3D synthesis** and single-pass 2D photo edits → to **state-anchored text-to-3D distillation** (AnchorDS) and **multi-round scene editing** (FFSE).",
+    "genvid": "From isolated **single-shot video generators** and task-siloed dense predictors → to **cache-guided multi-shot narrative synthesis** (FilmWeaver) and **unified generation-and-understanding video diffusion** (OmniVDiff).",
+    "vlm": "From **77-token CLIP text bottlenecks** and costly **test-time search** or **RL post-training** → to **caption-contrastive LLM vision teachers** (LLM2CLIP) and **structured thought-card retrieval** (AStar).",
+    "embodied": "From unfocused, token-bloated **Vision-Language-Action policies** → to **implicit gaze-reconstructive visual grounding** (ReconVLA) and **instruction-guided dual-encoder token pruning** (SemanticVLA).",
+    "classic": "From heavy **FP32 video restorers** and scarce manually labeled 3D indoor scans → to **low-bit quantized VSR** (QuantVSR) and **LLM-guided synthetic 3D instance segmentation** (ASSIST-3D).",
+    "medical": "From region-locked **satellite detectors** and sparse manual ecological field surveys → to **cross-continental MoE slum mapping** (GRAM) and **uncertainty-aware plant trait inference** (PlantTraitNet)."
   },
   "papers": [
     {
@@ -164,7 +164,11 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2411.04997v6/arch_l2.png",
+        "https://arxiv.org/html/2411.04997v6/cases_l.png",
+        "https://arxiv.org/html/2411.04997v6/src/figs/radar_paper.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2411.04997",
         "pdf": "https://arxiv.org/pdf/2411.04997",
@@ -212,13 +216,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "77-Token CLIP & Raw LLM Embeddings",
-        "limitations": "Standard CLIP text encoders (such as OpenAI CLIP, EVA02, and SigLIP) are constrained by compact capacities, narrow English-centric vocabularies, and a rigid 77-token window that truncates dense visual descriptions. Naively swapping in a frozen autoregressive LLM like Llama-3 fails because next-token pretraining yields anisotropic, poorly separated sentence embeddings (only ~18.4% MS COCO caption retrieval accuracy) that cannot effectively supervise a visual encoder."
+        "limitations": "Standard **CLIP text encoders** (such as OpenAI CLIP, EVA02, and SigLIP) are constrained by compact capacities, narrow English-centric vocabularies, and a rigid **77-token window** that truncates dense visual descriptions. Naively swapping in a frozen **autoregressive LLM** like Llama-3 fails because **next-token pretraining** yields anisotropic, poorly separated sentence embeddings (only ~18.4% MS COCO caption retrieval accuracy) that cannot effectively supervise a visual encoder."
       },
       "achievedBreakthrough": {
         "tag": "Caption-Contrastive LLM Vision Teacher",
-        "mechanism": "LLM2CLIP first applies Caption-Contrastive (CC) fine-tuning in pure text space so an autoregressive LLM learns a sharply discriminative, linearly separable representation for long and multilingual captions. It then freezes the upgraded LLM as a cross-modal teacher and aligns an existing pretrained CLIP ViT backbone via a lightweight adapter, upgrading visual semantics without retraining from scratch.",
-        "comparedGains": "Transforms raw Llama-3-8B from ~18.4% MS COCO caption retrieval to SOTA text separability, delivering +12–14 pt average gains on short/long image-text retrieval (COCO, Flickr, ShareGPT4V, Urban1K, DOCCI) and cross-lingual XM-3600 over EVA02 and SigLIP-2 while strengthening downstream MLLM visual encoders."
-      }
+        "mechanism": "LLM2CLIP first applies **Caption-Contrastive (CC) fine-tuning** in pure text space so an **autoregressive LLM** learns a sharply discriminative, **linearly separable representation** for long and multilingual captions. It then freezes the upgraded LLM as a **cross-modal teacher** and aligns an existing pretrained **CLIP ViT backbone** via a lightweight adapter, upgrading visual semantics without retraining from scratch.",
+        "comparedGains": "Transforms raw Llama-3-8B from ~18.4% **MS COCO caption retrieval** to SOTA text separability, delivering +12–14 pt average gains on short/long image-text retrieval (COCO, Flickr, ShareGPT4V, Urban1K, DOCCI) and cross-lingual **XM-3600** over EVA02 and **SigLIP-2** while strengthening downstream MLLM visual encoders."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 2,
@@ -240,7 +245,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2502.02983v2/fig2.png",
+        "https://arxiv.org/html/2502.02983v2/fig3.png",
+        "https://arxiv.org/html/2502.02983v2/fig4.png",
+        "https://arxiv.org/html/2502.02983v2/fig7.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2502.02983",
         "pdf": "https://arxiv.org/pdf/2502.02983",
@@ -288,13 +298,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Heavy Test-Time Search & RL Tuning",
-        "limitations": "Existing multimodal reasoning frameworks either run expensive Monte Carlo Tree Search (MCTS) or beam search at inference time—multiplying latency and token budgets—or rely on large-scale RL post-training (such as R1-style fine-tuning) that demands massive curated trajectories and still struggles to transfer across domains. Smaller open-source MLLMs (2B–7B) consequently suffer from erratic, unstructured deduction on multi-step visual math and logic problems."
+        "limitations": "Existing multimodal reasoning frameworks either run expensive **Monte Carlo Tree Search (MCTS)** or **beam search** at inference time—multiplying latency and token budgets—or rely on large-scale **RL post-training** (such as R1-style fine-tuning) that demands massive curated trajectories and still struggles to transfer across domains. Smaller open-source **MLLMs** (2B–7B) consequently suffer from erratic, unstructured deduction on multi-step visual math and logic problems."
       },
       "achievedBreakthrough": {
         "tag": "Training-Free Structured Thought Cards",
-        "mechanism": "AStar runs offline MCTS over just 500 prior examples to distill high-level reasoning trajectories into a compact library of reusable 'thought cards.' At test time, it adaptively retrieves the most relevant thought cards to guide an MLLM's native visual perception step-by-step without updating a single weight or executing online tree search.",
-        "comparedGains": "With a 7B backbone, reaches 53.9% on MathVerse (beating GPT-4o's 50.2% and topping R1-VL-7B by +13.9%) and 32.7% on MathVision (vs. GPT-4o's 30.4%, +10.0% on logical reasoning), while AStar + Qwen2-VL-2B outperforms native 7B and 40B baselines with zero post-training."
-      }
+        "mechanism": "AStar runs **offline MCTS** over just 500 prior examples to distill high-level **reasoning trajectories** into a compact library of reusable '**thought cards**.' At test time, it adaptively retrieves the most relevant **thought cards** to guide an **MLLM**'s native visual perception step-by-step without updating a single weight or executing online tree search.",
+        "comparedGains": "With a 7B backbone, reaches 53.9% on **MathVerse** (beating GPT-4o's 50.2% and topping **R1-VL-7B** by +13.9%) and 32.7% on **MathVision** (vs. GPT-4o's 30.4%, +10.0% on logical reasoning), while AStar + Qwen2-VL-2B outperforms native 7B and 40B baselines with zero post-training."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 3,
@@ -317,7 +328,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2508.10333v1/image/comparison.jpg",
+        "https://arxiv.org/html/2508.10333v1/image/arch.jpg",
+        "https://arxiv.org/html/2508.10333v1/image/calvin_real_attention_compare.png",
+        "https://arxiv.org/html/2508.10333v1/image/real_world_arxiv.jpg"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2508.10333",
         "pdf": "https://arxiv.org/pdf/2508.10333",
@@ -365,13 +381,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Unfocused Autoregressive VLA Policies",
-        "limitations": "Standard Vision-Language-Action (VLA) models map full-scene RGB tokens directly to robot actions using only sparse action-prediction supervision. Without explicit perceptual grounding, their visual attention drifts across background clutter and distractors rather than locking onto the manipulated object, causing brittle grasps and compounding failures on long-horizon tabletop tasks."
+        "limitations": "Standard **Vision-Language-Action (VLA)** models map full-scene **RGB tokens** directly to robot actions using only sparse **action-prediction supervision**. Without explicit **perceptual grounding**, their visual attention drifts across background clutter and distractors rather than locking onto the manipulated object, causing brittle grasps and compounding failures on long-horizon tabletop tasks."
       },
       "achievedBreakthrough": {
         "tag": "Implicit Gaze-Reconstructive VLA Grounding",
-        "mechanism": "ReconVLA attaches a diffusion transformer (DiT) reconstruction head that reconstructs fine-grained target 'gaze regions' directly from the VLA's internal visual tokens. By forcing visual representations to encode the exact geometry and appearance of the interaction zone—backed by a 100k-trajectory / 2M-sample pretraining corpus—the policy learns focused, clutter-resistant perception implicitly.",
-        "comparedGains": "Reaches 3.95 Average Sequence Length on CALVIN ABC→D (95.6% on 1/5 and 64.1% on 5/5 sequential subtasks) and high LIBERO success rates (95.6% Spatial, 87.6% Object, 76.9% Goal, 69.3% Long), substantially outperforming standard 7B VLA baselines."
-      }
+        "mechanism": "ReconVLA attaches a **diffusion transformer (DiT)** reconstruction head that reconstructs fine-grained target '**gaze regions**' directly from the VLA's internal **visual tokens**. By forcing visual representations to encode the exact geometry and appearance of the interaction zone—backed by a 100k-trajectory / 2M-sample **pretraining corpus**—the policy learns focused, clutter-resistant perception implicitly.",
+        "comparedGains": "Reaches 3.95 Average Sequence Length on **CALVIN ABC→D** (95.6% on 1/5 and 64.1% on 5/5 sequential subtasks) and high **LIBERO** success rates (95.6% Spatial, 87.6% Object, 76.9% Goal, 69.3% Long), substantially outperforming standard **7B VLA** baselines."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 4,
@@ -393,7 +410,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.10518v1/figures/intro5.png",
+        "https://arxiv.org/html/2511.10518v1/figures/framework6.1.png",
+        "https://arxiv.org/html/2511.10518v1/figures/detail3.png",
+        "https://arxiv.org/html/2511.10518v1/figures/vis1.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.10518",
         "pdf": "https://arxiv.org/pdf/2511.10518",
@@ -441,13 +463,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Dense Unpruned Dual-Encoder VLAs",
-        "limitations": "Modern dual-encoder VLA architectures (such as OpenVLA combining SigLIP and DINOv2) feed hundreds of dense image patch tokens into the language-action backbone on every control step. Because most tokens encode static background clutter irrelevant to the instruction, these models suffer from severe quadratic attention bloat, sluggish control frequencies, and diluted cross-modal alignment."
+        "limitations": "Modern **dual-encoder VLA** architectures (such as OpenVLA combining **SigLIP** and **DINOv2**) feed hundreds of dense image patch tokens into the language-action backbone on every control step. Because most tokens encode static background clutter irrelevant to the instruction, these models suffer from severe **quadratic attention** bloat, sluggish control frequencies, and diluted cross-modal alignment."
       },
       "achievedBreakthrough": {
         "tag": "Instruction-Guided Dual Visual Sparsification",
-        "mechanism": "SemanticVLA introduces a Semantic-guided Dual Visual Pruner (Instruction-driven Pruner for SigLIP and Spatial-aggregation Pruner for DINOv2) that discards redundant background patches using the language command itself. A Semantic-complementary Hierarchical Fuser (SH-Fuser) and Semantic-conditioned Action Coupler (SA-Coupler) then merge sparse semantic and geometric cues directly into action decoding.",
-        "comparedGains": "Beats OpenVLA by +21.1% in task success rate on the LIBERO manipulation benchmark while slashing inference latency by 2.7× and cutting training cost by 3.0×."
-      }
+        "mechanism": "SemanticVLA introduces a **Semantic-guided Dual Visual Pruner** (**Instruction-driven Pruner** for SigLIP and **Spatial-aggregation Pruner** for DINOv2) that discards redundant background patches using the language command itself. A **Semantic-complementary Hierarchical Fuser (SH-Fuser)** and **Semantic-conditioned Action Coupler (SA-Coupler)** then merge sparse semantic and geometric cues directly into action decoding.",
+        "comparedGains": "Beats **OpenVLA** by +21.1% in task success rate on the **LIBERO** manipulation benchmark while slashing inference latency by 2.7× and cutting training cost by 3.0×."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 5,
@@ -470,7 +493,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.10300v1/png/Figure_experts_ppt_v7.png",
+        "https://arxiv.org/html/2511.10300v1/png/label_example.png",
+        "https://arxiv.org/html/2511.10300v1/png/slum_moe_v2.png",
+        "https://arxiv.org/html/2511.10300v1/png/Figure_Jaccard_matrix_v2.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.10300",
         "pdf": "https://arxiv.org/pdf/2511.10300",
@@ -518,13 +546,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Single-Region Supervised Satellite Detectors",
-        "limitations": "Conventional satellite segmentation models trained on one city or region collapse when deployed on unseen continents because informal settlements vary drastically in roof materials, street geometry, and density. Standard unsupervised test-time adaptation (TTA) methods further degrade on overhead imagery when noisy, overconfident pseudo-labels reinforce regional domain bias."
+        "limitations": "Conventional **satellite segmentation models** trained on one city or region collapse when deployed on unseen continents because informal settlements vary drastically in roof materials, street geometry, and density. Standard unsupervised **test-time adaptation (TTA)** methods further degrade on overhead imagery when noisy, overconfident **pseudo-labels** reinforce **regional domain bias**."
       },
       "achievedBreakthrough": {
         "tag": "Region-Aware MoE & Consensus TTA",
-        "mechanism": "GRAM (Generalized Region-Aware Mixture-of-Experts) trains a shared universal slum encoder alongside region-specialized MoE branches across a million-scale dataset spanning 12 cities on 4 continents. At deployment in an unlabeled target city, it filters test-time pseudo-labels by cross-expert prediction consensus, enabling safe self-adaptation without any local annotations.",
-        "comparedGains": "Achieves 0.86 overall mIoU across unseen African target cities with zero target labels, boosting temporal mIoU/mF1 to 0.842/0.904 in Dar es Salaam (vs. 0.679/0.741), 0.862/0.899 in Kampala (vs. 0.710/0.676), and 0.909/0.945 in Maputo (vs. 0.800/0.851)."
-      }
+        "mechanism": "GRAM (**Generalized Region-Aware Mixture-of-Experts**) trains a shared **universal slum encoder** alongside **region-specialized MoE branches** across a million-scale dataset spanning 12 cities on 4 continents. At deployment in an unlabeled target city, it filters test-time **pseudo-labels** by **cross-expert prediction consensus**, enabling safe self-adaptation without any local annotations.",
+        "comparedGains": "Achieves 0.86 overall **mIoU** across unseen African target cities with zero target labels, boosting temporal **mIoU/mF1** to 0.842/0.904 in Dar es Salaam (vs. 0.679/0.741), 0.862/0.899 in Kampala (vs. 0.710/0.676), and 0.909/0.945 in Maputo (vs. 0.800/0.851)."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 6,
@@ -546,7 +575,10 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.06943v3/planttraitnet_arch.png",
+        "https://arxiv.org/html/2511.06943v3/sec/appendix_image/fig/trait_distributions.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.06943",
         "pdf": "https://arxiv.org/pdf/2511.06943",
@@ -594,13 +626,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Sparse Surveys & Uncalibrated Interpolation",
-        "limitations": "Global ecological trait maps historically relied on labor-intensive field measurements or species-mean lookups extrapolated via climate covariates, leaving massive geographic blind spots and negative correlation with ground-truth vegetation plots for traits like plant height. Directly training vision models on citizen-science photos without depth or uncertainty modeling fails because crowdsourced snapshots vary wildly in camera distance, occlusion, and framing noise."
+        "limitations": "Global **ecological trait maps** historically relied on labor-intensive field measurements or **species-mean lookups** extrapolated via **climate covariates**, leaving massive geographic blind spots and negative correlation with ground-truth vegetation plots for traits like plant height. Directly training vision models on citizen-science photos without depth or **uncertainty modeling** fails because crowdsourced snapshots vary wildly in camera distance, occlusion, and framing noise."
       },
       "achievedBreakthrough": {
         "tag": "Uncertainty-Aware Multimodal Trait Inference",
-        "mechanism": "PlantTraitNet fuses a DINOv2 visual backbone with monocular depth estimation and geospatial-climate embeddings (Climplicit) under weak supervision from the TRY trait database across 50M+ citizen-science photos. Its uncertainty-aware regression head jointly predicts trait medians and standard deviations to automatically down-weight noisy crowdsourced observations.",
-        "comparedGains": "Validated at 1° global resolution against independent sPlotOpen vegetation surveys, achieving R² = 0.34 for Leaf Area, 0.27 for Specific Leaf Area (vs. 0.02–0.18 prior baselines), and 0.18 for Plant Height (overturning negative R² of -0.32 to -0.61 in prior global products)."
-      }
+        "mechanism": "PlantTraitNet fuses a **DINOv2** visual backbone with **monocular depth estimation** and **geospatial-climate embeddings (Climplicit)** under **weak supervision** from the TRY trait database across 50M+ citizen-science photos. Its **uncertainty-aware regression head** jointly predicts trait medians and standard deviations to automatically down-weight noisy crowdsourced observations.",
+        "comparedGains": "Validated at 1° global resolution against independent **sPlotOpen** vegetation surveys, achieving R² = 0.34 for **Leaf Area**, 0.27 for **Specific Leaf Area** (vs. 0.02–0.18 prior baselines), and 0.18 for Plant Height (overturning negative R² of -0.32 to -0.61 in prior global products)."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 7,
@@ -622,7 +655,11 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.06734v1/rain_character11.png",
+        "https://arxiv.org/html/2511.06734v1/fig_pipeline.png",
+        "https://arxiv.org/html/2511.06734v1/pipline.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.06734",
         "pdf": "https://arxiv.org/pdf/2511.06734",
@@ -670,13 +707,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Two-Stage 2D Deraining + Clean 3DGS",
-        "limitations": "Standard 3D Gaussian Splatting assumes clear, consistently lit multi-view captures and bakes rain streaks into floating 3D artifacts. Attempting to preprocess each view independently with 2D single-image deraining breaks multi-view geometric consistency, leaves viewpoint-dependent rain heterogeneity unresolved, and ignores severe overcast cloud-induced brightness drops."
+        "limitations": "Standard **3D Gaussian Splatting** assumes clear, consistently lit multi-view captures and bakes rain streaks into floating 3D artifacts. Attempting to preprocess each view independently with **2D single-image deraining** breaks **multi-view geometric consistency**, leaves viewpoint-dependent **rain heterogeneity** unresolved, and ignores severe overcast cloud-induced brightness drops."
       },
       "achievedBreakthrough": {
         "tag": "Alternating Brightness-Tuned 3DGS Deraining",
-        "mechanism": "Alongside the OmniRain3D benchmark capturing perspective-dependent rain and dim overcast lighting, REVR-GSNet couples recursive brightness enhancement, 3D Gaussian primitive refinement, and GS-guided rain elimination in an alternating optimization loop. Exploiting 3D multi-view consistency lets the Gaussians reject transient rain streaks while recovering natural scene illumination.",
-        "comparedGains": "Selected for AAAI 2026 Oral; delivers state-of-the-art novel-view synthesis quality and visibility restoration across both synthetic OmniRain3D and real-world rainy multi-view captures, outperforming cascaded 2D-deraining + 3DGS baselines."
-      }
+        "mechanism": "Alongside the **OmniRain3D** benchmark capturing perspective-dependent rain and dim overcast lighting, REVR-GSNet couples **recursive brightness enhancement**, **3D Gaussian primitive refinement**, and **GS-guided rain elimination** in an **alternating optimization** loop. Exploiting 3D multi-view consistency lets the Gaussians reject transient rain streaks while recovering natural scene illumination.",
+        "comparedGains": "Selected for AAAI 2026 Oral; delivers state-of-the-art **novel-view synthesis** quality and visibility restoration across both synthetic **OmniRain3D** and real-world rainy multi-view captures, outperforming cascaded **2D-deraining + 3DGS** baselines."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 8,
@@ -698,7 +736,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.07122v1/TitleDisplay.png",
+        "https://arxiv.org/html/2511.07122v1/MajorPipeline.png",
+        "https://arxiv.org/html/2511.07122v1/VisTexture.png",
+        "https://arxiv.org/html/2511.07122v1/l1_pcc_loss.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.07122",
         "pdf": "https://arxiv.org/pdf/2511.07122",
@@ -746,13 +789,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Dense-Frame 4D Gaussian Splatting",
-        "limitations": "Existing 4D Gaussian Splatting pipelines rely on dense, high-frame-rate multi-view or monocular videos to supervise spatio-temporal Gaussian deformations. When given only a sparse set of timestamps, unconstrained deformation fields severely overfit the observed frames—causing canonical geometry to drift, stretch, and tear apart at interpolated timestamps and novel viewpoints."
+        "limitations": "Existing **4D Gaussian Splatting** pipelines rely on dense, high-frame-rate multi-view or monocular videos to supervise **spatio-temporal Gaussian deformations**. When given only a sparse set of timestamps, unconstrained **deformation fields** severely overfit the observed frames—causing **canonical geometry** to drift, stretch, and tear apart at interpolated timestamps and novel viewpoints."
       },
       "achievedBreakthrough": {
         "tag": "Texture-Regularized Sparse-Frame 4DGS",
-        "mechanism": "Sparse4DGS stabilizes canonical 3D Gaussian optimization to form a reliable geometric anchor and introduces texture-aware deformation regularization that constrains temporal Gaussian trajectories using local appearance cues. This prevents under-constrained motion drift and enforces physically coherent interpolation between sparse timestamps.",
-        "comparedGains": "Substantially improves novel-view and novel-timestamp rendering quality (PSNR, SSIM, LPIPS) over dense-frame 4DGS baselines under severe temporal sparsity on dynamic scene benchmarks."
-      }
+        "mechanism": "Sparse4DGS stabilizes **canonical 3D Gaussian optimization** to form a reliable geometric anchor and introduces **texture-aware deformation regularization** that constrains **temporal Gaussian trajectories** using local appearance cues. This prevents under-constrained motion drift and enforces physically coherent interpolation between sparse timestamps.",
+        "comparedGains": "Substantially improves **novel-view** and **novel-timestamp rendering** quality (PSNR, SSIM, LPIPS) over dense-frame **4DGS** baselines under severe temporal sparsity on dynamic scene benchmarks."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 9,
@@ -774,7 +818,11 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.11692v1/fig-methodv3.png",
+        "https://arxiv.org/html/2511.11692v1/fig-src-est.png",
+        "https://arxiv.org/html/2511.11692v1/fig2-2-comp-sd21.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.11692",
         "pdf": "https://arxiv.org/pdf/2511.11692",
@@ -822,13 +870,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Static-Source Score Distillation (SDS/VSD)",
-        "limitations": "Optimization-based text-to-3D methods built on Score Distillation Sampling (SDS) and variational distillation implicitly treat the rendered 3D distribution as a static noise-perturbed source while the 3D asset continuously changes. This distribution mismatch produces unstable gradients, over-smoothed textures, oversaturated colors, and multi-face Janus artifacts across viewpoints."
+        "limitations": "Optimization-based text-to-3D methods built on **Score Distillation Sampling (SDS)** and **variational distillation** implicitly treat the rendered 3D distribution as a static noise-perturbed source while the 3D asset continuously changes. This **distribution mismatch** produces unstable gradients, over-smoothed textures, oversaturated colors, and **multi-face Janus artifacts** across viewpoints."
       },
       "achievedBreakthrough": {
         "tag": "State-Anchored Dynamic Source Distillation",
-        "mechanism": "AnchorDS reformulates text-to-3D distillation as transporting a dynamically evolving source distribution toward a text-conditioned target using state-anchored guidance in dual-conditioned latent spaces. By explicitly anchoring each gradient step to the current 3D state, it stabilizes optimization trajectories across both 3DGS and NeRF representations with minimal overhead.",
-        "comparedGains": "Eliminates semantic over-smoothing and reduces Janus multi-face artifacts across both 3DGS and NeRF backbones, outperforming SDS and variational score distillation baselines in prompt alignment and human preference with lightweight compute overhead."
-      }
+        "mechanism": "AnchorDS reformulates text-to-3D distillation as transporting a **dynamically evolving source distribution** toward a text-conditioned target using **state-anchored guidance** in **dual-conditioned latent spaces**. By explicitly anchoring each gradient step to the current 3D state, it stabilizes optimization trajectories across both **3DGS** and **NeRF** representations with minimal overhead.",
+        "comparedGains": "Eliminates semantic over-smoothing and reduces **Janus multi-face artifacts** across both 3DGS and NeRF backbones, outperforming **SDS** and **variational score distillation** baselines in prompt alignment and human preference with lightweight compute overhead."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 10,
@@ -898,13 +947,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Single-Round 2D Instruction Photo Editors",
-        "limitations": "Instruction-based 2D image editors and single-pass 3D-aware editors treat every edit as an isolated generation step without persistent 3D object state. When users attempt sequential edits—moving, rotating, and rescaling objects across multiple rounds—object identity drifts, occluded backgrounds smear, and cast shadows or reflections become physically inconsistent."
+        "limitations": "**Instruction-based 2D image editors** and **single-pass 3D-aware editors** treat every edit as an isolated generation step without **persistent 3D object state**. When users attempt sequential edits—moving, rotating, and rescaling objects across multiple rounds—object identity drifts, occluded backgrounds smear, and cast shadows or reflections become physically inconsistent."
       },
       "achievedBreakthrough": {
         "tag": "Persistent Multi-Round 3D Scene Editor",
-        "mechanism": "Free-Form Scene Editor (FFSE) introduces a 3D-aware autoregressive editing framework that maintains persistent object geometry and identity across iterative 3D translation, rotation, and scaling rounds on real photographs. At each round, it jointly inpaints newly exposed background regions and harmonizes cast shadows and lighting like an interactive 3D engine.",
-        "comparedGains": "Outperforms prior 3D-aware and instruction-based image editors across both single-round and multi-round benchmarks on 3DIT bounding-box transformation accuracy, global background preservation, and CLIP semantic alignment."
-      }
+        "mechanism": "Free-Form Scene Editor (FFSE) introduces a **3D-aware autoregressive editing** framework that maintains **persistent object geometry** and identity across iterative **3D translation, rotation, and scaling** rounds on real photographs. At each round, it jointly inpaints newly exposed background regions and harmonizes **cast shadows and lighting** like an interactive 3D engine.",
+        "comparedGains": "Outperforms prior 3D-aware and instruction-based image editors across both single-round and multi-round benchmarks on **3DIT** bounding-box transformation accuracy, global background preservation, and **CLIP** semantic alignment."
+      },
+      "hasOriginalFigure": false
     },
     {
       "id": 11,
@@ -926,7 +976,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2512.11274v1/intro.png",
+        "https://arxiv.org/html/2512.11274v1/pipeline.png",
+        "https://arxiv.org/html/2512.11274v1/method.png",
+        "https://arxiv.org/html/2512.11274v1/application2.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2512.11274",
         "pdf": "https://arxiv.org/pdf/2512.11274",
@@ -974,13 +1029,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Single-Shot & Stateless Autoregressive Video",
-        "limitations": "Standard text-to-video diffusion models and naive clip-by-clip autoregressive generators lack structured long-range memory across camera cuts. Whenever a narrative script transitions to a new shot, characters abruptly change faces or outfits, environments lose spatial continuity, and attempts to condition solely on recent frames fail to separate global identity from local motion."
+        "limitations": "Standard **text-to-video diffusion** models and naive **clip-by-clip autoregressive generators** lack structured **long-range memory** across camera cuts. Whenever a narrative script transitions to a new shot, characters abruptly change faces or outfits, environments lose spatial continuity, and attempts to condition solely on recent frames fail to separate global identity from local motion."
       },
       "achievedBreakthrough": {
         "tag": "Dual-Cache Multi-Shot Autoregressive Diffusion",
-        "mechanism": "FilmWeaver equips autoregressive video diffusion with a dual-level cache: a persistent shot memory bank that stores cross-cut character and environment identity tokens, and a short-range temporal memory that preserves smooth intra-shot motion. Each new shot denoises conditioned on both caches, weaving coherent multi-shot narratives across cuts.",
-        "comparedGains": "Substantially improves cross-shot character identity preservation, environment consistency, and multi-shot narrative prompt adherence over open-shot and single-clip autoregressive video diffusion baselines."
-      }
+        "mechanism": "FilmWeaver equips **autoregressive video diffusion** with a **dual-level cache**: a persistent **shot memory bank** that stores cross-cut character and environment identity tokens, and a short-range **temporal memory** that preserves smooth intra-shot motion. Each new shot denoises conditioned on both caches, weaving coherent **multi-shot narratives** across cuts.",
+        "comparedGains": "Substantially improves **cross-shot character identity** preservation, environment consistency, and **multi-shot narrative** prompt adherence over open-shot and **single-clip autoregressive video diffusion** baselines."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 12,
@@ -1002,7 +1058,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2504.10825v2/fig/fig1_teaser3.png",
+        "https://arxiv.org/html/2504.10825v2/fig/fig2_method5.png",
+        "https://arxiv.org/html/2504.10825v2/appendix_comp_condgen_text+depth2_low_.png",
+        "https://arxiv.org/html/2504.10825v2/appendix_comp_understanding_depth_2.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2504.10825",
         "pdf": "https://arxiv.org/pdf/2504.10825",
@@ -1050,13 +1111,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Task-Siloed Video Generators & Predictors",
-        "limitations": "Video synthesis models, ControlNet-style conditional video adapters, and dense video understanding estimators (depth, edge, segmentation) are traditionally trained as separate, unidirectional architectures with modality-specific encoders. Maintaining distinct backbones prevents cross-task synergy and forces rigid, one-way conditioning pipelines."
+        "limitations": "**Video synthesis models**, **ControlNet-style conditional video adapters**, and **dense video understanding estimators** (depth, edge, segmentation) are traditionally trained as separate, unidirectional architectures with **modality-specific encoders**. Maintaining distinct backbones prevents cross-task synergy and forces rigid, one-way conditioning pipelines."
       },
       "achievedBreakthrough": {
         "tag": "Unified RGB-Space Omni Video Diffusion",
-        "mechanism": "OmniVDiff maps RGB video and dense auxiliary modalities (depth, canny edges, segmentation) into a single shared RGB color space and learns their joint spatio-temporal distribution with one unified DiT. An adaptive modality control mechanism dynamically toggles any modality between clean conditioning input and noisy generation target at inference.",
-        "comparedGains": "Unifies text-to-video generation, multi-condition controllable synthesis, and dense video understanding inside a single diffusion backbone, matching or surpassing specialized single-task controllable video models."
-      }
+        "mechanism": "OmniVDiff maps RGB video and **dense auxiliary modalities** (depth, canny edges, segmentation) into a single shared **RGB color space** and learns their **joint spatio-temporal distribution** with one unified **DiT**. An **adaptive modality control** mechanism dynamically toggles any modality between clean conditioning input and noisy generation target at inference.",
+        "comparedGains": "Unifies **text-to-video generation**, **multi-condition controllable synthesis**, and **dense video understanding** inside a single diffusion backbone, matching or surpassing specialized single-task controllable video models."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 13,
@@ -1078,7 +1140,12 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2508.04485v2/figs/pairs/SPMCS_nyvtg/lr.png",
+        "https://arxiv.org/html/2508.04485v2/figs/pairs/SPMCS_nyvtg/fp.png",
+        "https://arxiv.org/html/2508.04485v2/figs/pairs/SPMCS_nyvtg/svdquant.png",
+        "https://arxiv.org/html/2508.04485v2/figs/pairs/SPMCS_nyvtg/ours_4bit.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2508.04485",
         "pdf": "https://arxiv.org/pdf/2508.04485",
@@ -1126,13 +1193,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "FP32 VSR & Static Image PTQ",
-        "limitations": "Real-world Video Super-Resolution (VSR) networks require heavy FP32 memory and compute that block edge deployment. Applying standard static Post-Training Quantization (PTQ) designed for 2D images collapses under extreme spatio-temporal activation variance across restoration layers and motion boundaries, introducing severe temporal flickering and blurred high-frequency textures."
+        "limitations": "Real-world **Video Super-Resolution (VSR)** networks require heavy **FP32** memory and compute that block edge deployment. Applying standard static **Post-Training Quantization (PTQ)** designed for 2D images collapses under extreme **spatio-temporal activation variance** across restoration layers and motion boundaries, introducing severe temporal flickering and blurred high-frequency textures."
       },
       "achievedBreakthrough": {
         "tag": "Spatio-Temporal Complexity-Aware Low-Bit PTQ",
-        "mechanism": "QuantVSR pioneers low-bit PTQ tailored to real-world VSR via a Spatio-Temporal Complexity-Aware (STCA) calibration and quantization scheme. By measuring spatial texture detail and inter-frame motion complexity to balance activation ranges, it compresses weights and activations to low bit-widths without expensive full-model retraining.",
-        "comparedGains": "Preserves near-FP32 perceptual and temporal fidelity across IQA (PSNR, SSIM, LPIPS, DISTS, CLIP-IQA, MUSIQ, MANIQA) and VQA (DOVER, E*_warp) benchmarks under aggressive low-bit compression while eliminating retraining overhead."
-      }
+        "mechanism": "QuantVSR pioneers **low-bit PTQ** tailored to real-world **VSR** via a **Spatio-Temporal Complexity-Aware (STCA)** calibration and quantization scheme. By measuring **spatial texture detail** and **inter-frame motion complexity** to balance activation ranges, it compresses weights and activations to low bit-widths without expensive full-model retraining.",
+        "comparedGains": "Preserves near-FP32 perceptual and temporal fidelity across **IQA** (PSNR, SSIM, LPIPS, DISTS, CLIP-IQA, MUSIQ, MANIQA) and **VQA** (**DOVER**, E*_warp) benchmarks under aggressive low-bit compression while eliminating retraining overhead."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 14,
@@ -1154,7 +1222,10 @@ window.CONFERENCES["aaai2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2512.09364v1/intro.png",
+        "https://arxiv.org/html/2512.09364v1/exp_fig.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2512.09364",
         "pdf": "https://arxiv.org/pdf/2512.09364",
@@ -1202,13 +1273,14 @@ window.CONFERENCES["aaai2026"] = {
       ],
       "priorParadigm": {
         "tag": "Scarce Real Scans & Heuristic Synthetic Scenes",
-        "limitations": "Class-agnostic 3D instance segmentation models struggle to generalize to unseen object categories because manually annotating real-world 3D indoor point clouds is prohibitively slow and closed-vocabulary. Existing synthetic 3D scene generators rely on random or rigid rule-based object placement and clean mesh sampling, leaving a wide layout and sensor-noise sim-to-real gap."
+        "limitations": "**Class-agnostic 3D instance segmentation** models struggle to generalize to unseen object categories because manually annotating real-world **3D indoor point clouds** is prohibitively slow and closed-vocabulary. Existing **synthetic 3D scene generators** rely on random or rigid rule-based object placement and clean mesh sampling, leaving a wide layout and sensor-noise **sim-to-real gap**."
       },
       "achievedBreakthrough": {
         "tag": "LLM-Guided RGB-D Synthetic 3D Scenes",
-        "mechanism": "ASSIST-3D combines heterogeneous 3D CAD object selection with LLM-guided spatial reasoning and depth-first layout search (DFS) to generate physically plausible, collision-free indoor rooms. It then renders and fuses multi-view virtual RGB-D scans to replicate real depth-sensor occlusions and noise while yielding exact, automatic instance masks.",
-        "comparedGains": "Significantly boosts zero-shot and cross-dataset class-agnostic 3D instance segmentation AP across indoor benchmarks by scaling geometrically realistic, sensor-faithful synthetic 3D training scenes."
-      }
+        "mechanism": "ASSIST-3D combines **heterogeneous 3D CAD** object selection with **LLM-guided spatial reasoning** and **depth-first layout search (DFS)** to generate physically plausible, collision-free indoor rooms. It then renders and fuses **multi-view virtual RGB-D scans** to replicate real depth-sensor occlusions and noise while yielding exact, automatic **instance masks**.",
+        "comparedGains": "Significantly boosts zero-shot and cross-dataset **class-agnostic 3D instance segmentation AP** across indoor benchmarks by scaling geometrically realistic, sensor-faithful **synthetic 3D training scenes**."
+      },
+      "hasOriginalFigure": true
     }
   ]
 };

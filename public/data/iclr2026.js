@@ -7,7 +7,7 @@ window.CONFERENCES["iclr2026"] = {
   "year": "2026",
   "mainSubject": {
     "headline": "Streaming Video, Native 3D Worlds & Action-Conditioned Visual Representations",
-    "summary": "At ICLR 2026 in Rio de Janeiro, computer vision and multimodal representation learning converged around real-time generative efficiency and grounded 3D/embodied world modeling. Flagship orals replaced quadratic attention and heavy cost volumes with linear-complexity video transformers, seconds-scale 3D scene generators, contrastive self-improving VLMs, and world-model-backed robotic policies.",
+    "summary": "At ICLR 2026 in Rio de Janeiro, computer vision and **multimodal representation learning** converged around real-time generative efficiency and grounded **3D/embodied world modeling**. Flagship orals replaced **quadratic attention** and heavy **cost volumes** with **linear-complexity video transformers**, seconds-scale **3D scene generators**, **contrastive self-improving VLMs**, and **world-model-backed robotic policies**.",
     "tags": [
       "Block-Linear Video DiT",
       "Seconds-Scale 3D Worlds",
@@ -86,31 +86,31 @@ window.CONFERENCES["iclr2026"] = {
       "paperKey": "sana-video",
       "award": "★ ICLR 2026 Oral · Efficient Video DiT",
       "title": "SANA-Video: Block Linear Diffusion Transformer",
-      "oneLiner": "Replaces quadratic attention with constant-memory block linear attention for 16× faster 720p minute-length video generation on a single RTX 5090."
+      "oneLiner": "Replaces **quadratic attention** with **constant-memory block linear attention** for 16× faster 720p minute-length video generation on a single **RTX 5090**."
     },
     {
       "paperKey": "flashworld",
       "award": "★ ICLR 2026 Oral · 3D World Generation",
       "title": "FlashWorld: 3D Scene Generation in Seconds",
-      "oneLiner": "Cross-mode distillation from multi-view video diffusion to 3D-oriented Gaussian generation delivers 10–100× faster 3D scenes in ~4–7 seconds."
+      "oneLiner": "**Cross-mode distillation** from **multi-view video diffusion** to **3D-oriented Gaussian generation** delivers 10–100× faster 3D scenes in ~4–7 seconds."
     },
     {
       "paperKey": "waft",
       "award": "★ ICLR 2026 Oral · Classic CV Paradigm Shift",
       "title": "WAFT: Warping-Alone Optical Flow",
-      "oneLiner": "Eliminates heavy 4D cost volumes entirely via high-resolution warping and iterative DPT/ViT updates, ranking #1 on Spring, Sintel, and KITTI."
+      "oneLiner": "Eliminates heavy **4D cost volumes** entirely via **high-resolution warping** and iterative **DPT/ViT updates**, ranking #1 on **Spring**, **Sintel**, and **KITTI**."
     },
     {
       "paperKey": "vc-star",
       "award": "★ ICLR 2026 Oral · Self-Improving VLMs",
       "title": "VC-STaR: Contrastive Self-Taught Visual Reasoning",
-      "oneLiner": "Uses contrastive VQA image pairs and the VisCoR-55K corpus to eliminate visual hallucinations during VLM self-improvement."
+      "oneLiner": "Uses **contrastive VQA image pairs** and the **VisCoR-55K** corpus to eliminate **visual hallucinations** during **VLM self-improvement**."
     },
     {
       "paperKey": "motionstream",
       "award": "★ ICLR 2026 Oral · Interactive Streaming Video",
       "title": "MotionStream: 29 FPS Interactive Video Control",
-      "oneLiner": "Distills bidirectional motion-conditioned video teachers into causal streaming students with ~0.4s latency and real-time drag, camera, and motion control."
+      "oneLiner": "Distills **bidirectional motion-conditioned video teachers** into **causal streaming students** with ~0.4s latency and real-time drag, camera, and motion control."
     }
   ],
   "takeaways": [
@@ -118,35 +118,35 @@ window.CONFERENCES["iclr2026"] = {
       "num": "01",
       "color": "blue",
       "title": "Causal & Linear Complexity Takes Over Video and 3D",
-      "desc": "Quadratic full-sequence attention is giving way to block linear attention (SANA-Video), sliding-window causal sinks (MotionStream), and KV-cached causal 3D Transformers (STream3R) that run in real time over long horizons."
+      "desc": "**Quadratic full-sequence attention** is giving way to **block linear attention** (SANA-Video), **sliding-window causal sinks** (MotionStream), and **KV-cached causal 3D Transformers** (STream3R) that run in real time over long horizons."
     },
     {
       "num": "02",
       "color": "emerald",
       "title": "Video Priors Become Native 3D Scene Decoders",
-      "desc": "Instead of slow score distillation or decoupled multi-view reconstruction, FlashWorld and VIST3A stitch or cross-distill video diffusion directly into 3D Gaussian decoders for seconds-scale, view-consistent worlds."
+      "desc": "Instead of slow **score distillation** or decoupled **multi-view reconstruction**, FlashWorld and VIST3A stitch or cross-distill **video diffusion** directly into **3D Gaussian decoders** for seconds-scale, view-consistent worlds."
     },
     {
       "num": "03",
       "color": "amber",
       "title": "VLMs and Robots Learn to Imagine Before Acting",
-      "desc": "MindCube's cognitive maps, VC-STaR's contrastive verification, UniVLA's discrete world-modeling tokens, and Ctrl-World's multi-view imagined rollouts show that internal simulation is the key to spatial and embodied generalization."
+      "desc": "MindCube's **cognitive maps**, VC-STaR's **contrastive verification**, UniVLA's **discrete world-modeling tokens**, and Ctrl-World's **multi-view imagined rollouts** show that **internal simulation** is the key to spatial and embodied generalization."
     },
     {
       "num": "04",
       "color": "rose",
       "title": "Simpler Priors Beat Handcrafted Vision Heuristics",
-      "desc": "WAFT drops optical-flow cost volumes for pure high-res warping, TRACE extracts instance edges directly from diffusion self-attention without masks, and ISCS aligns 2D slice noise via Slerp to fix 3D medical volume discontinuities."
+      "desc": "WAFT drops **optical-flow cost volumes** for pure **high-res warping**, TRACE extracts **instance edges** directly from **diffusion self-attention** without masks, and ISCS aligns **2D slice noise** via **Slerp** to fix **3D medical volume discontinuities**."
     }
   ],
   "fieldSummaries": {
-    "3d4d": "From offline bidirectional SfM/bundle adjustment and separate posed vs. unposed pipelines → to causal KV-cached streaming 3D Transformers (STream3R) and single-model feedforward Gaussian splatting (YoNoSplat) reconstructing 100-view scenes in seconds.",
-    "3dgen": "From minutes-long Score Distillation Sampling (SDS) and decoupled multi-view-then-reconstruct stages → to cross-mode distilled (FlashWorld) and latent-stitched (VIST3A) video-to-3D Gaussian decoders generating consistent 3D worlds in 4–7 seconds.",
-    "genvid": "From quadratic-attention offline video DiTs with exploding KV caches and multi-minute latency → to constant-memory block linear attention (SANA-Video) and causal self-forcing streaming (MotionStream) running at 29 FPS and 720p on accessible GPUs.",
-    "vlm": "From passive single-image VQA and text-style self-training that amplifies visual hallucinations → to contrastive visual self-improvement (VC-STaR) and explicit map-then-reason 3D cognitive mapping from sparse views (MindCube).",
-    "embodied": "From disjoint vision-language-action adapters and costly real-world policy evaluation → to unified discrete autoregressive VLA world models (UniVLA) and controllable multi-view imagined rollouts (Ctrl-World) that boost real-robot success by +44.7%.",
-    "classic": "From quadratic-memory 4D optical-flow cost volumes and mask-heavy instance supervision → to pure high-resolution feature warping with pretrained ViTs (WAFT) and zero-shot diffusion self-attention edge distillation (TRACE).",
-    "medical": "From slice-independent 2D diffusion with z-axis discontinuities or over-smoothed Total Variation and prohibitively heavy 3D diffusion → to plug-and-play Slerp noise-trajectory alignment across adjacent slices (ISCS-Med3D) with sharper volumetric MRI and CT."
+    "3d4d": "From offline bidirectional **SfM/bundle adjustment** and separate posed vs. unposed pipelines → to **causal KV-cached streaming 3D Transformers** (STream3R) and single-model **feedforward Gaussian splatting** (YoNoSplat) reconstructing 100-view scenes in seconds.",
+    "3dgen": "From minutes-long **Score Distillation Sampling (SDS)** and decoupled **multi-view-then-reconstruct** stages → to cross-mode distilled (FlashWorld) and latent-stitched (VIST3A) **video-to-3D Gaussian decoders** generating consistent 3D worlds in 4–7 seconds.",
+    "genvid": "From **quadratic-attention offline video DiTs** with exploding **KV caches** and multi-minute latency → to **constant-memory block linear attention** (SANA-Video) and **causal self-forcing streaming** (MotionStream) running at 29 FPS and 720p on accessible GPUs.",
+    "vlm": "From passive **single-image VQA** and text-style self-training that amplifies **visual hallucinations** → to **contrastive visual self-improvement** (VC-STaR) and explicit **map-then-reason 3D cognitive mapping** from sparse views (MindCube).",
+    "embodied": "From disjoint **vision-language-action adapters** and costly real-world policy evaluation → to unified **discrete autoregressive VLA world models** (UniVLA) and controllable **multi-view imagined rollouts** (Ctrl-World) that boost real-robot success by +44.7%.",
+    "classic": "From quadratic-memory **4D optical-flow cost volumes** and mask-heavy **instance supervision** → to pure **high-resolution feature warping** with **pretrained ViTs** (WAFT) and zero-shot **diffusion self-attention edge distillation** (TRACE).",
+    "medical": "From slice-independent **2D diffusion** with **z-axis discontinuities** or over-smoothed **Total Variation** and prohibitively heavy **3D diffusion** → to plug-and-play **Slerp noise-trajectory alignment** across adjacent slices (ISCS-Med3D) with sharper volumetric **MRI** and **CT**."
   },
   "papers": [
     {
@@ -169,7 +169,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2509.24695v2/teaser.png",
+        "https://arxiv.org/html/2509.24695v2/model.png",
+        "https://arxiv.org/html/2509.24695v2/fa_rope_relu_qksum.png",
+        "https://arxiv.org/html/2509.24695v2/causal_la_mixffn.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2509.24695",
         "pdf": "https://arxiv.org/pdf/2509.24695",
@@ -217,13 +222,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Quadratic-Attention Offline Video DiTs",
-        "limitations": "Prior video Diffusion Transformers (such as Wan 2.1, SkyReel-V2, and MovieGen) rely on quadratic softmax self-attention over all spatiotemporal tokens, causing compute and memory to explode as clip duration or resolution grows. Autoregressive extensions attempt to stretch video length via sliding windows or growing KV caches, which either lose long-range temporal consistency or hit severe VRAM ceilings on consumer GPUs."
+        "limitations": "Prior **video Diffusion Transformers** (such as Wan 2.1, SkyReel-V2, and MovieGen) rely on **quadratic softmax self-attention** over all **spatiotemporal tokens**, causing compute and memory to explode as clip duration or resolution grows. Autoregressive extensions attempt to stretch video length via sliding windows or growing **KV caches**, which either lose long-range temporal consistency or hit severe VRAM ceilings on consumer GPUs."
       },
       "achievedBreakthrough": {
         "tag": "Constant-Memory Block Linear DiT",
-        "mechanism": "SANA-Video replaces quadratic softmax attention with a kernelized Linear DiT backbone and introduces a Constant-Memory KV Cache for Block Linear Attention. Because linear attention accumulates global context into a fixed-size state matrix rather than storing every past token's keys and values, the model generates autoregressive temporal blocks across minute-long horizons at O(N) complexity and constant memory.",
-        "comparedGains": "Delivers up to 16× lower latency than comparable small video DiTs (Wan 2.1-1.3B and SkyReel-V2-1.3B), trains in just 12 days on 64 H100s (~1% of MovieGen's compute budget), and runs minute-long 720×1280 video generation on a single consumer RTX 5090 with NVFP4 quantization."
-      }
+        "mechanism": "SANA-Video replaces **quadratic softmax attention** with a kernelized **Linear DiT** backbone and introduces a **Constant-Memory KV Cache** for **Block Linear Attention**. Because linear attention accumulates global context into a **fixed-size state matrix** rather than storing every past token's keys and values, the model generates autoregressive temporal blocks across minute-long horizons at O(N) complexity and constant memory.",
+        "comparedGains": "Delivers up to 16× lower latency than comparable small video DiTs (**Wan 2.1-1.3B** and **SkyReel-V2-1.3B**), trains in just 12 days on 64 H100s (~1% of MovieGen's compute budget), and runs minute-long 720×1280 video generation on a single consumer RTX 5090 with **NVFP4 quantization**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 2,
@@ -245,7 +251,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.01266v5/teaser_v3.png",
+        "https://arxiv.org/html/2511.01266v5/method_v5.png",
+        "https://arxiv.org/html/2511.01266v5/attention_map.png",
+        "https://arxiv.org/html/2511.01266v5/g_abl_qual.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.01266",
         "pdf": "https://arxiv.org/pdf/2511.01266",
@@ -293,13 +304,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Offline Bidirectional Motion-Controlled Diffusion",
-        "limitations": "Previous motion- and camera-controlled video generators rely on bidirectional, multi-step diffusion over an entire fixed clip, forcing users to wait tens of seconds to minutes before seeing any result. Naively converting these models to causal frame-by-frame streaming introduces severe exposure bias and visual drift over long horizons as autoregressive errors compound."
+        "limitations": "Previous motion- and camera-controlled video generators rely on **bidirectional, multi-step diffusion** over an entire fixed clip, forcing users to wait tens of seconds to minutes before seeing any result. Naively converting these models to **causal frame-by-frame streaming** introduces severe **exposure bias** and visual drift over long horizons as autoregressive errors compound."
       },
       "achievedBreakthrough": {
         "tag": "Causal Self-Forcing Streaming Distillation",
-        "mechanism": "MotionStream distills a bidirectional motion-conditioned video teacher into a few-step causal student using Self-Forcing with Distribution Matching Distillation (DMD). By combining sliding-window causal attention, persistent attention sinks, and rolling KV-cache training over self-generated rollouts, it keeps long-horizon streams visually stable while responding immediately to live motion cues.",
-        "comparedGains": "Cuts offline multi-minute generation down to ~0.4s initial latency and up to 29 FPS interactive streaming on a single H100 GPU, enabling live trajectory painting, 3D camera control, and real-time motion transfer over arbitrarily long horizons without drift."
-      }
+        "mechanism": "MotionStream distills a bidirectional motion-conditioned video teacher into a few-step causal student using **Self-Forcing** with **Distribution Matching Distillation (DMD)**. By combining **sliding-window causal attention**, persistent **attention sinks**, and **rolling KV-cache training** over self-generated rollouts, it keeps long-horizon streams visually stable while responding immediately to live motion cues.",
+        "comparedGains": "Cuts offline multi-minute generation down to ~0.4s initial latency and up to 29 FPS interactive streaming on a single H100 GPU, enabling live **trajectory painting**, **3D camera control**, and real-time **motion transfer** over arbitrarily long horizons without drift."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 3,
@@ -321,7 +333,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2510.13678v1/teaser.png",
+        "https://arxiv.org/html/2510.13678v1/input.png",
+        "https://arxiv.org/html/2510.13678v1/cat3d.png",
+        "https://arxiv.org/html/2510.13678v1/bolt3d.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2510.13678",
         "pdf": "https://arxiv.org/pdf/2510.13678",
@@ -369,13 +386,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Multi-Stage MV-to-3D Reconstruction Pipelines",
-        "limitations": "Earlier 3D scene generators split the task into slow, decoupled stages—first synthesizing 2D multi-view images or videos with many denoising steps, then running per-scene 3D reconstruction or optimization—taking minutes per scene. Conversely, direct 3D-native generators often suffered from blurry textures and weaker open-world generalization than 2D/video diffusion priors."
+        "limitations": "Earlier 3D scene generators split the task into slow, decoupled stages—first synthesizing **2D multi-view images** or videos with many denoising steps, then running **per-scene 3D reconstruction** or optimization—taking minutes per scene. Conversely, direct **3D-native generators** often suffered from blurry textures and weaker open-world generalization than 2D/video diffusion priors."
       },
       "achievedBreakthrough": {
         "tag": "Cross-Mode Distilled Native 3DGS",
-        "mechanism": "FlashWorld jointly pretrains a dual-mode video-prior backbone that supports both multi-view-oriented (MV) generation and 3D-oriented Gaussian splat prediction, then runs cross-mode distribution matching distillation. This transfers the rich visual fidelity of the MV teacher directly into a few-step 3D-oriented student that outputs geometrically consistent 3D Gaussians in one unified pass.",
-        "comparedGains": "Compresses high-resolution 3D scene synthesis from minutes down to ~4–7 seconds on A100/H100 GPUs—a 10× to 100× speedup over prior multi-stage 3D scene pipelines—while preserving multi-view geometric consistency from a single image or text prompt."
-      }
+        "mechanism": "FlashWorld jointly pretrains a **dual-mode video-prior backbone** that supports both **multi-view-oriented (MV) generation** and **3D-oriented Gaussian splat prediction**, then runs **cross-mode distribution matching distillation**. This transfers the rich visual fidelity of the MV teacher directly into a few-step 3D-oriented student that outputs geometrically consistent **3D Gaussians** in one unified pass.",
+        "comparedGains": "Compresses high-resolution **3D scene synthesis** from minutes down to ~4–7 seconds on A100/H100 GPUs—a 10× to 100× speedup over prior **multi-stage 3D scene pipelines**—while preserving multi-view geometric consistency from a single image or text prompt."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 4,
@@ -397,7 +415,11 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2510.13454v2/overview_figure.png",
+        "https://arxiv.org/html/2510.13454v2/method_trial6.png",
+        "https://arxiv.org/html/2510.13454v2/noise_image.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2510.13454",
         "pdf": "https://arxiv.org/pdf/2510.13454",
@@ -445,13 +467,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Score Distillation & Scratch 3D Pretraining",
-        "limitations": "Prior text-to-3D pipelines either relied on Score Distillation Sampling (SDS)—which optimizes each 3D scene individually for tens of minutes and suffers from over-saturation and Janus multi-face artifacts—or required training dedicated 3D diffusion models from scratch on scarce 3D datasets, limiting open-world semantic diversity."
+        "limitations": "Prior text-to-3D pipelines either relied on **Score Distillation Sampling (SDS)**—which optimizes each 3D scene individually for tens of minutes and suffers from over-saturation and **Janus multi-face artifacts**—or required training dedicated **3D diffusion models** from scratch on scarce 3D datasets, limiting open-world semantic diversity."
       },
       "achievedBreakthrough": {
         "tag": "Latent Video-to-3D Model Stitching",
-        "mechanism": "VIST3A bypasses from-scratch 3D pretraining by stitching a pretrained feedforward multi-view 3D reconstruction network directly onto optimal intermediate latent layers of a pretrained text-to-video generator (such as Wan 2.1). Direct reward fine-tuning then aligns the stitched decoder end-to-end, turning rich video-prior semantics straight into 3D Gaussians or pointmaps in a single forward pass.",
-        "comparedGains": "Eliminates iterative SDS optimization loops and scratch 3D diffusion pretraining while outperforming prior Gaussian-splat text-to-3D baselines on semantic alignment, 3D consistency, and visual realism."
-      }
+        "mechanism": "VIST3A bypasses from-scratch 3D pretraining by stitching a pretrained **feedforward multi-view 3D reconstruction network** directly onto optimal intermediate latent layers of a pretrained **text-to-video generator** (such as Wan 2.1). **Direct reward fine-tuning** then aligns the stitched decoder end-to-end, turning rich video-prior semantics straight into **3D Gaussians** or **pointmaps** in a single forward pass.",
+        "comparedGains": "Eliminates iterative **SDS optimization loops** and scratch 3D diffusion pretraining while outperforming prior **Gaussian-splat text-to-3D baselines** on semantic alignment, 3D consistency, and visual realism."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 5,
@@ -473,7 +496,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2511.07321v1/pose_source.png",
+        "https://arxiv.org/html/2511.07321v1/pipeline.png",
+        "https://arxiv.org/html/2511.07321v1/nvs_dl3dv.png",
+        "https://arxiv.org/html/2511.07321v1/nvs_re10k_noInput.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2511.07321",
         "pdf": "https://arxiv.org/pdf/2511.07321",
@@ -521,13 +549,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Split Posed vs. Unposed 3DGS Pipelines",
-        "limitations": "Previous feedforward 3D Gaussian Splatting methods forced a rigid split: pose-dependent models broke down without external SfM camera poses (e.g., COLMAP), while pose-free models struggled with scale ambiguity, exposure bias between training and inference poses, and poor scaling to large view counts."
+        "limitations": "Previous **feedforward 3D Gaussian Splatting** methods forced a rigid split: pose-dependent models broke down without external **SfM camera poses** (e.g., **COLMAP**), while pose-free models struggled with **scale ambiguity**, exposure bias between training and inference poses, and poor scaling to large view counts."
       },
       "achievedBreakthrough": {
         "tag": "Unified Mix-Forcing Feedforward 3DGS",
-        "mechanism": "YoNoSplat unifies both regimes in a single model that jointly predicts per-view local 3D Gaussians, camera poses, and intrinsics, conditioned optionally via Intrinsic Condition Embedding (ICE). Pairwise camera-distance normalization resolves scale ambiguity, while a Mix-Forcing schedule gradually blends ground-truth and predicted poses during training to prevent collapse and exposure bias.",
-        "comparedGains": "Replaces separate posed and pose-free models with one unified network achieving SOTA accuracy across both benchmark regimes, reconstructing 100-view scenes in just 2.69 seconds on a single NVIDIA GH200 GPU."
-      }
+        "mechanism": "YoNoSplat unifies both regimes in a single model that jointly predicts per-view **local 3D Gaussians**, camera poses, and intrinsics, conditioned optionally via **Intrinsic Condition Embedding (ICE)**. **Pairwise camera-distance normalization** resolves scale ambiguity, while a **Mix-Forcing schedule** gradually blends ground-truth and predicted poses during training to prevent collapse and exposure bias.",
+        "comparedGains": "Replaces separate **posed and pose-free models** with one unified network achieving SOTA accuracy across both benchmark regimes, reconstructing 100-view scenes in just 2.69 seconds on a single **NVIDIA GH200 GPU**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 6,
@@ -549,7 +578,11 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2508.10893v1/teaser_arxiv.png",
+        "https://arxiv.org/html/2508.10893v1/pipeline-v2.png",
+        "https://arxiv.org/html/2508.10893v1/qualitive_comparisons.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2508.10893",
         "pdf": "https://arxiv.org/pdf/2508.10893",
@@ -597,13 +630,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Bidirectional All-to-All 3D Reconstruction",
-        "limitations": "Recent feedforward 3D reconstruction transformers (such as DUSt3R/MASt3R-style global alignment and bidirectional multi-view models) require all-to-all pairwise attention or offline global bundle adjustment across the entire image set. This incurs quadratic memory and compute scaling with frame count, preventing real-time online reconstruction on long or dynamic video streams."
+        "limitations": "Recent **feedforward 3D reconstruction transformers** (such as **DUSt3R/MASt3R**-style global alignment and bidirectional multi-view models) require **all-to-all pairwise attention** or offline **global bundle adjustment** across the entire image set. This incurs quadratic memory and compute scaling with frame count, preventing real-time online reconstruction on long or dynamic video streams."
       },
       "achievedBreakthrough": {
         "tag": "LLM-Style Causal KV-Cached 3D Transformer",
-        "mechanism": "STream3R reformulates sequential pointmap and camera pose estimation as a decoder-only causal Transformer with a geometric KV cache. Each incoming frame attends only to cached geometric keys and values from prior frames, bringing LLM-compatible incremental inference and scaling directly to online 3D mapping.",
-        "comparedGains": "Eliminates quadratic all-to-all global optimization overhead and offline bundle adjustment, enabling continuous online 3D reconstruction over long unstructured static and dynamic video streams."
-      }
+        "mechanism": "STream3R reformulates sequential **pointmap** and **camera pose estimation** as a **decoder-only causal Transformer** with a **geometric KV cache**. Each incoming frame attends only to cached geometric keys and values from prior frames, bringing LLM-compatible incremental inference and scaling directly to online 3D mapping.",
+        "comparedGains": "Eliminates quadratic **all-to-all global optimization** overhead and offline **bundle adjustment**, enabling continuous **online 3D reconstruction** over long unstructured static and dynamic video streams."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 7,
@@ -625,7 +659,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2603.02556v1/fig1_1.png",
+        "https://arxiv.org/html/2603.02556v1/fig1_2.png",
+        "https://arxiv.org/html/2603.02556v1/VisCoR55K.png",
+        "https://arxiv.org/html/2603.02556v1/datacuration.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2603.02556",
         "pdf": "https://arxiv.org/pdf/2603.02556",
@@ -673,13 +712,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Text-Style Single-Image VLM Self-Training",
-        "limitations": "Standard self-improvement pipelines (such as STaR-style bootstrapping) adapted from text LLMs train VLMs on single-image VQA chains where correct final answers can still rest on hallucinated visual details or language-prior shortcuts. Including easy examples further triggers unproductive overthinking without forcing the model to ground its reasoning in actual pixel evidence."
+        "limitations": "Standard self-improvement pipelines (such as **STaR-style bootstrapping**) adapted from text LLMs train VLMs on **single-image VQA chains** where correct final answers can still rest on **hallucinated visual details** or **language-prior shortcuts**. Including easy examples further triggers unproductive overthinking without forcing the model to ground its reasoning in actual pixel evidence."
       },
       "achievedBreakthrough": {
         "tag": "Contrastive Visual Self-Taught Reasoning",
-        "mechanism": "VC-STaR pairs visually similar images with synonymous questions and filters out trivial samples to curate the VisCoR-55K contrastive VQA corpus. By requiring the VLM to articulate exact visual differences between paired images before answering, it grounds intermediate chain-of-thought steps in genuine visual cues and suppresses hallucinated rationales.",
-        "comparedGains": "Consistently outperforms standard self-improvement baselines and prior visual reasoning datasets across Qwen2.5-VL-3B/7B and InternVL2.5-8B on MMVP, HallusionBench, MME-RealWorld, and visual math benchmarks."
-      }
+        "mechanism": "VC-STaR pairs visually similar images with synonymous questions and filters out trivial samples to curate the **VisCoR-55K** contrastive VQA corpus. By requiring the VLM to articulate exact **visual differences** between paired images before answering, it grounds intermediate **chain-of-thought** steps in genuine visual cues and suppresses hallucinated rationales.",
+        "comparedGains": "Consistently outperforms standard self-improvement baselines and prior visual reasoning datasets across Qwen2.5-VL-3B/7B and InternVL2.5-8B on **MMVP**, **HallusionBench**, **MME-RealWorld**, and visual math benchmarks."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 8,
@@ -701,7 +741,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2506.21458v2/teaser-updated.png",
+        "https://arxiv.org/html/2506.21458v2/examples.png",
+        "https://arxiv.org/html/2506.21458v2/data_example.png",
+        "https://arxiv.org/html/2506.21458v2/figs/arkitscenes_40958767.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2506.21458",
         "pdf": "https://arxiv.org/pdf/2506.21458",
@@ -749,13 +794,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Passive 2D Recognition in Frontier VLMs",
-        "limitations": "Existing VLMs treat multi-view inputs as flat 2D visual tokens and attempt to answer spatial questions directly without building a persistent 3D layout representation. When given only 2–4 sparse, limited-overlap views of an unseen room, frontier VLMs collapse to near-random performance on cross-view orientation, perspective-taking, and what-if movement queries."
+        "limitations": "Existing VLMs treat multi-view inputs as flat **2D visual tokens** and attempt to answer spatial questions directly without building a persistent **3D layout representation**. When given only 2–4 sparse, limited-overlap views of an unseen room, frontier VLMs collapse to near-random performance on cross-view orientation, **perspective-taking**, and what-if movement queries."
       },
       "achievedBreakthrough": {
         "tag": "Map-then-Reason Cognitive Spatial Modeling",
-        "mechanism": "MindCube introduces a 21,154-question spatial mental modeling benchmark over 3,268 sparse-view scenes and pairs it with a synergistic 'map-then-reason' SFT + RL training framework. Instead of jumping straight to an answer, the VLM first generates an explicit internal cognitive map of object positions and camera poses, then reasons over that map via reinforcement learning.",
-        "comparedGains": "Transforms near-chance passive VLM performance on sparse-view 3D mental modeling into ~70.7% accuracy on MindCube, demonstrating substantial gains in perspective-taking and spatial what-if simulation."
-      }
+        "mechanism": "MindCube introduces a 21,154-question **spatial mental modeling** benchmark over 3,268 sparse-view scenes and pairs it with a synergistic **'map-then-reason' SFT + RL** training framework. Instead of jumping straight to an answer, the VLM first generates an explicit internal **cognitive map** of object positions and camera poses, then reasons over that map via **reinforcement learning**.",
+        "comparedGains": "Transforms near-chance passive VLM performance on sparse-view **3D mental modeling** into ~70.7% accuracy on **MindCube**, demonstrating substantial gains in **perspective-taking** and spatial what-if simulation."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 9,
@@ -777,7 +823,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2506.19850v1/teaserv1.png",
+        "https://arxiv.org/html/2506.19850v1/pipelinev2.png",
+        "https://arxiv.org/html/2506.19850v1/visual_demo.png",
+        "https://arxiv.org/html/2506.19850v1/songling.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2506.19850",
         "pdf": "https://arxiv.org/pdf/2506.19850",
@@ -825,13 +876,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Disjoint VLA Adapters Without World Dynamics",
-        "limitations": "Conventional Vision-Language-Action (VLA) models bolt continuous action heads or diffusion decoders onto frozen VLM backbones and train purely via reactive imitation learning from observations to actions. Without modeling how the physical environment evolves over time, these policies struggle to leverage unlabeled internet video and generalize poorly on long-horizon tasks."
+        "limitations": "Conventional **Vision-Language-Action (VLA)** models bolt continuous **action heads** or diffusion decoders onto frozen VLM backbones and train purely via reactive **imitation learning** from observations to actions. Without modeling how the physical environment evolves over time, these policies struggle to leverage unlabeled internet video and generalize poorly on long-horizon tasks."
       },
       "achievedBreakthrough": {
         "tag": "Unified Autoregressive VLA World Model",
-        "mechanism": "UniVLA discretizes visual observations, language instructions, and robot actions into a single shared token vocabulary processed by a unified autoregressive Transformer. A dedicated world-modeling post-training stage interleaves future-frame prediction with action generation on large-scale video so the policy internalizes physical cause-and-effect before acting.",
-        "comparedGains": "Reaches 95.5% average success on LIBERO—surpassing π0-FAST (85.5%) by +10.0 points—sets new SOTA on CALVIN long-horizon manipulation, hits 69.8% on SimplerEnv Bridge, and transfers cleanly to real-world ALOHA robots and NAVSIM autonomous driving."
-      }
+        "mechanism": "UniVLA discretizes visual observations, language instructions, and robot actions into a single **shared token vocabulary** processed by a unified **autoregressive Transformer**. A dedicated **world-modeling post-training** stage interleaves **future-frame prediction** with action generation on large-scale video so the policy internalizes physical cause-and-effect before acting.",
+        "comparedGains": "Reaches 95.5% average success on **LIBERO**—surpassing **π0-FAST** (85.5%) by +10.0 points—sets new SOTA on **CALVIN** long-horizon manipulation, hits 69.8% on SimplerEnv Bridge, and transfers cleanly to real-world ALOHA robots and NAVSIM autonomous driving."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 10,
@@ -853,7 +905,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2510.10125v3/fig1_v4.png",
+        "https://arxiv.org/html/2510.10125v3/fig2_2.png",
+        "https://arxiv.org/html/2510.10125v3/figure5_v2.png",
+        "https://arxiv.org/html/2510.10125v3/figure4_3.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2510.10125",
         "pdf": "https://arxiv.org/pdf/2510.10125",
@@ -901,13 +958,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Slow Real-World Rollouts & Drifting Simulators",
-        "limitations": "Evaluating and post-training generalist robot policies directly on physical hardware is slow, expensive, and unsafe, while hand-crafted physics simulators suffer from large sim-to-real visual and contact gaps. Earlier single-view video world models lacked fine-grained action conditioning and drifted rapidly over multi-second manipulation horizons."
+        "limitations": "Evaluating and post-training generalist robot policies directly on physical hardware is slow, expensive, and unsafe, while hand-crafted **physics simulators** suffer from large **sim-to-real** visual and contact gaps. Earlier **single-view video world models** lacked fine-grained **action conditioning** and drifted rapidly over multi-second manipulation horizons."
       },
       "achievedBreakthrough": {
         "tag": "Multi-View Action-Conditioned World Model",
-        "mechanism": "Ctrl-World trains a joint multi-view (third-person + wrist camera) video world model on 95K DROID trajectories using frame-level action-chunk cross-attention and pose-conditioned memory retrieval. Anchoring long rollouts with sparse historical frames retrieved by projected 3D pose sustains stable 20-second+ policy-in-the-loop rollouts purely in imagination.",
-        "comparedGains": "Accurately ranks generalist VLA policies without touching real hardware and harvests successful imagined rollouts for synthetic SFT to boost real-robot instruction-following success by +44.7% overall—lifting π0.5 on novel instructions from 38.7% to 83.4%."
-      }
+        "mechanism": "Ctrl-World trains a joint **multi-view (third-person + wrist camera) video world model** on 95K **DROID trajectories** using **frame-level action-chunk cross-attention** and **pose-conditioned memory retrieval**. Anchoring long rollouts with sparse historical frames retrieved by projected 3D pose sustains stable 20-second+ **policy-in-the-loop rollouts** purely in imagination.",
+        "comparedGains": "Accurately ranks generalist **VLA policies** without touching real hardware and harvests successful imagined rollouts for **synthetic SFT** to boost real-robot instruction-following success by +44.7% overall—lifting **π0.5** on novel instructions from 38.7% to 83.4%."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 11,
@@ -929,7 +987,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2506.21526v3/Arch.png",
+        "https://arxiv.org/html/2506.21526v3/Difference.png",
+        "https://arxiv.org/html/2506.21526v3/HighRes.png",
+        "https://arxiv.org/html/2506.21526v3/Vis.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2506.21526",
         "pdf": "https://arxiv.org/pdf/2506.21526",
@@ -977,13 +1040,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Quadratic-Memory 4D Optical-Flow Cost Volumes",
-        "limitations": "Since RAFT, state-of-the-art optical flow networks (including FlowFormer++ and CCMR+) have treated explicit all-pairs 4D correlation cost volumes as indispensable for matching pixels across frames. However, 4D cost volumes scale quadratically in memory with spatial resolution, bottlenecking high-resolution inference and blocking direct reuse of standard pretrained vision backbones."
+        "limitations": "Since **RAFT**, state-of-the-art **optical flow** networks (including FlowFormer++ and CCMR+) have treated explicit all-pairs **4D correlation cost volumes** as indispensable for matching pixels across frames. However, 4D cost volumes scale quadratically in memory with spatial resolution, bottlenecking high-resolution inference and blocking direct reuse of standard pretrained vision backbones."
       },
       "achievedBreakthrough": {
         "tag": "Cost-Volume-Free High-Res Warping",
-        "mechanism": "WAFT discards 4D cost volumes altogether, pairing high-resolution feature warping with an iterative DPT/ViT residual update loop that refines displacement fields directly from warped feature pairs. Removing specialized correlation layers allows optical flow to plug straight into off-the-shelf pretrained backbones such as ImageNet ViTs, depth encoders, and DINOv3.",
-        "comparedGains": "Ranks #1 across Spring, Sintel, and KITTI benchmarks with stronger zero-shot generalization while running 1.3× to 4.1× faster with significantly lower VRAM than FlowFormer++ and CCMR+."
-      }
+        "mechanism": "WAFT discards **4D cost volumes** altogether, pairing **high-resolution feature warping** with an iterative **DPT/ViT residual update loop** that refines **displacement fields** directly from warped feature pairs. Removing specialized correlation layers allows optical flow to plug straight into off-the-shelf pretrained backbones such as ImageNet ViTs, depth encoders, and **DINOv3**.",
+        "comparedGains": "Ranks #1 across **Spring**, **Sintel**, and **KITTI** benchmarks with stronger zero-shot generalization while running 1.3× to 4.1× faster with significantly lower VRAM than FlowFormer++ and CCMR+."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 12,
@@ -1005,7 +1069,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2503.07982v4/fig_motivation.png",
+        "https://arxiv.org/html/2503.07982v4/fig_summary.png",
+        "https://arxiv.org/html/2503.07982v4/fig_bias.png",
+        "https://arxiv.org/html/2503.07982v4/fig_overview.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2503.07982",
         "pdf": "https://arxiv.org/pdf/2503.07982",
@@ -1053,13 +1122,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Mask-Supervised Seg & Slow DDIM Inversion",
-        "limitations": "Conventional instance and panoptic segmentation models require dense pixel-level mask, bounding-box, or point annotations that are costly to scale. Prior unsupervised attempts to tap pretrained diffusion models relied on noisy multi-step DDIM inversion or coarse cross-attention maps that blurred adjacent instances of the same category together."
+        "limitations": "Conventional **instance and panoptic segmentation** models require dense pixel-level mask, bounding-box, or point annotations that are costly to scale. Prior unsupervised attempts to tap pretrained diffusion models relied on noisy multi-step **DDIM inversion** or coarse **cross-attention maps** that blurred adjacent instances of the same category together."
       },
       "achievedBreakthrough": {
         "tag": "One-Step Diffusion Self-Attention Edge Distillation",
-        "mechanism": "TRACE identifies the exact denoising timestep—the Instance Emergence Point (IEP)—where object instances crystallize in pretrained T2I diffusion models, and extracts crisp instance boundaries via non-parametric Attention Boundary Divergence (ABDiv) over self-attention maps. It then self-distills these multi-step cues into a lightweight one-step LoRA edge decoder requiring zero mask annotations.",
-        "comparedGains": "Improves unsupervised COCO instance segmentation by +5.1 AP with zero mask, box, or point labels, outperforms point-supervised baselines on tag-supervised panoptic segmentation, and runs 81× faster via one-step self-distillation."
-      }
+        "mechanism": "TRACE identifies the exact denoising timestep—the **Instance Emergence Point (IEP)**—where object instances crystallize in pretrained T2I diffusion models, and extracts crisp instance boundaries via non-parametric **Attention Boundary Divergence (ABDiv)** over **self-attention maps**. It then self-distills these multi-step cues into a lightweight **one-step LoRA edge decoder** requiring zero mask annotations.",
+        "comparedGains": "Improves unsupervised **COCO instance segmentation** by +5.1 AP with zero mask, box, or point labels, outperforms point-supervised baselines on **tag-supervised panoptic segmentation**, and runs 81× faster via **one-step self-distillation**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 13,
@@ -1081,7 +1151,12 @@ window.CONFERENCES["iclr2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2602.04162v2/noise_type.png",
+        "https://arxiv.org/html/2602.04162v2/fig_simulate_svct.png",
+        "https://arxiv.org/html/2602.04162v2/fig_simulate_mri.png",
+        "https://arxiv.org/html/2602.04162v2/abl_noise_res.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2602.04162",
         "pdf": "https://arxiv.org/pdf/2602.04162",
@@ -1129,13 +1204,14 @@ window.CONFERENCES["iclr2026"] = {
       ],
       "priorParadigm": {
         "tag": "Slice-Independent 2D Diffusion & TV Smoothing",
-        "limitations": "Training native 3D volumetric diffusion models for MRI and CT is data-hungry and computationally prohibitive, so clinical inverse solvers (like DDS) apply 2D diffusion priors independently slice-by-slice. Because each slice follows an uncorrelated stochastic noise trajectory, reconstructions suffer from jagged z-axis discontinuities—while adding Total Variation (TV) regularization suppresses artifacts only by blurring fine anatomical textures."
+        "limitations": "Training native **3D volumetric diffusion models** for MRI and CT is data-hungry and computationally prohibitive, so clinical inverse solvers (like **DDS**) apply **2D diffusion priors** independently slice-by-slice. Because each slice follows an uncorrelated stochastic noise trajectory, reconstructions suffer from jagged z-axis discontinuities—while adding **Total Variation (TV) regularization** suppresses artifacts only by blurring fine anatomical textures."
       },
       "achievedBreakthrough": {
         "tag": "Plug-and-Play Slerp Inter-Slice Noise Alignment",
-        "mechanism": "ISCS-Med3D introduces Inter-Slice Consistent Stochasticity, a training-free sampling strategy that couples stochastic noise vectors across adjacent 2D slices via spherical linear interpolation (Slerp) during reverse SDE sampling. Aligning the noise manifold along the z-axis enforces smooth 3D anatomical continuity without 3D retraining or TV over-smoothing.",
-        "comparedGains": "Boosts 5× MRI super-resolution from 31.84 dB / 0.890 SSIM (DDS) and 32.51 dB (DDS+TV) up to 33.16 dB PSNR / 0.925 SSIM, and lifts 30-view sparse-view CT from 37.04 dB (DDS) to 38.87 dB PSNR / 0.958 SSIM."
-      }
+        "mechanism": "ISCS-Med3D introduces **Inter-Slice Consistent Stochasticity**, a training-free sampling strategy that couples **stochastic noise vectors** across adjacent 2D slices via **spherical linear interpolation (Slerp)** during **reverse SDE sampling**. Aligning the noise manifold along the z-axis enforces smooth 3D anatomical continuity without 3D retraining or TV over-smoothing.",
+        "comparedGains": "Boosts **5× MRI super-resolution** from 31.84 dB / 0.890 SSIM (**DDS**) and 32.51 dB (DDS+TV) up to 33.16 dB PSNR / 0.925 SSIM, and lifts **30-view sparse-view CT** from 37.04 dB (DDS) to 38.87 dB PSNR / 0.958 SSIM."
+      },
+      "hasOriginalFigure": true
     }
   ]
 };

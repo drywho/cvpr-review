@@ -7,7 +7,7 @@ window.CONFERENCES["neurips2026"] = {
   "year": "2026",
   "mainSubject": {
     "headline": "One-Step Generative Paradigms, Asynchronous Physical VLAs & Native 4D World Representations",
-    "summary": "Held concurrently across Sydney, Atlanta, and Paris with over 30,700 submissions, NeurIPS 2026 redefined core vision and multimodal foundations: shifting generative iteration from inference to training (Drifting Models), decoupling sensor rates in physical Vision-Language-Action control (DAM-VLA), unifying native 3D/4D geometry with continuous diffusion, and scaling open multimodal data and long-context clinical video benchmarks.",
+    "summary": "Held concurrently across Sydney, Atlanta, and Paris with over 30,700 submissions, NeurIPS 2026 redefined core vision and multimodal foundations: shifting generative iteration from inference to training (**Drifting Models**), decoupling sensor rates in physical **Vision-Language-Action** control (**DAM-VLA**), unifying native **3D/4D geometry** with **continuous diffusion**, and scaling open multimodal data and long-context **clinical video benchmarks**.",
     "tags": [
       "One-Step Drifting Generators",
       "Asynchronous VLA & World Models",
@@ -86,31 +86,31 @@ window.CONFERENCES["neurips2026"] = {
       "paperKey": "drifting",
       "award": "★ Oral Presentation",
       "title": "Generative Modeling via Drifting — Native One-Step Generation",
-      "oneLiner": "Shifts pushforward distribution evolution from inference to training via an equilibrium drifting field, reaching 1.54 FID on ImageNet 256×256 in a single forward pass."
+      "oneLiner": "Shifts **pushforward distribution** evolution from inference to training via an equilibrium **drifting field**, reaching **1.54 FID** on **ImageNet 256×256** in a single forward pass."
     },
     {
       "paperKey": "damvla",
       "award": "★ Oral Presentation",
       "title": "DAM-VLA — Decoupled Asynchronous Multimodal Control",
-      "oneLiner": "Decouples sensor frequencies via per-modality latent buffers, sustaining 100 Hz control and 95.2% real-world manipulation success (more than 2× synchronous VLAs)."
+      "oneLiner": "Decouples sensor frequencies via **per-modality latent buffers**, sustaining **100 Hz control** and 95.2% real-world manipulation success (more than 2× **synchronous VLAs**)."
     },
     {
       "paperKey": "meshbdf",
       "award": "★ Spotlight",
       "title": "Mesh BDF — Continuous Barycentric Fields for Native 3D Meshes",
-      "oneLiner": "Encodes discrete triangle-mesh topology into a continuous Barycentric Dominance Field so standard diffusion backbones scale cleanly to 40k-face native meshes."
+      "oneLiner": "Encodes discrete **triangle-mesh topology** into a continuous **Barycentric Dominance Field** so standard **diffusion backbones** scale cleanly to 40k-face **native meshes**."
     },
     {
       "paperKey": "finevision",
       "award": "Flagship Open Data",
       "title": "FineVision — 24M Unified Open VLM Corpus",
-      "oneLiner": "Unifies 200+ fragmented sources into 185 cleanly validated subsets spanning perception, reasoning, and GUI agents—proving open data curation drives VLM gains."
+      "oneLiner": "Unifies 200+ fragmented sources into 185 cleanly validated subsets spanning perception, reasoning, and **GUI agents**—proving open **data curation** drives **VLM** gains."
     },
     {
       "paperKey": "nopo4d",
       "award": "4D Geometry Highlight",
       "title": "NoPo4D — Pose-Free Feed-Forward Dynamic Gaussians",
-      "oneLiner": "Reconstructs dynamic 4D Gaussian scenes directly from unposed multi-view videos in a single forward pass (29.15 PSNR on ExoRecon, +9 dB over prior feed-forward baselines)."
+      "oneLiner": "Reconstructs **dynamic 4D Gaussian** scenes directly from **unposed multi-view videos** in a single forward pass (29.15 PSNR on **ExoRecon**, +9 dB over prior **feed-forward** baselines)."
     }
   ],
   "takeaways": [
@@ -118,35 +118,35 @@ window.CONFERENCES["neurips2026"] = {
       "num": "01",
       "color": "blue",
       "title": "Generative Iteration Moves From Inference to Training",
-      "desc": "Drifting Models prove that multi-step ODE/SDE chains are not mandatory at sampling time: evolving distributions via a zero-equilibrium drifting field during training unlocks 1-NFE synthesis competitive with heavy diffusion samplers."
+      "desc": "**Drifting Models** prove that multi-step **ODE/SDE chains** are not mandatory at sampling time: evolving distributions via a zero-equilibrium **drifting field** during training unlocks **1-NFE synthesis** competitive with heavy **diffusion samplers**."
     },
     {
       "num": "02",
       "color": "emerald",
       "title": "Physical AI Breaks the Synchronous Clock",
-      "desc": "From DAM-VLA's 100 Hz asynchronous latent buffers to WorldVLA's unified action-world modeling and AutoVLA-D's discrete geometric trajectory conditions, embodied agents now align compute cadence with physical dynamics."
+      "desc": "From **DAM-VLA**'s 100 Hz **asynchronous latent buffers** to **WorldVLA**'s unified **action-world modeling** and **AutoVLA-D**'s discrete **geometric trajectory conditions**, embodied agents now align compute cadence with physical dynamics."
     },
     {
       "num": "03",
       "color": "amber",
       "title": "Native 3D/4D Geometry Embraces Continuous & Interactive Priors",
-      "desc": "Mesh BDF maps discrete mesh connectivity into continuous diffusion fields, NoPo4D and World from Motion unify feed-forward/generative 4DGS, and CLICK3R restores human-in-the-loop sparse-click steerability."
+      "desc": "**Mesh BDF** maps discrete **mesh connectivity** into **continuous diffusion fields**, **NoPo4D** and **World from Motion** unify feed-forward/generative **4DGS**, and **CLICK3R** restores human-in-the-loop **sparse-click** steerability."
     },
     {
       "num": "04",
       "color": "rose",
       "title": "Open Data & Extreme-Sparsity Benchmarks Expose Real Bottlenecks",
-      "desc": "FineVision standardizes 24M open VLM samples, UniverSat removes sensor-specific ViT assumptions for Earth Observation, and MedHorizon shows top MLLMs still score just 41.1% on 0.166%-sparsity clinical videos."
+      "desc": "**FineVision** standardizes 24M open **VLM** samples, **UniverSat** removes sensor-specific **ViT** assumptions for **Earth Observation**, and **MedHorizon** shows top **MLLMs** still score just 41.1% on 0.166%-sparsity **clinical videos**."
     }
   ],
   "fieldSummaries": {
-    "3d4d": "From pose-dependent per-scene 4DGS and unsteerable black-box stereo backbones → to pose-free feed-forward dynamic Gaussians and sparse-click interactive 3D adapters.",
-    "3dgen": "From sequence-capped autoregressive mesh tokenizers and view-inconsistent monocular 4D lifts → to continuous barycentric mesh diffusion fields and G-buffer-distilled 4DGS worlds.",
-    "genvid": "From multi-step diffusion inference chains and frozen, reference-dominated I2V clips → to native 1-NFE training-time drifting equilibrium and training-free attention-rebalanced video motion.",
-    "vlm": "From fragmented noisy open datasets and slow multi-turn crop-and-zoom loops → to 24M HITL-validated unified corpora and single-turn implicit KV-cache visual thinking.",
-    "embodied": "From synchronous single-clock VLAs, decoupled policies, and ungrounded waypoint regression → to 100 Hz asynchronous latent buffers, unified action-world models, and discrete trajectory-geometric bridges.",
-    "classic": "From brittle visual-only 6DoF trackers that fail under hand occlusion or grasp slip → to selective hand-object trust gating that tracks smoothly through contact transitions.",
-    "medical": "From short-clip medical benchmarks and fixed-patch sensor-specific satellite ViTs → to 759-hour extreme-sparsity clinical video evaluation and resolution/modality-agnostic Earth Observation transformers."
+    "3d4d": "From pose-dependent per-scene **4DGS** and unsteerable black-box **stereo backbones** → to **pose-free feed-forward dynamic Gaussians** and **sparse-click interactive 3D adapters**.",
+    "3dgen": "From sequence-capped **autoregressive mesh tokenizers** and view-inconsistent monocular **4D lifts** → to continuous **barycentric mesh diffusion fields** and **G-buffer-distilled 4DGS worlds**.",
+    "genvid": "From multi-step **diffusion inference chains** and frozen, reference-dominated **I2V** clips → to native **1-NFE** training-time **drifting equilibrium** and training-free **attention-rebalanced video motion**.",
+    "vlm": "From fragmented noisy open datasets and slow multi-turn **crop-and-zoom loops** → to 24M **HITL-validated** unified corpora and single-turn implicit **KV-cache visual thinking**.",
+    "embodied": "From synchronous single-clock **VLAs**, decoupled policies, and ungrounded **waypoint regression** → to 100 Hz **asynchronous latent buffers**, unified **action-world models**, and discrete **trajectory-geometric bridges**.",
+    "classic": "From brittle visual-only **6DoF trackers** that fail under **hand occlusion** or grasp slip → to selective **hand-object trust gating** that tracks smoothly through **contact transitions**.",
+    "medical": "From short-clip **medical benchmarks** and fixed-patch sensor-specific **satellite ViTs** → to 759-hour extreme-sparsity **clinical video evaluation** and resolution/modality-agnostic **Earth Observation transformers**."
   },
   "papers": [
     {
@@ -169,7 +169,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2602.04770v3/figures/drift_field.png",
+        "https://arxiv.org/html/2602.04770v3/figures/dynamics_comparison.png",
+        "https://arxiv.org/html/2602.04770v3/figures/toy_checkerboard_progression.png",
+        "https://arxiv.org/html/2602.04770v3/figures/toy_swiss_progression.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2602.04770",
         "pdf": "https://arxiv.org/pdf/2602.04770",
@@ -217,13 +222,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Multi-Step Diffusion & Flow Samplers",
-        "limitations": "Diffusion and flow-matching models rely on iterative ODE/SDE denoising chains at inference time, forcing dozens of sequential network evaluations per image. Fast one-step alternatives typically require fragile adversarial (GAN) training or multi-stage distillation from a heavy pretrained diffusion teacher, inheriting teacher bias and extra training pipelines."
+        "limitations": "**Diffusion** and **flow-matching models** rely on iterative **ODE/SDE denoising chains** at inference time, forcing dozens of sequential network evaluations per image. Fast one-step alternatives typically require fragile adversarial (**GAN**) training or multi-stage **distillation** from a heavy pretrained diffusion teacher, inheriting teacher bias and extra training pipelines."
       },
       "achievedBreakthrough": {
         "tag": "Training-Time Equilibrium Drifting Fields",
-        "mechanism": "Moves iterative distribution evolution entirely into training via a kernel-based attraction–repulsion drifting field V that pulls pushforward samples toward real data positives and pushes them away from generated negatives. Because V mathematically vanishes at equilibrium precisely when the generated and real distributions match, the trained generator maps noise directly to data in a single forward pass.",
-        "comparedGains": "Eliminates multi-step inference chains and teacher distillation altogether, achieving state-of-the-art native 1-NFE ImageNet 256×256 generation at 1.54 FID in latent space and 1.61 FID in pixel space."
-      }
+        "mechanism": "Moves iterative **distribution evolution** entirely into training via a kernel-based **attraction–repulsion drifting field V** that pulls **pushforward samples** toward real data positives and pushes them away from generated negatives. Because **V** mathematically vanishes at **equilibrium** precisely when the generated and real distributions match, the trained generator maps noise directly to data in a single forward pass.",
+        "comparedGains": "Eliminates multi-step **inference chains** and **teacher distillation** altogether, achieving state-of-the-art native **1-NFE** **ImageNet 256×256** generation at 1.54 FID in latent space and 1.61 FID in pixel space."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 2,
@@ -245,7 +251,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2605.19398v6/Fig1_Teaser.png",
+        "https://arxiv.org/html/2605.19398v6/Fig2_Observation.png",
+        "https://arxiv.org/html/2605.19398v6/Fig4_Qualitative.png",
+        "https://arxiv.org/html/2605.19398v6/x1.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2605.19398",
         "pdf": "https://arxiv.org/pdf/2605.19398",
@@ -293,13 +304,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Unbalanced I2V Self-Attention & Fine-Tuning",
-        "limitations": "Pretrained image-to-video diffusion transformers suffer from severe reference-frame dominance, where queries from later frames overwhelmingly attend to keys from the initial image, freezing scene dynamics into stiff, static clips. Existing remedies require costly motion-specific fine-tuning, auxiliary motion adapters, or complex trajectory controls that degrade visual quality or break reference identity."
+        "limitations": "Pretrained **image-to-video diffusion transformers** suffer from severe **reference-frame dominance**, where queries from later frames overwhelmingly attend to keys from the initial image, freezing scene dynamics into stiff, static clips. Existing remedies require costly motion-specific **fine-tuning**, auxiliary **motion adapters**, or complex trajectory controls that degrade visual quality or break reference identity."
       },
       "achievedBreakthrough": {
         "tag": "Training-Free Attention Logit Rebalancing",
-        "mechanism": "Diagnoses the exact attention-logit imbalance between non-reference queries and reference-frame keys during early denoising steps and introduces Dynamic Motion Slider (DyMoS). A single continuous scalar γ directly rebalances reference versus temporal attention logits at inference time with zero retraining or architectural changes.",
-        "comparedGains": "Substantially boosts VBench Dynamic Degree across CogVideoX and Wan 2.2 while preserving VideoQuality and reference identity, adding only ~1.2% inference overhead on Wan 2.2 with no fine-tuning."
-      }
+        "mechanism": "Diagnoses the exact **attention-logit imbalance** between non-reference queries and **reference-frame keys** during early **denoising steps** and introduces **Dynamic Motion Slider (DyMoS)**. A single continuous scalar **γ** directly rebalances reference versus **temporal attention logits** at inference time with zero retraining or architectural changes.",
+        "comparedGains": "Substantially boosts **VBench Dynamic Degree** across **CogVideoX** and **Wan 2.2** while preserving VideoQuality and reference identity, adding only ~1.2% inference overhead on Wan 2.2 with no fine-tuning."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 3,
@@ -321,7 +333,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2611.12875v1/teaser.png",
+        "https://arxiv.org/html/2611.12875v1/click3r.png",
+        "https://arxiv.org/html/2611.12875v1/benchmark.png",
+        "https://arxiv.org/html/2611.12875v1/qualitative_v6.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2611.12875",
         "pdf": "https://arxiv.org/pdf/2611.12875",
@@ -369,13 +386,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Unsteerable Feed-Forward Stereo Backbones",
-        "limitations": "Feed-forward stereo 3D reconstruction models like DUSt3R predict dense pointmaps in one shot, but fail catastrophically on wide-baseline viewpoints, textureless surfaces, and symmetric or repetitive structures. Because they are black-box single-pass networks, users cannot inject simple geometric corrections without falling back to slow per-scene bundle adjustment or model retraining."
+        "limitations": "Feed-forward **stereo 3D reconstruction** models like **DUSt3R** predict dense **pointmaps** in one shot, but fail catastrophically on wide-baseline viewpoints, textureless surfaces, and symmetric or repetitive structures. Because they are black-box single-pass networks, users cannot inject simple geometric corrections without falling back to slow per-scene **bundle adjustment** or model retraining."
       },
       "achievedBreakthrough": {
         "tag": "Sparse-Click Point Correspondence Adapter",
-        "mechanism": "Augments pretrained feed-forward 3D backbones with a lightweight Point Correspondence Adapter that encodes a handful of user-clicked cross-view matches into spatial geometric tokens. These sparse constraints propagate globally through the reconstruction transformer in a single forward pass to disambiguate camera pose and depth.",
-        "comparedGains": "Dramatically cuts geometric reconstruction error on ambiguous stereo pairs and the new Hard3DBench failure suite using just a few clicks, eliminating per-scene optimization while keeping feed-forward speed."
-      }
+        "mechanism": "Augments pretrained feed-forward 3D backbones with a lightweight **Point Correspondence Adapter** that encodes a handful of user-clicked **cross-view matches** into **spatial geometric tokens**. These sparse constraints propagate globally through the **reconstruction transformer** in a single forward pass to disambiguate **camera pose and depth**.",
+        "comparedGains": "Dramatically cuts geometric reconstruction error on ambiguous stereo pairs and the new **Hard3DBench** failure suite using just a few clicks, eliminating **per-scene optimization** while keeping feed-forward speed."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 4,
@@ -397,7 +415,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2605.22190v2/pipeline.png",
+        "https://arxiv.org/html/2605.22190v2/vis.png",
+        "https://arxiv.org/html/2605.22190v2/vis_ext.png",
+        "https://arxiv.org/html/2605.22190v2/basket_failure.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2605.22190",
         "pdf": "https://arxiv.org/pdf/2605.22190",
@@ -445,13 +468,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Pose-Dependent & Per-Scene 4DGS Pipelines",
-        "limitations": "Dynamic 4D Gaussian Splatting pipelines typically require pre-computed camera extrinsics via brittle SfM/COLMAP calibration and minutes-to-hours of per-scene optimization. Prior feed-forward dynamic baselines such as NeoVerse still struggle to recover coherent geometry and temporal motion simultaneously when camera poses are unknown."
+        "limitations": "Dynamic **4D Gaussian Splatting** pipelines typically require pre-computed **camera extrinsics** via brittle **SfM/COLMAP** calibration and minutes-to-hours of **per-scene optimization**. Prior feed-forward dynamic baselines such as **NeoVerse** still struggle to recover coherent geometry and temporal motion simultaneously when camera poses are unknown."
       },
       "achievedBreakthrough": {
         "tag": "Pose-Free Velocity-Decomposed 4DGS",
-        "mechanism": "Couples a bidirectional spatio-temporal motion encoder with a velocity-decomposed Gaussian decoder to jointly infer cross-view correspondence, canonical 3D Gaussians, and dynamic velocity trajectories directly from unposed multi-view videos in one feed-forward pass.",
-        "comparedGains": "Reaches 29.15 PSNR / 0.886 SSIM / 0.125 LPIPS on ExoRecon (+9.1 dB over NeoVerse’s ~20.03 PSNR), climbs to 31.95 PSNR with optional <5 s refinement, and achieves a ~+4 dB zero-shot PSNR lead on N3DV."
-      }
+        "mechanism": "Couples a **bidirectional spatio-temporal motion encoder** with a **velocity-decomposed Gaussian decoder** to jointly infer **cross-view correspondence**, **canonical 3D Gaussians**, and **dynamic velocity trajectories** directly from unposed multi-view videos in one feed-forward pass.",
+        "comparedGains": "Reaches 29.15 PSNR / 0.886 SSIM / 0.125 LPIPS on **ExoRecon** (+9.1 dB over **NeoVerse**’s ~20.03 PSNR), climbs to 31.95 PSNR with optional <5 s refinement, and achieves a ~+4 dB zero-shot PSNR lead on **N3DV**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 5,
@@ -473,7 +497,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2606.31777v1/teaser.png",
+        "https://arxiv.org/html/2606.31777v1/bdf_encdec.png",
+        "https://arxiv.org/html/2606.31777v1/vaeflow.png",
+        "https://arxiv.org/html/2606.31777v1/compexp.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2606.31777",
         "pdf": "https://arxiv.org/pdf/2606.31777",
@@ -521,13 +550,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Autoregressive Discrete Mesh Tokenization",
-        "limitations": "Native 3D mesh generators serialize vertices and faces into long discrete token sequences for autoregressive transformers, hitting severe quadratic context bottlenecks and structural collapse as polygon counts grow. Conversely, standard continuous 3D diffusion models output implicit SDFs or voxels whose iso-surface extraction yields overly dense, non-artist-grade triangulation."
+        "limitations": "Native 3D mesh generators serialize vertices and faces into long **discrete token sequences** for **autoregressive transformers**, hitting severe **quadratic context bottlenecks** and structural collapse as polygon counts grow. Conversely, standard **continuous 3D diffusion models** output implicit **SDFs** or **voxels** whose iso-surface extraction yields overly dense, non-artist-grade triangulation."
       },
       "achievedBreakthrough": {
         "tag": "Continuous Barycentric Dominance Fields",
-        "mechanism": "Encodes discrete vertex-to-face topological connectivity as a smooth continuous Barycentric Dominance Field (BDF) directly compatible with O-voxel continuous 3D diffusion backbones. Extended quad-style marching cubes and BDF-guided flood-fill then decode the generated field cleanly back into native triangle meshes.",
-        "comparedGains": "Breaks the autoregressive sequence-length wall to scale cleanly from low-poly (0–10k) to high-poly (0–40k faces) native meshes, maintaining strong Chamfer Distance, Normal Consistency, and Hausdorff Distance on Toys4k and ShapeNet where autoregressive generators collapse."
-      }
+        "mechanism": "Encodes discrete **vertex-to-face topological connectivity** as a smooth continuous **Barycentric Dominance Field (BDF)** directly compatible with **O-voxel** continuous 3D diffusion backbones. Extended **quad-style marching cubes** and **BDF-guided flood-fill** then decode the generated field cleanly back into native triangle meshes.",
+        "comparedGains": "Breaks the autoregressive sequence-length wall to scale cleanly from low-poly (0–10k) to high-poly (0–40k faces) native meshes, maintaining strong **Chamfer Distance**, **Normal Consistency**, and **Hausdorff Distance** on **Toys4k** and **ShapeNet** where autoregressive generators collapse."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 6,
@@ -549,7 +579,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2607.01202v2/teaser_v9.png",
+        "https://arxiv.org/html/2607.01202v2/in_the_wild.png",
+        "https://arxiv.org/html/2607.01202v2/overview.png",
+        "https://arxiv.org/html/2607.01202v2/qual.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2607.01202",
         "pdf": "https://arxiv.org/pdf/2607.01202",
@@ -597,13 +632,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Monocular 4DGS & Unconstrained Video NVS",
-        "limitations": "Monocular dynamic 3D Gaussian Splatting methods cannot hallucinate large occluded regions outside the narrow camera path, leaving severe holes and floaters at novel viewpoints. Pure video-diffusion novel-view synthesizers such as CAT4D or CogNVS generate plausible frames but lack a persistent, geometrically consistent 3D representation across arbitrary camera trajectories."
+        "limitations": "Monocular dynamic **3D Gaussian Splatting** methods cannot hallucinate large occluded regions outside the narrow camera path, leaving severe holes and floaters at novel viewpoints. Pure **video-diffusion novel-view synthesizers** such as **CAT4D** or **CogNVS** generate plausible frames but lack a persistent, geometrically consistent **3D representation** across arbitrary camera trajectories."
       },
       "achievedBreakthrough": {
         "tag": "G-Buffer Conditioned 4DGS World Distillation",
-        "mechanism": "Renders pixel-aligned 3D geometry, appearance, and scene-flow G-buffers from dynamic 3D Gaussians to condition a video diffusion prior, which synthesizes temporally consistent novel views of occluded regions and iteratively distills them back into a persistent 4DGS world.",
-        "comparedGains": "Outperforms Vista4D, CAT4D, CogNVS, and NeoVerse on both novel-view synthesis (PSNR/SSIM/LPIPS) and 3D motion tracking (PCK@0.05) across DyCheck, MultiCamVideo, and NVIDIA-LS."
-      }
+        "mechanism": "Renders pixel-aligned 3D geometry, appearance, and **scene-flow G-buffers** from **dynamic 3D Gaussians** to condition a **video diffusion prior**, which synthesizes temporally consistent novel views of occluded regions and iteratively distills them back into a persistent **4DGS world**.",
+        "comparedGains": "Outperforms **Vista4D**, **CAT4D**, **CogNVS**, and **NeoVerse** on both novel-view synthesis (PSNR/SSIM/LPIPS) and **3D motion tracking** (PCK@0.05) across **DyCheck**, **MultiCamVideo**, and **NVIDIA-LS**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 7,
@@ -625,7 +661,11 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2510.17269v2/finevision_pipline_poll.png",
+        "https://arxiv.org/html/2510.17269v2/contamination_heatmap_asterix_tr95_relative.png",
+        "https://arxiv.org/html/2510.17269v2/contamination_heatmap_combined_relative.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2510.17269",
         "pdf": "https://arxiv.org/pdf/2510.17269",
@@ -673,13 +713,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Fragmented, Noisy Public VLM Mixtures",
-        "limitations": "Open-source vision-language models have lagged proprietary systems largely because public training corpora are ad-hoc patchworks of 200+ overlapping datasets with inconsistent schemas, label noise, benchmark contamination, and incompatible GUI agent action formats."
+        "limitations": "Open-source **vision-language models** have lagged proprietary systems largely because public training corpora are ad-hoc patchworks of 200+ overlapping datasets with inconsistent schemas, **label noise**, **benchmark contamination**, and incompatible **GUI agent action formats**."
       },
       "achievedBreakthrough": {
         "tag": "HITL-Validated 24M Unified Open Corpus",
-        "mechanism": "Applies a semi-automated ingestion, schema harmonization, deduplication, and decontamination pipeline paired with human-in-the-loop auditing to consolidate 200+ raw sources into 185 cleanly validated subsets spanning perception, OCR, reasoning, and a unified GUI agent action space.",
-        "comparedGains": "Delivers 24M rigorously curated open training samples; VLMs trained on FineVision consistently outperform models trained on competing open data mixtures across multimodal perception, reasoning, OCR, and GUI agent suites."
-      }
+        "mechanism": "Applies a semi-automated ingestion, **schema harmonization**, **deduplication**, and **decontamination pipeline** paired with **human-in-the-loop auditing** to consolidate 200+ raw sources into 185 cleanly validated subsets spanning perception, OCR, reasoning, and a unified **GUI agent action space**.",
+        "comparedGains": "Delivers 24M rigorously curated open training samples; **VLMs** trained on **FineVision** consistently outperform models trained on competing open data mixtures across multimodal perception, reasoning, **OCR**, and **GUI agent** suites."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 8,
@@ -701,7 +742,11 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2610.27341v1/overview.png",
+        "https://arxiv.org/html/2610.27341v1/method.png",
+        "https://arxiv.org/html/2610.27341v1/data.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2610.27341",
         "pdf": "https://arxiv.org/pdf/2610.27341",
@@ -749,13 +794,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Multi-Turn External Crop & Zoom Loops",
-        "limitations": "When answering fine-grained queries on high-resolution images with tiny (<1% area) objects, standard VLMs miss critical visual details, while agentic think-with-images pipelines rely on brittle multi-turn tool calls to crop, zoom, and re-encode patches—multiplying latency and token cost."
+        "limitations": "When answering fine-grained queries on high-resolution images with tiny (<1% area) objects, standard **VLMs** miss critical visual details, while agentic **think-with-images** pipelines rely on brittle **multi-turn tool calls** to crop, zoom, and re-encode patches—multiplying latency and token cost."
       },
       "achievedBreakthrough": {
         "tag": "Single-Turn Implicit KV-Cache Boosting",
-        "mechanism": "Teaches the VLM to internally predict query-relevant image regions, align high-resolution patch features, and boost their salience directly inside the model’s KV cache within a single forward pass—refined via Reinforcement Learning and evaluated on the new 8,537-QA COCO-ObjQA benchmark.",
-        "comparedGains": "Eliminates multi-turn cropping overhead while lifting Qwen2.5-VL-7B by +10.2 pp on V* (72.4% → 82.6%), +7.6 pp on HR-Bench (66.0% → 73.6%), and +10.8 pp on COCO-ObjQA Small Objects (72.3% → 83.1%), reaching 88.6% V* and 80.2% HR-Bench on Qwen3-VL-8B."
-      }
+        "mechanism": "Teaches the VLM to internally predict **query-relevant image regions**, align **high-resolution patch features**, and boost their salience directly inside the model’s **KV cache** within a single forward pass—refined via **Reinforcement Learning** and evaluated on the new 8,537-QA **COCO-ObjQA** benchmark.",
+        "comparedGains": "Eliminates multi-turn cropping overhead while lifting **Qwen2.5-VL-7B** by +10.2 pp on V* (72.4% → 82.6%), +7.6 pp on **HR-Bench** (66.0% → 73.6%), and +10.8 pp on **COCO-ObjQA** Small Objects (72.3% → 83.1%), reaching 88.6% V* and 80.2% HR-Bench on **Qwen3-VL-8B**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 9,
@@ -777,7 +823,11 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2606.12105v1/figures/concept_figure.png",
+        "https://arxiv.org/html/2606.12105v1/figures/architect_mod.png",
+        "https://arxiv.org/html/2606.12105v1/figures/qual_eval_extended.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2606.12105",
         "pdf": "https://arxiv.org/pdf/2606.12105",
@@ -825,13 +875,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Synchronous Single-Clock Robot VLAs",
-        "limitations": "Conventional multimodal Vision-Language-Action models lock all sensors to a single synchronous control clock, forcing fast tactile and proprioceptive feedback loops to stall behind slow vision-language backbone inference. This latency causes jerky trajectories, delayed contact responses, and frequent failures on contact-rich manipulation tasks."
+        "limitations": "Conventional multimodal **Vision-Language-Action** models lock all sensors to a single **synchronous control clock**, forcing fast **tactile and proprioceptive feedback loops** to stall behind slow **vision-language backbone** inference. This latency causes jerky trajectories, delayed contact responses, and frequent failures on contact-rich manipulation tasks."
       },
       "achievedBreakthrough": {
         "tag": "100 Hz Decoupled Asynchronous Latent Buffers",
-        "mechanism": "Assigns each modality an independent latent buffer refreshed asynchronously at its native sensor rate, allowing a continuous 100 Hz action decoder to fuse fresh tactile and joint states with the latest semantic vision-language context without ever waiting on slow VLM ticks.",
-        "comparedGains": "Achieves 95.2% average success across 7 contact-rich real-world robotic manipulation tasks at 100 Hz—more than 2× the 40.95% success rate of the best synchronous VLA baseline."
-      }
+        "mechanism": "Assigns each modality an independent **latent buffer** refreshed asynchronously at its native sensor rate, allowing a continuous **100 Hz action decoder** to fuse fresh **tactile and joint states** with the latest semantic **vision-language context** without ever waiting on slow VLM ticks.",
+        "comparedGains": "Achieves 95.2% average success across 7 contact-rich real-world **robotic manipulation** tasks at **100 Hz**—more than 2× the 40.95% success rate of the best **synchronous VLA** baseline."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 10,
@@ -853,7 +904,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2506.21539v1/fig_1_3.png",
+        "https://arxiv.org/html/2506.21539v1/vis_action_model.png",
+        "https://arxiv.org/html/2506.21539v1/ck_7.png",
+        "https://arxiv.org/html/2506.21539v1/video_model_2.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2506.21539",
         "pdf": "https://arxiv.org/pdf/2506.21539",
@@ -901,13 +957,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Decoupled Policies & Drifting AR Chunks",
-        "limitations": "Standard VLA policies predict robot actions directly from observations without explicitly modeling environment physics, missing the predictive grounding of world models. Meanwhile, naïvely generating multi-step action chunks autoregressively suffers from compounding prediction drift because each action token attends to earlier imperfect action predictions."
+        "limitations": "Standard **VLA policies** predict robot actions directly from observations without explicitly modeling **environment physics**, missing the predictive grounding of **world models**. Meanwhile, naïvely generating multi-step **action chunks** autoregressively suffers from **compounding prediction drift** because each action token attends to earlier imperfect action predictions."
       },
       "achievedBreakthrough": {
         "tag": "Unified Action-World Autoregressive Model",
-        "mechanism": "Unifies image-to-action control and action-to-future-image world modeling inside a single autoregressive transformer so physical dynamics directly strengthen policy learning, paired with a selective action-chunk attention mask that blocks prior action tokens from propagating compounding drift.",
-        "comparedGains": "Reaches 97.4% success rate on the LIBERO simulation benchmark without external action pretraining, alongside strong real-world LeRobot manipulation improvements."
-      }
+        "mechanism": "Unifies **image-to-action control** and **action-to-future-image world modeling** inside a single **autoregressive transformer** so physical dynamics directly strengthen policy learning, paired with a selective **action-chunk attention mask** that blocks prior action tokens from propagating compounding drift.",
+        "comparedGains": "Reaches 97.4% success rate on the **LIBERO** simulation benchmark without external **action pretraining**, alongside strong real-world **LeRobot** manipulation improvements."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 11,
@@ -929,7 +986,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2611.12382v1/pipeline.png",
+        "https://arxiv.org/html/2611.12382v1/nc_dac_collision_four_panel.png",
+        "https://arxiv.org/html/2611.12382v1/tsne_speed_only_concat_cache.png",
+        "https://arxiv.org/html/2611.12382v1/nc_dac_collision_supp_grid.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2611.12382",
         "pdf": "https://arxiv.org/pdf/2611.12382",
@@ -977,13 +1039,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Direct Language-to-Waypoint Driving VLAs",
-        "limitations": "End-to-end driving VLAs typically regress continuous meter-level ego waypoints directly from high-level chain-of-thought text, creating a sharp semantic-to-coordinate mismatch. High-level intents lack explicit geometric grounding, causing unstable trajectories and closed-loop planning errors."
+        "limitations": "End-to-end **driving VLAs** typically regress continuous meter-level **ego waypoints** directly from high-level **chain-of-thought** text, creating a sharp **semantic-to-coordinate mismatch**. High-level intents lack explicit geometric grounding, causing unstable trajectories and closed-loop planning errors."
       },
       "achievedBreakthrough": {
         "tag": "Discrete Differential Action Condition (TrajCond)",
-        "mechanism": "Inserts TrajCond—an intermediate sequence of discrete 1D differential action tokens—between semantic scene reasoning and continuous waypoint decoding inside a unified autoregressive VLA, explicitly bridging linguistic intent and geometric vehicle kinematics.",
-        "comparedGains": "Consistently outperforms direct continuous-waypoint driving VLA baselines on both closed-loop and open-loop planning benchmarks across NAVSIM, nuScenes, and NeuroNCAP."
-      }
+        "mechanism": "Inserts **TrajCond**—an intermediate sequence of discrete **1D differential action tokens**—between **semantic scene reasoning** and **continuous waypoint decoding** inside a unified **autoregressive VLA**, explicitly bridging linguistic intent and geometric vehicle kinematics.",
+        "comparedGains": "Consistently outperforms direct **continuous-waypoint** driving VLA baselines on both closed-loop and open-loop planning benchmarks across **NAVSIM**, **nuScenes**, and **NeuroNCAP**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 12,
@@ -1005,7 +1068,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2605.23523v1/x1.png",
+        "https://arxiv.org/html/2605.23523v1/framework_v2.png",
+        "https://arxiv.org/html/2605.23523v1/quali.png",
+        "https://arxiv.org/html/2605.23523v1/joint.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2605.23523",
         "pdf": "https://arxiv.org/pdf/2605.23523",
@@ -1053,13 +1121,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Visual-Only or Rigid-Assumption 6DoF Trackers",
-        "limitations": "Appearance-based 6DoF object pose trackers lose lock whenever human fingers wrap around and heavily occlude a manipulated object. Conversely, trackers that naïvely bind object pose to hand kinematics fail whenever the object slips, rotates in-hand, or undergoes re-grasping transitions."
+        "limitations": "Appearance-based **6DoF object pose trackers** lose lock whenever human fingers wrap around and heavily occlude a manipulated object. Conversely, trackers that naïvely bind object pose to **hand kinematics** fail whenever the object slips, rotates in-hand, or undergoes **re-grasping transitions**."
       },
       "achievedBreakthrough": {
         "tag": "Selective Hand-Object Trust Gating",
-        "mechanism": "Fuses visible object appearance cues with 3D articulated hand-pose kinematics through a learned trust gate that dynamically detects rigid grasp coupling versus in-hand slip—leaning on hand motion during heavy occlusion and disengaging during contact transitions.",
-        "comparedGains": "Achieves lower Absolute/Relative Trajectory Error (ATE, ARE, RTE, RRE) and higher temporal consistency (TCCR, TCCT) under severe hand occlusion, directly improving downstream robot manipulation trajectory transfer."
-      }
+        "mechanism": "Fuses visible **object appearance cues** with **3D articulated hand-pose kinematics** through a learned **trust gate** that dynamically detects **rigid grasp coupling** versus **in-hand slip**—leaning on hand motion during heavy occlusion and disengaging during contact transitions.",
+        "comparedGains": "Achieves lower **Absolute/Relative Trajectory Error (ATE, ARE, RTE, RRE)** and higher **temporal consistency (TCCR, TCCT)** under severe hand occlusion, directly improving downstream **robot manipulation** trajectory transfer."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 13,
@@ -1081,7 +1150,11 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2605.06537v2/into_fig_0505_cropped.png",
+        "https://arxiv.org/html/2605.06537v2/pipeline.png",
+        "https://arxiv.org/html/2605.06537v2/mlvbench_demo_0506_cropped.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2605.06537",
         "pdf": "https://arxiv.org/pdf/2605.06537",
@@ -1129,13 +1202,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Short-Clip Benchmarks & Uniform Frame Scaling",
-        "limitations": "Existing medical video benchmarks evaluate short, pre-trimmed clips that hide the true difficulty of real clinical procedures lasting hours. Under long-context video, standard MLLMs rely on naïve uniform frame sampling that drowns decisive split-second clinical events in overwhelming anatomical redundancy and triggers severe attention drift."
+        "limitations": "Existing **medical video benchmarks** evaluate short, pre-trimmed clips that hide the true difficulty of real clinical procedures lasting hours. Under **long-context video**, standard **MLLMs** rely on naïve **uniform frame sampling** that drowns decisive split-second clinical events in overwhelming anatomical redundancy and triggers severe **attention drift**."
       },
       "achievedBreakthrough": {
         "tag": "Extreme-Sparsity 759h Clinical Benchmark",
-        "mechanism": "Introduces 759 hours of unedited surgical, endoscopic, and ultrasound procedures with 1,253 evidence-grounded questions averaging just 0.166% decisive evidence frames per video, establishing a rigorous testbed for retrieval-before-reasoning clinical video understanding.",
-        "comparedGains": "Exposes a massive capability ceiling across frontier general, medical, and long-video MLLMs—with the top model peaking at just 41.1% accuracy—proving that scaling frame counts alone fails without targeted clinical retrieval."
-      }
+        "mechanism": "Introduces 759 hours of unedited **surgical, endoscopic, and ultrasound procedures** with 1,253 **evidence-grounded questions** averaging just 0.166% decisive **evidence frames** per video, establishing a rigorous testbed for **retrieval-before-reasoning** clinical video understanding.",
+        "comparedGains": "Exposes a massive capability ceiling across frontier general, medical, and **long-video MLLMs**—with the top model peaking at just 41.1% accuracy—proving that scaling frame counts alone fails without targeted **clinical retrieval**."
+      },
+      "hasOriginalFigure": true
     },
     {
       "id": 14,
@@ -1157,7 +1231,12 @@ window.CONFERENCES["neurips2026"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2606.23503v2/images/s2naip_aerial.png",
+        "https://arxiv.org/html/2606.23503v2/images/s2naip_s2.png",
+        "https://arxiv.org/html/2606.23503v2/images/s2naip_l7.png",
+        "https://arxiv.org/html/2606.23503v2/images/crop.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2606.23503",
         "pdf": "https://arxiv.org/pdf/2606.23503",
@@ -1205,13 +1284,14 @@ window.CONFERENCES["neurips2026"] = {
       ],
       "priorParadigm": {
         "tag": "Fixed-Patch, Sensor-Specific EO ViTs",
-        "limitations": "Standard Vision Transformers assume fixed RGB channel counts and uniform pixel scales, forcing Earth Observation pipelines to either train separate encoders for optical, SAR radar, hyperspectral, and elevation sensors or destructively resample imagery to a fixed ground-sampling distance."
+        "limitations": "Standard **Vision Transformers** assume fixed **RGB channel counts** and uniform pixel scales, forcing **Earth Observation** pipelines to either train separate encoders for optical, **SAR radar**, **hyperspectral**, and elevation sensors or destructively resample imagery to a fixed **ground-sampling distance**."
       },
       "achievedBreakthrough": {
         "tag": "Universal Shared-Weight Patch Encoder",
-        "mechanism": "Replaces rigid patch projectors with a Universal Patch Encoder (UPE) using one shared set of weights to map arbitrary spatial, spectral, and temporal satellite patches into a unified latent token space, while decoupling output feature resolution from input patch size in a single forward pass.",
-        "comparedGains": "Eliminates image resampling and sensor-specific adapters while achieving strong unified classification and pixel-dense segmentation across GeoBench, PANGEABench, and SpectralEarth."
-      }
+        "mechanism": "Replaces rigid patch projectors with a **Universal Patch Encoder (UPE)** using one shared set of weights to map arbitrary **spatial, spectral, and temporal satellite patches** into a unified **latent token space**, while decoupling **output feature resolution** from **input patch size** in a single forward pass.",
+        "comparedGains": "Eliminates image resampling and sensor-specific adapters while achieving strong unified classification and pixel-dense segmentation across **GeoBench**, **PANGEABench**, and **SpectralEarth**."
+      },
+      "hasOriginalFigure": true
     }
   ]
 };

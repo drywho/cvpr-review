@@ -7,7 +7,7 @@ window.CONFERENCES["iccv2025"] = {
   "year": "2025",
   "mainSubject": {
     "headline": "Physically Grounded Generation, Self-Supervised 3D & Multimodal Reasoning",
-    "summary": "ICCV 2025 in Honolulu marked a decisive transition from purely digital visual synthesis to physically buildable 3D structures, self-supervised 3D view synthesis without pose labels, and structured step-by-step multimodal reasoning. Across 11,239 submissions and ~2,700 accepted papers, the community converged on unified world models, inversion-free flow editing, and real-time streaming and optical vision systems.",
+    "summary": "ICCV 2025 in Honolulu marked a decisive transition from purely digital visual synthesis to **physically buildable 3D structures**, **self-supervised 3D view synthesis** without pose labels, and structured step-by-step **multimodal reasoning**. Across 11,239 submissions and ~2,700 accepted papers, the community converged on **unified world models**, **inversion-free flow editing**, and real-time **streaming and optical vision systems**.",
     "tags": [
       "Physically Buildable 3D",
       "Flow Matching & World Models",
@@ -86,31 +86,31 @@ window.CONFERENCES["iccv2025"] = {
       "paperKey": "brickgpt",
       "award": "★ Marr Prize (Best Paper)",
       "title": "BrickGPT: Physically Stable & Buildable Brick Structures from Text",
-      "oneLiner": "Reframes text-to-3D as autoregressive next-brick prediction with real-time physics rollback so generated models are actually buildable by humans and robots."
+      "oneLiner": "Reframes text-to-3D as **autoregressive next-brick prediction** with real-time **physics rollback** so generated models are actually buildable by humans and robots."
     },
     {
       "paperKey": "flowedit",
       "award": "★ Best Student Paper",
       "title": "FlowEdit: Inversion-Free Text-Based Editing for Flow Models",
-      "oneLiner": "Constructs a direct ODE trajectory between source and target distributions in FLUX and SD3, eliminating noise inversion and per-image optimization."
+      "oneLiner": "Constructs a **direct ODE trajectory** between source and target distributions in **FLUX** and **SD3**, eliminating **noise inversion** and per-image optimization."
     },
     {
       "paperKey": "rayzer",
       "award": "✦ Best Paper Honorable Mention",
       "title": "RayZer: Self-Supervised Large View Synthesis Without 3D Labels",
-      "oneLiner": "Learns novel view synthesis purely from unposed multi-view images via ray-structured Transformers, rivaling or surpassing pose-supervised oracle models."
+      "oneLiner": "Learns **novel view synthesis** purely from **unposed multi-view images** via **ray-structured Transformers**, rivaling or surpassing pose-supervised oracle models."
     },
     {
       "paperKey": "svaf",
       "award": "✦ Best Paper Honorable Mention",
       "title": "Spatially-Varying Autofocus via Programmable Optics",
-      "oneLiner": "Combines Lohmann lenses with a phase-only SLM to focus each pixel region at independent depths simultaneously for real-time all-in-focus imaging."
+      "oneLiner": "Combines **Lohmann lenses** with a **phase-only SLM** to focus each pixel region at independent depths simultaneously for real-time **all-in-focus imaging**."
     },
     {
       "paperKey": "llava-cot",
       "award": "◆ VLM Reasoning Spotlight",
       "title": "LLaVA-CoT: Structured Step-by-Step Multimodal Reasoning",
-      "oneLiner": "Introduces 4-stage visual reasoning and stage-wise retracing search (SWIRES), boosting an 11B VLM by +9.4% to rival much larger frontier models."
+      "oneLiner": "Introduces **4-stage visual reasoning** and **stage-wise retracing search (SWIRES)**, boosting an 11B VLM by +9.4% to rival much larger frontier models."
     }
   ],
   "takeaways": [
@@ -118,35 +118,35 @@ window.CONFERENCES["iccv2025"] = {
       "num": "01",
       "color": "blue",
       "title": "Physical Grounding Over Pure Pixels",
-      "desc": "From BrickGPT's structural stability checks to VLN-PE's physical embodiment disparities and Spatially-Varying Autofocus optics, ICCV 2025 rewarded models anchored in real-world physics and hardware."
+      "desc": "From **BrickGPT**'s **structural stability checks** to **VLN-PE**'s **physical embodiment disparities** and **Spatially-Varying Autofocus optics**, ICCV 2025 rewarded models anchored in real-world physics and hardware."
     },
     {
       "num": "02",
       "color": "emerald",
       "title": "Self-Supervised & Feed-Forward 3D/4D",
-      "desc": "RayZer, Aether, and MVTracker show that pose-free, feed-forward Transformers can replace brittle COLMAP pipelines and per-scene optimization while scaling cleanly across views and dynamic scenes."
+      "desc": "**RayZer**, **Aether**, and **MVTracker** show that **pose-free, feed-forward Transformers** can replace brittle **COLMAP pipelines** and **per-scene optimization** while scaling cleanly across views and dynamic scenes."
     },
     {
       "num": "03",
       "color": "amber",
       "title": "Flow Matching & Long-Context World Models",
-      "desc": "FlowEdit eliminates inversion bottlenecks in modern flow models, while State-Space Video World Models and DrivingGPT unify long-horizon temporal memory with action-conditioned planning."
+      "desc": "**FlowEdit** eliminates **inversion bottlenecks** in modern **flow models**, while **State-Space Video World Models** and **DrivingGPT** unify **long-horizon temporal memory** with **action-conditioned planning**."
     },
     {
       "num": "04",
       "color": "rose",
       "title": "Structured & Interpretable Multimodal Reasoning",
-      "desc": "VLMs moved beyond single-pass captions toward explicit multi-stage reasoning with test-time search (LLaVA-CoT) and causal token-level visual attribution (TAM)."
+      "desc": "VLMs moved beyond single-pass captions toward explicit **multi-stage reasoning** with **test-time search** (**LLaVA-CoT**) and **causal token-level visual attribution** (**TAM**)."
     }
   ],
   "fieldSummaries": {
-    "3d4d": "From pose-dependent COLMAP preprocessing and fragmented 3D/4D specialists → to self-supervised, pose-free view synthesis (RayZer) and unified geometry-aware 4D world models (Aether) trained cleanly in feed-forward Transformers.",
-    "3dgen": "From purely digital, physically floating 3D meshes and view-inconsistent 2D lifts → to structurally verified, robot-buildable interlocking assemblies (BrickGPT) and video-diffusion-guided explicit 3D Gaussian scenes (GGS).",
-    "genvid": "From error-prone noise-inversion image editing and quadratic-memory short-horizon video models → to direct inversion-free ODE flow transport (FlowEdit) and linear-time causal state-space world memory (SSM Video World Models).",
-    "vlm": "From opaque single-pass visual answers and context-polluted attention maps → to structured 4-stage multimodal reasoning with test-time retracing (LLaVA-CoT) and causal token-level visual attribution (TAM).",
-    "embodied": "From decoupled perception-planning stacks and idealized frictionless simulators → to unified autoregressive driving world-model planners (DrivingGPT) and physically grounded cross-embodiment navigation benchmarks (VLN-PE).",
-    "classic": "From slow per-video optimization or monocular depth ambiguity and offline lookahead video encoders → to real-time feed-forward multi-view 3D point tracking (MVTracker) and causal KV-cached streaming video backbones (StreamFormer).",
-    "medical": "From single-plane optical lenses and annotation-starved rare MRI pipelines → to programmable per-pixel non-planar autofocus optics (Spatially-Varying Autofocus) and mask-conditioned synthetic MRI data engines (MRGen)."
+    "3d4d": "From pose-dependent **COLMAP preprocessing** and fragmented 3D/4D specialists → to **self-supervised, pose-free view synthesis** (**RayZer**) and **unified geometry-aware 4D world models** (**Aether**) trained cleanly in **feed-forward Transformers**.",
+    "3dgen": "From purely digital, physically floating **3D meshes** and view-inconsistent 2D lifts → to structurally verified, robot-buildable **interlocking assemblies** (**BrickGPT**) and **video-diffusion-guided explicit 3D Gaussian scenes** (**GGS**).",
+    "genvid": "From error-prone **noise-inversion image editing** and quadratic-memory short-horizon video models → to direct **inversion-free ODE flow transport** (**FlowEdit**) and **linear-time causal state-space world memory** (**SSM Video World Models**).",
+    "vlm": "From opaque single-pass visual answers and context-polluted **attention maps** → to **structured 4-stage multimodal reasoning** with **test-time retracing** (**LLaVA-CoT**) and **causal token-level visual attribution** (**TAM**).",
+    "embodied": "From decoupled **perception-planning stacks** and idealized frictionless simulators → to **unified autoregressive driving world-model planners** (**DrivingGPT**) and physically grounded **cross-embodiment navigation benchmarks** (**VLN-PE**).",
+    "classic": "From slow per-video optimization or **monocular depth ambiguity** and offline lookahead video encoders → to real-time feed-forward **multi-view 3D point tracking** (**MVTracker**) and **causal KV-cached streaming video backbones** (**StreamFormer**).",
+    "medical": "From **single-plane optical lenses** and annotation-starved rare MRI pipelines → to **programmable per-pixel non-planar autofocus optics** (**Spatially-Varying Autofocus**) and **mask-conditioned synthetic MRI data engines** (**MRGen**)."
   },
   "papers": [
     {
@@ -170,7 +170,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2505.05469v3/dataset_brickgpt.png",
+        "https://arxiv.org/html/2505.05469v3/overview_brickgpt.png",
+        "https://arxiv.org/html/2505.05469v3/force_model.png",
+        "https://arxiv.org/html/2505.05469v3/results.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2505.05469",
         "pdf": "https://arxiv.org/pdf/2505.05469",
@@ -181,12 +186,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "Instead of generating floating digital 3D meshes, BrickGPT uses an LLM to predict interlocking bricks one by one and rolls back any step that would make the real-world structure collapse.",
       "priorParadigm": {
         "tag": "Unconstrained Digital Mesh Generation",
-        "limitations": "Previous text-to-3D pipelines (e.g., SDS-based NeRFs, 3D diffusion, and mesh/voxel generators like LGM or MeshGPT) optimized purely for visual appearance without modeling gravity, load-bearing connectivity, or discrete part tolerances. As a result, generated shapes routinely contained floating components, thin cantilevered overhangs, or non-interlocking geometry that collapsed immediately if converted into physical bricks or handed to assembly robots."
+        "limitations": "Previous text-to-3D pipelines (e.g., **SDS-based NeRFs**, **3D diffusion**, and **mesh/voxel generators** like **LGM** or **MeshGPT**) optimized purely for visual appearance without modeling **gravity**, **load-bearing connectivity**, or discrete part tolerances. As a result, generated shapes routinely contained floating components, thin cantilevered overhangs, or non-interlocking geometry that collapsed immediately if converted into physical bricks or handed to assembly robots."
       },
       "achievedBreakthrough": {
         "tag": "Physics-Verified Autoregressive Brick Assembly",
-        "mechanism": "BrickGPT reframes text-to-3D as autoregressive next-brick prediction using a fine-tuned Llama-3.2-1B-Instruct model trained on 47,000+ structurally validated assemblies (StableText2Brick). During decoding, an inline physics verifier checks collision constraints and static equilibrium at every step, rejecting invalid placements and rolling back unstable token sequences before they propagate.",
-        "comparedGains": "Reaches near-100% physical stability across 28,000+ unique 3D object types—eliminating the structural collapse failure mode of voxelized mesh-to-brick baselines—and demonstrates end-to-end real-world assembly by both human builders and dual-arm robotic manipulators."
+        "mechanism": "**BrickGPT** reframes text-to-3D as **autoregressive next-brick prediction** using a fine-tuned **Llama-3.2-1B-Instruct** model trained on 47,000+ structurally validated assemblies (**StableText2Brick**). During decoding, an **inline physics verifier** checks **collision constraints** and **static equilibrium** at every step, rejecting invalid placements and rolling back unstable token sequences before they propagate.",
+        "comparedGains": "Reaches near-100% **physical stability** across 28,000+ unique 3D object types—eliminating the structural collapse failure mode of **voxelized mesh-to-brick baselines**—and demonstrates end-to-end real-world assembly by both human builders and **dual-arm robotic manipulators**."
       },
       "breakthrough": "Formulates text-to-3D generation as autoregressive next-brick prediction (fine-tuned from Llama-3.2-1B-Instruct) paired with real-time physics-aware stability verification and token-level rollback, trained on the 47,000-structure StableText2Brick dataset.",
       "metrics": "Trained on 47,000+ physically stable brick assemblies across 28,000+ unique 3D objects; achieves near-100% physical stability and demonstrated real-world assembly by both humans and dual-arm robots.",
@@ -224,7 +229,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Produces physically stable brick blueprints ready for manual or robotic construction."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 2,
@@ -247,7 +253,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2412.08629v2/method_reinterp.png",
+        "https://arxiv.org/html/2412.08629v2/cats_dogs.png",
+        "https://arxiv.org/html/2412.08629v2/results.png",
+        "https://arxiv.org/html/2412.08629v2/comparisons.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2412.08629",
         "pdf": "https://arxiv.org/pdf/2412.08629",
@@ -258,12 +269,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "FlowEdit edits real images using text prompts by steering directly from the source image distribution to the target distribution, skipping the error-prone detour through pure Gaussian noise.",
       "priorParadigm": {
         "tag": "Noise-Inversion Diffusion & Flow Editing",
-        "limitations": "Prior text-driven real-image editors (such as DDIM inversion, Null-Text Inversion, and RF-Inversion) first mapped the input image all the way back into pure Gaussian noise before re-denoising under the target prompt. This two-stage detour accumulates discretization and inversion drift, distorts unedited background structure, or demands slow per-image latent optimization and architecture-specific attention hooks."
+        "limitations": "Prior text-driven real-image editors (such as **DDIM inversion**, **Null-Text Inversion**, and **RF-Inversion**) first mapped the input image all the way back into **pure Gaussian noise** before re-denoising under the target prompt. This two-stage detour accumulates **discretization and inversion drift**, distorts unedited background structure, or demands slow **per-image latent optimization** and architecture-specific attention hooks."
       },
       "achievedBreakthrough": {
         "tag": "Direct Inversion-Free ODE Flow Transport",
-        "mechanism": "FlowEdit constructs a direct ODE trajectory between the source-text and target-text distributions by integrating the velocity difference between target-conditioned and source-conditioned flow predictions at shared noise levels. Because it bypasses the intermediate Gaussian noise endpoint entirely, it works out-of-the-box on pre-trained flow-matching models like FLUX and Stable Diffusion 3 without inversion or fine-tuning.",
-        "comparedGains": "Eliminates per-image optimization and inversion error while achieving strictly lower transport cost than inversion-based baselines, outperforming DDIM and RF-Inversion editors on both unedited structure preservation and target prompt alignment across FLUX and SD3."
+        "mechanism": "**FlowEdit** constructs a **direct ODE trajectory** between the source-text and target-text distributions by integrating the **velocity difference** between target-conditioned and source-conditioned flow predictions at shared noise levels. Because it bypasses the intermediate Gaussian noise endpoint entirely, it works out-of-the-box on pre-trained **flow-matching models** like **FLUX** and **Stable Diffusion 3** without inversion or fine-tuning.",
+        "comparedGains": "Eliminates per-image optimization and inversion error while achieving strictly lower **transport cost** than inversion-based baselines, outperforming **DDIM** and **RF-Inversion** editors on both unedited structure preservation and target prompt alignment across **FLUX** and **SD3**."
       },
       "breakthrough": "Constructs an inversion-free, optimization-free, and model-agnostic ODE trajectory directly linking source-text and target-text distributions using velocity differences from pre-trained flow-matching models (FLUX and Stable Diffusion 3).",
       "metrics": "Zero per-image optimization and lower transport cost than inversion-based baselines; outperforms DDIM/RF-inversion editors in structure preservation and text alignment on FLUX and SD3.",
@@ -301,7 +312,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Delivers sharp semantic edits while retaining unedited background and layout fidelity."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 3,
@@ -324,7 +336,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2505.00702v1/framework3.png",
+        "https://arxiv.org/html/2505.00702v1/model3.png",
+        "https://arxiv.org/html/2505.00702v1/vis_main1.png",
+        "https://arxiv.org/html/2505.00702v1/vis_main2.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2505.00702",
         "pdf": "https://arxiv.org/pdf/2505.00702",
@@ -335,12 +352,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "RayZer learns to synthesize novel 3D camera views purely from raw unposed multi-view photos—no COLMAP camera poses or 3D geometry labels required.",
       "priorParadigm": {
         "tag": "COLMAP-Supervised Pose-Dependent NVS",
-        "limitations": "Large feed-forward novel view synthesis models (such as GS-LRM and LVSM) and traditional NeRF/3DGS pipelines relied heavily on ground-truth or COLMAP-estimated camera poses and 3D geometry labels during both training and inference. Running SfM preprocessing on large-scale internet video is computationally expensive, brittle on textureless or low-overlap scenes, and imposes a hard data-scaling bottleneck."
+        "limitations": "Large feed-forward novel view synthesis models (such as **GS-LRM** and **LVSM**) and traditional **NeRF/3DGS pipelines** relied heavily on ground-truth or **COLMAP-estimated camera poses** and 3D geometry labels during both training and inference. Running **SfM preprocessing** on large-scale internet video is computationally expensive, brittle on textureless or low-overlap scenes, and imposes a hard data-scaling bottleneck."
       },
       "achievedBreakthrough": {
         "tag": "Self-Supervised Pose-Free Ray Transformers",
-        "mechanism": "RayZer trains a plain Transformer end-to-end from uncalibrated multi-view images with zero 3D or pose supervision by splitting inputs into context and target sets. A ray estimator predicts relative camera rays across all views, a reconstructor encodes context views into ray-aligned latent scene tokens, and a renderer synthesizes target views supervised purely by RGB photometric reconstruction loss.",
-        "comparedGains": "Eliminates COLMAP preprocessing failures and 3D annotation requirements while matching or surpassing fully pose-supervised oracle models (GS-LRM and LVSM) on novel view synthesis benchmarks."
+        "mechanism": "**RayZer** trains a plain **Transformer** end-to-end from uncalibrated multi-view images with zero 3D or pose supervision by splitting inputs into context and target sets. A **ray estimator** predicts **relative camera rays** across all views, a reconstructor encodes context views into **ray-aligned latent scene tokens**, and a renderer synthesizes target views supervised purely by **RGB photometric reconstruction loss**.",
+        "comparedGains": "Eliminates **COLMAP preprocessing** failures and 3D annotation requirements while matching or surpassing fully pose-supervised oracle models (**GS-LRM** and **LVSM**) on **novel view synthesis** benchmarks."
       },
       "breakthrough": "Splits uncalibrated input views into context and target sets, jointly estimating camera rays and latent scene tokens with plain Transformers trained end-to-end via photometric reconstruction loss alone.",
       "metrics": "Matches or surpasses fully pose-supervised oracle baselines (GS-LRM and LVSM) on novel view synthesis while eliminating COLMAP preprocessing failures.",
@@ -378,7 +395,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Renders target views I_B from predicted rays, supervising the entire model via RGB loss."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 4,
@@ -409,12 +427,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "Traditional camera lenses can only focus on one flat plane at a time; this computational camera focuses every pixel region onto its own custom depth simultaneously for sharp, non-planar imaging.",
       "priorParadigm": {
         "tag": "Planar Lenses & Multi-Shot Focus Stacking",
-        "limitations": "Conventional camera optics enforce a single flat focal plane, forcing wide-aperture captures of tilted or multi-depth 3D scenes to blur foreground or background subjects. Existing workarounds either sacrifice light efficiency via tiny apertures, lose spatial resolution in microlens light-field cameras, or introduce motion ghosting through sequential multi-shot focus stacking."
+        "limitations": "Conventional camera optics enforce a **single flat focal plane**, forcing wide-aperture captures of tilted or multi-depth 3D scenes to blur foreground or background subjects. Existing workarounds either sacrifice light efficiency via tiny apertures, lose spatial resolution in **microlens light-field cameras**, or introduce motion ghosting through sequential **multi-shot focus stacking**."
       },
       "achievedBreakthrough": {
         "tag": "Programmable Non-Planar Optical Autofocus",
-        "mechanism": "Spatially-Varying Autofocus pairs focus-tunable Lohmann lenses with a phase-only spatial light modulator (SLM) so different pixel regions receive independent optical focal power simultaneously. An iterative contrast- and disparity-based autofocus loop estimates scene depth online and dynamically bends the curved focal surface to conform to arbitrary 3D scene geometry.",
-        "comparedGains": "Captures full-resolution, wide-aperture, optically all-in-focus images of complex non-planar 3D scenes in a single shot—avoiding both the resolution penalty of light-field sensors and the motion blur of multi-frame focus stacking."
+        "mechanism": "**Spatially-Varying Autofocus** pairs focus-tunable **Lohmann lenses** with a **phase-only spatial light modulator (SLM)** so different pixel regions receive independent **optical focal power** simultaneously. An iterative **contrast- and disparity-based autofocus loop** estimates scene depth online and dynamically bends the **curved focal surface** to conform to arbitrary 3D scene geometry.",
+        "comparedGains": "Captures full-resolution, wide-aperture, optically **all-in-focus images** of complex non-planar 3D scenes in a single shot—avoiding both the resolution penalty of **light-field sensors** and the motion blur of **multi-frame focus stacking**."
       },
       "breakthrough": "Pairs programmable Lohmann lenses with a phase-only spatial light modulator (SLM) and an iterative contrast/disparity autofocus algorithm to optically bend the focal surface to match complex 3D scene geometry in real time.",
       "metrics": "Captures optically all-in-focus non-planar scenes in a single shot without the spatial resolution loss of light-field cameras or the motion blur of multi-shot focus stacking.",
@@ -452,7 +470,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Produces sharp, full-aperture images across arbitrary non-planar geometries."
         }
-      ]
+      ],
+      "hasOriginalFigure": false
     },
     {
       "id": 5,
@@ -474,7 +493,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2503.18945v3/data_example.png",
+        "https://arxiv.org/html/2503.18945v3/data_pipeline.png",
+        "https://arxiv.org/html/2503.18945v3/model_pipeline.png",
+        "https://arxiv.org/html/2503.18945v3/more_vis.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2503.18945",
         "pdf": "https://arxiv.org/pdf/2503.18945",
@@ -484,12 +508,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "Aether is a single geometry-aware world model that simultaneously reconstructs 4D dynamic scenes, predicts future video from camera actions, and plans visual paths to a goal.",
       "priorParadigm": {
         "tag": "Siloed Reconstruction, Video & Planning Models",
-        "limitations": "Previous spatial AI stacks trained separate specialized models for 4D dynamic reconstruction, action-conditioned video generation, and goal-directed visual planning. Purely 2D video generators lacked explicit 3D geometric consistency, while 4D reconstruction models could not imagine future camera rollouts or plan trajectories—and real-world 4D ground-truth supervision remained severely scarce."
+        "limitations": "Previous spatial AI stacks trained separate specialized models for **4D dynamic reconstruction**, **action-conditioned video generation**, and **goal-directed visual planning**. Purely **2D video generators** lacked explicit 3D geometric consistency, while 4D reconstruction models could not imagine future camera rollouts or plan trajectories—and real-world 4D ground-truth supervision remained severely scarce."
       },
       "achievedBreakthrough": {
         "tag": "Geometry-Aware Unified 4D World Model",
-        "mechanism": "Aether unifies 4D dynamic reconstruction, camera-conditioned video prediction, and goal-conditioned visual planning inside a single task-interleaved Diffusion Transformer. By encoding camera trajectories as a shared geometric action space alongside interleaved RGB and depth/ray latents, the model learns transferable 4D physics purely from synthetic training data.",
-        "comparedGains": "Achieves strong zero-shot synthetic-to-real transfer across real-world 4D reconstruction, camera-controlled video generation, and visual path planning within one unified backbone—earning the ICCV 2025 RIWM Outstanding Paper Award."
+        "mechanism": "**Aether** unifies **4D dynamic reconstruction**, **camera-conditioned video prediction**, and **goal-conditioned visual planning** inside a single **task-interleaved Diffusion Transformer**. By encoding camera trajectories as a shared **geometric action space** alongside interleaved RGB and **depth/ray latents**, the model learns transferable 4D physics purely from synthetic training data.",
+        "comparedGains": "Achieves strong **zero-shot synthetic-to-real transfer** across real-world **4D reconstruction**, **camera-controlled video generation**, and **visual path planning** within one unified backbone—earning the ICCV 2025 RIWM Outstanding Paper Award."
       },
       "breakthrough": "Unifies 4D dynamic reconstruction, action-conditioned video prediction, and goal-conditioned visual planning via task-interleaved feature learning and geometry-informed camera-trajectory action spaces, trained purely on synthetic data.",
       "metrics": "Achieves strong zero-shot synthetic-to-real generalization across real-world 4D reconstruction, camera-controlled video generation, and visual planning; won the ICCV 2025 RIWM Outstanding Paper Award.",
@@ -527,7 +551,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Outputs dynamic 4D point clouds, action-conditioned rollouts, or goal-reaching plans."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 6,
@@ -549,7 +574,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2503.13272v1/assets/system.png",
+        "https://arxiv.org/html/2503.13272v1/assets/baselinecomp.jpg",
+        "https://arxiv.org/html/2503.13272v1/assets/baselinecomp_2.jpg",
+        "https://arxiv.org/html/2503.13272v1/assets/distillation.jpg"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2503.13272",
         "pdf": "https://arxiv.org/pdf/2503.13272",
@@ -558,12 +588,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "Instead of generating inconsistent 2D video frames and hoping they form a 3D world, GGS couples a pre-trained video diffusion model directly with 3D Gaussian primitives to synthesize coherent 3D scenes.",
       "priorParadigm": {
         "tag": "View-Inconsistent 2D Video & Slow SDS Lifting",
-        "limitations": "Prior 3D scene generators either optimized neural fields slowly per scene via 2D Score Distillation Sampling (producing over-saturated, Janus-artifact geometry) or generated multi-view 2D video frames that drifted geometrically when reconstructed into 3D. Conversely, purely 3D-trained native generators lacked the photorealistic texture diversity of large-scale video diffusion models."
+        "limitations": "Prior 3D scene generators either optimized neural fields slowly per scene via **2D Score Distillation Sampling** (producing over-saturated, **Janus-artifact geometry**) or generated multi-view 2D video frames that drifted geometrically when reconstructed into 3D. Conversely, purely 3D-trained native generators lacked the photorealistic texture diversity of large-scale **video diffusion models**."
       },
       "achievedBreakthrough": {
         "tag": "Video-Diffusion-Guided Explicit 3DGS Generation",
-        "mechanism": "Generative Gaussian Splatting embeds explicit 3D Gaussian Splatting primitives directly into a latent video diffusion denoising pipeline. By coupling multi-frame video priors with a 3DGS decoder, every denoising step simultaneously inherits rich visual synthesis from pre-trained video models while enforcing strict multi-view 3D geometric consistency.",
-        "comparedGains": "Delivers substantial gains in FID and multi-view geometric consistency over prior 3D scene generation baselines across both indoor and outdoor benchmarks, outputting real-time renderable 3D Gaussian scenes directly from sparse views or prompts."
+        "mechanism": "**Generative Gaussian Splatting** embeds explicit **3D Gaussian Splatting primitives** directly into a **latent video diffusion** denoising pipeline. By coupling **multi-frame video priors** with a **3DGS decoder**, every denoising step simultaneously inherits rich visual synthesis from pre-trained video models while enforcing strict multi-view 3D geometric consistency.",
+        "comparedGains": "Delivers substantial gains in **FID** and **multi-view geometric consistency** over prior 3D scene generation baselines across both indoor and outdoor benchmarks, outputting real-time renderable **3D Gaussian scenes** directly from sparse views or prompts."
       },
       "breakthrough": "Integrates explicit 3D Gaussian Splatting scene representations into a latent video diffusion pipeline, leveraging rich multi-frame video priors to generate photorealistic, geometrically consistent 3D scenes from sparse views or text/image prompts.",
       "metrics": "Significantly improves FID and multi-view geometric consistency over prior 3D scene generation baselines across indoor and outdoor benchmarks.",
@@ -601,7 +631,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Yields a coherent, free-viewpoint 3D Gaussian scene renderable in real time."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 7,
@@ -623,7 +654,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2505.20171v1/teaser.png",
+        "https://arxiv.org/html/2505.20171v1/mc_results.png",
+        "https://arxiv.org/html/2505.20171v1/architecture.png",
+        "https://arxiv.org/html/2505.20171v1/results_retrieval.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2505.20171",
         "pdf": "https://arxiv.org/pdf/2505.20171",
@@ -633,12 +669,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "Video world models usually forget rooms they visited seconds ago because attention is too expensive over long histories; this model uses causal State-Space Models to remember long trajectories efficiently.",
       "priorParadigm": {
         "tag": "Quadratic-Attention Short-Horizon Video Models",
-        "limitations": "Transformer-based video diffusion world models suffered from quadratic memory and compute scaling over sequence length, forcing them to truncate temporal context windows to just a few seconds. As a result, agents exploring 3D environments quickly experienced spatial drift and amnesia—forgetting room layouts or objects visited moments earlier when turning back."
+        "limitations": "**Transformer-based video diffusion world models** suffered from **quadratic memory and compute scaling** over sequence length, forcing them to truncate **temporal context windows** to just a few seconds. As a result, agents exploring 3D environments quickly experienced **spatial drift and amnesia**—forgetting room layouts or objects visited moments earlier when turning back."
       },
       "achievedBreakthrough": {
         "tag": "Causal Block-Wise SSM Long-Context Memory",
-        "mechanism": "This work replaces expensive long-range temporal self-attention with a linear-time, block-wise causal State-Space Model (SSM) scanning backbone paired with dense local attention. The recurrent SSM state compresses extended spatial histories without quadratic blowup, while local attention preserves crisp short-range frame transitions and physical dynamics.",
-        "comparedGains": "Significantly outperforms video-diffusion world model baselines on long-horizon spatial retrieval and layout consistency in Memory Maze and TECO Minecraft benchmarks while sustaining practical interactive inference speeds."
+        "mechanism": "This work replaces expensive long-range **temporal self-attention** with a linear-time, block-wise **causal State-Space Model (SSM)** scanning backbone paired with **dense local attention**. The **recurrent SSM state** compresses extended spatial histories without quadratic blowup, while local attention preserves crisp short-range frame transitions and physical dynamics.",
+        "comparedGains": "Significantly outperforms **video-diffusion world model** baselines on long-horizon spatial retrieval and layout consistency in **Memory Maze** and **TECO Minecraft** benchmarks while sustaining practical interactive inference speeds."
       },
       "breakthrough": "Replaces quadratic long-range temporal attention with a block-wise causal State-Space Model (SSM) scanning scheme paired with dense local attention, unlocking extended temporal memory at practical interactive inference speeds.",
       "metrics": "Outperforms video-diffusion world model baselines on long-horizon spatial retrieval and memory consistency in Memory Maze and TECO Minecraft while maintaining interactive generation speed.",
@@ -676,7 +712,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Generates consistent long-term video rollouts that remember previously visited locations."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 8,
@@ -698,7 +735,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2411.10440v6/result.png",
+        "https://arxiv.org/html/2411.10440v6/teaser.png",
+        "https://arxiv.org/html/2411.10440v6/generation.png",
+        "https://arxiv.org/html/2411.10440v6/inference.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2411.10440",
         "pdf": "https://arxiv.org/pdf/2411.10440",
@@ -708,12 +750,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "LLaVA-CoT teaches vision-language models to think in four structured stages—summarize, caption, reason, conclude—and backtrack at test time if an intermediate step looks weak.",
       "priorParadigm": {
         "tag": "Single-Pass Unstructured VLM Decoding",
-        "limitations": "Standard vision-language models (such as LLaVA and base Llama-3.2-Vision) generated answers in a single unconstrained forward pass or relied on free-form chain-of-thought prompting that frequently skipped visual grounding, hallucinated object attributes, or compounded early logic errors with no mechanism to verify or revise intermediate reasoning steps at test time."
+        "limitations": "Standard vision-language models (such as **LLaVA** and base **Llama-3.2-Vision**) generated answers in a single unconstrained forward pass or relied on **free-form chain-of-thought prompting** that frequently skipped **visual grounding**, hallucinated object attributes, or compounded early logic errors with no mechanism to verify or revise intermediate reasoning steps at test time."
       },
       "achievedBreakthrough": {
         "tag": "4-Stage Reasoning with Test-Time Retracing",
-        "mechanism": "LLaVA-CoT trains models on the LLaVA-CoT-100k dataset to decompose every visual query into four explicit stages—Summary, Caption, Reasoning, and Conclusion—anchoring logic in grounded image descriptions. At inference, Stage-Wise Retracing Search (SWIRES) evaluates multiple candidate completions per stage and backtracks whenever confidence drops.",
-        "comparedGains": "Boosts Llama-3.2-11B-Vision-Instruct by +9.4% across six multimodal reasoning benchmarks, enabling an 11B open model to match or outperform much larger systems including Llama-3.2-90B-Vision, GPT-4o-mini, and Gemini-1.5-Pro."
+        "mechanism": "**LLaVA-CoT** trains models on the **LLaVA-CoT-100k** dataset to decompose every visual query into four explicit stages—**Summary, Caption, Reasoning, and Conclusion**—anchoring logic in grounded image descriptions. At inference, **Stage-Wise Retracing Search (SWIRES)** evaluates multiple candidate completions per stage and backtracks whenever confidence drops.",
+        "comparedGains": "Boosts **Llama-3.2-11B-Vision-Instruct** by +9.4% across six multimodal reasoning benchmarks, enabling an 11B open model to match or outperform much larger systems including **Llama-3.2-90B-Vision**, **GPT-4o-mini**, and **Gemini-1.5-Pro**."
       },
       "breakthrough": "Introduces a 4-stage structured visual reasoning framework trained on the LLaVA-CoT-100k dataset, paired with Stage-Wise Retracing Search (SWIRES) for efficient test-time scaling that backtracks when candidate stages fail reward thresholds.",
       "metrics": "Improves Llama-3.2-11B-Vision-Instruct by +9.4% across six multimodal reasoning benchmarks, matching or outperforming Gemini-1.5-Pro, GPT-4o-mini, and Llama-3.2-90B-Vision.",
@@ -751,7 +793,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Delivers accurate, hallucination-resistant answers across multimodal reasoning benchmarks."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 9,
@@ -773,7 +816,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2506.23270v1/intro.png",
+        "https://arxiv.org/html/2506.23270v1/meth.png",
+        "https://arxiv.org/html/2506.23270v1/vis_methods.png",
+        "https://arxiv.org/html/2506.23270v1/vis_datasets.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2506.23270",
         "pdf": "https://arxiv.org/pdf/2506.23270",
@@ -783,12 +831,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "TAM reveals exactly which image pixels caused a multimodal LLM to generate each specific word in its answer by filtering out interference from earlier conversation tokens.",
       "priorParadigm": {
         "tag": "Context-Polluted Attention & Grad-CAM Maps",
-        "limitations": "Conventional visual explainability tools (raw cross-attention maps, Grad-CAM, and relevancy propagation) break down on autoregressive multimodal LLMs because visual token activations accumulate heavy interference from previously generated text tokens. Consequently, attribution heatmaps smear across irrelevant background regions, failing to pinpoint which pixels caused a specific word or hallucination."
+        "limitations": "Conventional visual explainability tools (raw **cross-attention maps**, **Grad-CAM**, and **relevancy propagation**) break down on autoregressive multimodal LLMs because **visual token activations** accumulate heavy interference from previously generated text tokens. Consequently, attribution heatmaps smear across irrelevant background regions, failing to pinpoint which pixels caused a specific word or hallucination."
       },
       "achievedBreakthrough": {
         "tag": "Causal De-Biased Token Activation Maps",
-        "mechanism": "TAM introduces Estimated Causal Inference (ECI) to mathematically subtract redundant prior-token context correlations from each generated token's visual activation, isolating its true pixel-level evidence. A Rank Gaussian Filter (RGF) then suppresses residual noise to produce crisp, high-resolution attribution maps without retraining the underlying MLLM.",
-        "comparedGains": "Substantially improves per-word visual grounding, object localization, and hallucination diagnosis across image, video, and multi-turn MLLM conversations compared to raw attention and gradient-based explainability baselines."
+        "mechanism": "**TAM** introduces **Estimated Causal Inference (ECI)** to mathematically subtract redundant prior-token context correlations from each generated token's **visual activation**, isolating its true pixel-level evidence. A **Rank Gaussian Filter (RGF)** then suppresses residual noise to produce crisp, high-resolution **attribution maps** without retraining the underlying MLLM.",
+        "comparedGains": "Substantially improves per-word **visual grounding**, **object localization**, and **hallucination diagnosis** across image, video, and multi-turn MLLM conversations compared to raw attention and gradient-based explainability baselines."
       },
       "breakthrough": "Solves autoregressive context interference in MLLM attribution by combining Estimated Causal Inference (ECI) to subtract redundant prior-token correlations with a Rank Gaussian Filter (RGF) for clean, high-resolution token-level heatmaps.",
       "metrics": "Substantially improves visual grounding, object localization, and hallucination failure analysis across multi-token image, video, and multi-turn MLLM conversations without model retraining.",
@@ -826,7 +874,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Pinpoints exact visual regions driving counting, reasoning, or hallucination failures."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 10,
@@ -848,7 +897,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2412.18607v1/drivinggpt_framework_v1.4.png",
+        "https://arxiv.org/html/2412.18607v1/longvideo.png",
+        "https://arxiv.org/html/2412.18607v1/obj.png",
+        "https://arxiv.org/html/2412.18607v1/figures/unprotect_left_turn.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2412.18607",
         "pdf": "https://arxiv.org/pdf/2412.18607",
@@ -857,12 +911,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "DrivingGPT treats future driving video frames and vehicle trajectory waypoints as a single interleaved token stream, letting one autoregressive Transformer both imagine the road ahead and plan how to drive.",
       "priorParadigm": {
         "tag": "Decoupled Video World Models & Planners",
-        "limitations": "Previous autonomous driving stacks separated video world simulation (typically slow diffusion models like SVD) from trajectory planning modules, preventing future scene rollouts and ego-motion decisions from mutually constraining each other. Diffusion-based driving simulators also struggled with long-horizon temporal drift and lacked native closed-loop action-state autoregression."
+        "limitations": "Previous autonomous driving stacks separated **video world simulation** (typically slow diffusion models like **SVD**) from **trajectory planning modules**, preventing future scene rollouts and ego-motion decisions from mutually constraining each other. Diffusion-based driving simulators also struggled with **long-horizon temporal drift** and lacked native closed-loop **action-state autoregression**."
       },
       "achievedBreakthrough": {
         "tag": "Interleaved Multimodal Autoregressive Driving",
-        "mechanism": "DrivingGPT discretizes both multi-frame road observations and ego-vehicle kinematics into a single interleaved visual-and-action token stream processed by one autoregressive Transformer. By predicting future traffic frames and vehicle waypoints jointly as next-token prediction, world simulation and driving policy reinforce each other end-to-end.",
-        "comparedGains": "Achieves lower FID and FVD on long-horizon navtest driving simulation than video diffusion baselines such as SVD while delivering competitive closed-loop planning scores (PDMS, collision rate, and L2 error) across nuPlan and NAVSIM."
+        "mechanism": "**DrivingGPT** discretizes both multi-frame road observations and **ego-vehicle kinematics** into a single **interleaved visual-and-action token stream** processed by one **autoregressive Transformer**. By predicting future traffic frames and vehicle waypoints jointly as **next-token prediction**, world simulation and driving policy reinforce each other end-to-end.",
+        "comparedGains": "Achieves lower **FID** and **FVD** on long-horizon **navtest** driving simulation than video diffusion baselines such as **SVD** while delivering competitive closed-loop planning scores (**PDMS**, collision rate, and **L2 error**) across **nuPlan** and **NAVSIM**."
       },
       "breakthrough": "Unifies action-conditioned driving world modeling and end-to-end trajectory planning inside a single multi-modal autoregressive Transformer by discretizing visual frames and ego-motion actions into a joint sequence.",
       "metrics": "Achieves lower FID and FVD on long-horizon navtest driving simulation than video diffusion baselines like SVD while delivering competitive closed-loop planning scores (PDMS, collision rate, L2) on nuPlan and NAVSIM.",
@@ -900,7 +954,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Generates physically plausible driving rollouts alongside collision-free trajectories."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 11,
@@ -922,7 +977,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2507.13019v2/fig1_vlnpr.png",
+        "https://arxiv.org/html/2507.13019v2/overview4.png",
+        "https://arxiv.org/html/2507.13019v2/RDP_1.png",
+        "https://arxiv.org/html/2507.13019v2/transfer_performance_drop1.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2507.13019",
         "pdf": "https://arxiv.org/pdf/2507.13019",
@@ -931,12 +991,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "Navigation agents that excel in idealized simulators often fail on real robots due to camera height, locomotion wobble, and lighting; VLN-PE systematically benchmarks and bridges these physical gaps across humanoids, quadrupeds, and wheeled robots.",
       "priorParadigm": {
         "tag": "Idealized Teleporting VLN Simulators",
-        "limitations": "Existing Vision-and-Language Navigation benchmarks (like discrete MP3D graphs or idealized continuous Habitat setups) assumed frictionless motion, fixed eye-level pinhole cameras, and clean synthetic lighting. Policies tuned under these abstractions suffered severe sim-to-real collapse when deployed on physical robots with varying heights, locomotion wobble, collision dynamics, and lighting shifts."
+        "limitations": "Existing **Vision-and-Language Navigation** benchmarks (like discrete **MP3D graphs** or idealized continuous **Habitat** setups) assumed **frictionless motion**, fixed eye-level pinhole cameras, and clean synthetic lighting. Policies tuned under these abstractions suffered severe **sim-to-real collapse** when deployed on physical robots with varying heights, locomotion wobble, collision dynamics, and lighting shifts."
       },
       "achievedBreakthrough": {
         "tag": "Physically Realistic Multi-Embodiment VLN Suite",
-        "mechanism": "VLN-PE builds a physically grounded evaluation platform spanning humanoid, quadruped, and wheeled robot embodiments with realistic kinematics, gait-induced camera oscillation, collision physics, and visual perturbations. Its diagnostic protocol systematically isolates physical control disparities from visual domain shifts across robot morphologies.",
-        "comparedGains": "Exposes sharp accuracy drops in state-of-the-art VLN policies under realistic embodiment dynamics and lighting, establishing the first standardized cross-embodiment benchmark and concrete mitigation strategies for real-world robot transfer."
+        "mechanism": "**VLN-PE** builds a physically grounded evaluation platform spanning **humanoid, quadruped, and wheeled robot embodiments** with realistic **kinematics**, **gait-induced camera oscillation**, **collision physics**, and visual perturbations. Its **diagnostic protocol** systematically isolates **physical control disparities** from **visual domain shifts** across robot morphologies.",
+        "comparedGains": "Exposes sharp accuracy drops in state-of-the-art **VLN policies** under realistic **embodiment dynamics** and lighting, establishing the first standardized **cross-embodiment benchmark** and concrete mitigation strategies for real-world robot transfer."
       },
       "breakthrough": "Introduces VLN-PE, a physically realistic evaluation platform spanning multiple robot embodiments (humanoid, quadruped, wheeled) to dissect visual, kinematic, and control disparities between idealized VLN simulators and physical deployment.",
       "metrics": "Quantifies sharp performance drops of state-of-the-art VLN policies under realistic embodiment dynamics and lighting, providing cross-embodiment benchmarks and mitigation strategies for physical transfer.",
@@ -974,7 +1034,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Establishes standardized metrics and guidelines for deployable real-world robot navigation."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 12,
@@ -996,7 +1057,12 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2508.21060v1/teaser__july_25.optimized-prepress.png",
+        "https://arxiv.org/html/2508.21060v1/pipeline_july_v3.optimized-prepress.png",
+        "https://arxiv.org/html/2508.21060v1/qualitative_comparison.optimized-printer.png",
+        "https://arxiv.org/html/2508.21060v1/depth-sources.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2508.21060",
         "pdf": "https://arxiv.org/pdf/2508.21060",
@@ -1005,12 +1071,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "MVTracker is the first feed-forward multi-view 3D point tracker that follows arbitrary moving 3D points across a handful of cameras in real time without slow per-video optimization.",
       "priorParadigm": {
         "tag": "Monocular Trackers & Slow Per-Scene Optimization",
-        "limitations": "Prior 3D point trackers fell into two limiting regimes: feed-forward monocular trackers (like SpatialTracker) suffered from severe depth ambiguity and lost targets behind occlusions, while multi-view 3D/4D tracking approaches required minutes of slow per-video test-time optimization (e.g., Dynamic 3D Gaussians), preventing real-time multi-camera deployment."
+        "limitations": "Prior 3D point trackers fell into two limiting regimes: feed-forward **monocular trackers** (like **SpatialTracker**) suffered from severe **depth ambiguity** and lost targets behind occlusions, while multi-view 3D/4D tracking approaches required minutes of slow **per-video test-time optimization** (e.g., **Dynamic 3D Gaussians**), preventing real-time multi-camera deployment."
       },
       "achievedBreakthrough": {
         "tag": "Feed-Forward Multi-View 3D Point Tracking",
-        "mechanism": "MVTracker lifts synchronized multi-camera visual features into a unified 3D point-cloud correlation space and iteratively refines arbitrary 3D trajectories and visibility states via kNN-based spatio-temporal Transformer updates. Because views are fused natively in 3D during a single feed-forward pass, occluded points in one camera remain locked via alternate viewpoints.",
-        "comparedGains": "Reaches 3.1 cm Median Trajectory Error (AJ ~86.0) on Panoptic Studio and 2.0 cm MTE (AJ ~71.6) on DexYCB with 4 cameras—beating the strongest monocular tracker by 63.6% while scaling smoothly from 1 to 8 views (AJ 64.0 → 79.2) with zero per-scene optimization."
+        "mechanism": "**MVTracker** lifts synchronized multi-camera visual features into a unified **3D point-cloud correlation space** and iteratively refines arbitrary **3D trajectories** and visibility states via **kNN-based spatio-temporal Transformer** updates. Because views are fused natively in 3D during a single feed-forward pass, occluded points in one camera remain locked via alternate viewpoints.",
+        "comparedGains": "Reaches 3.1 cm **Median Trajectory Error** (**AJ** ~86.0) on **Panoptic Studio** and 2.0 cm MTE (AJ ~71.6) on **DexYCB** with 4 cameras—beating the strongest monocular tracker by 63.6% while scaling smoothly from 1 to 8 views (AJ 64.0 → 79.2) with zero per-scene optimization."
       },
       "breakthrough": "Fuses multi-view visual features into a unified 3D point-cloud correlation space with kNN-based spatio-temporal transformer updates, resolving monocular depth ambiguity and heavy occlusions in a single feed-forward pass.",
       "metrics": "Achieves 3.1 cm Median Trajectory Error (AJ ~86.0) on Panoptic Studio and 2.0 cm MTE (AJ ~71.6) on DexYCB with 4 cameras—outperforming the strongest monocular tracker by 63.6% and scaling smoothly from 1 to 8 views (AJ 64.0 → 79.2).",
@@ -1048,7 +1114,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Outputs accurate, occlusion-resilient 3D motion tracks across dynamic multi-view scenes."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 13,
@@ -1070,7 +1137,9 @@ window.CONFERENCES["iccv2025"] = {
         "x3.png",
         "x4.png"
       ],
-      "figureUrls": [],
+      "figureUrls": [
+        "https://arxiv.org/html/2504.20041v2/model.png"
+      ],
       "links": {
         "paper": "https://arxiv.org/abs/2504.20041",
         "pdf": "https://arxiv.org/pdf/2504.20041",
@@ -1080,12 +1149,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "StreamFormer upgrades pre-trained Vision Transformers with causal temporal attention so they can understand live video frame-by-frame—supporting online action detection, segmentation, and VideoQA without waiting for future frames.",
       "priorParadigm": {
         "tag": "Offline Bidirectional Lookahead Video Encoders",
-        "limitations": "Standard video Transformers (such as ViViT and TimeSformer) rely on bidirectional temporal attention over full clips, requiring future frames before producing representations and re-computing features redundantly across sliding windows. Meanwhile, existing online encoders were trained narrowly for a single task, lacking unified global, temporal, and dense spatial patch semantics."
+        "limitations": "Standard **video Transformers** (such as **ViViT** and **TimeSformer**) rely on **bidirectional temporal attention** over full clips, requiring future frames before producing representations and re-computing features redundantly across **sliding windows**. Meanwhile, existing online encoders were trained narrowly for a single task, lacking unified global, temporal, and dense spatial patch semantics."
       },
       "achievedBreakthrough": {
         "tag": "Causal KV-Cached Multitask Streaming ViT",
-        "mechanism": "StreamFormer equips pre-trained Vision Transformers (SigLIP/TimeSformer) with causal temporal attention and KV-caching so each incoming video frame is encoded once with zero future lookahead. Unified multitask visual-language alignment jointly trains global, per-frame temporal, and dense spatial patch heads within one streaming backbone.",
-        "comparedGains": "Delivers low-latency frame-by-frame inference across diverse online video tasks—including Online Action Detection (THUMOS14), Online Video Instance Segmentation (YouTube-VIS/OVIS), and long-video QA (55.0 on Video-MME without subtitles)—replacing task-specific offline encoders."
+        "mechanism": "**StreamFormer** equips pre-trained **Vision Transformers** (**SigLIP/TimeSformer**) with **causal temporal attention** and **KV-caching** so each incoming video frame is encoded once with zero future lookahead. Unified **multitask visual-language alignment** jointly trains global, per-frame temporal, and dense spatial patch heads within one streaming backbone.",
+        "comparedGains": "Delivers low-latency frame-by-frame inference across diverse online video tasks—including **Online Action Detection** (**THUMOS14**), **Online Video Instance Segmentation** (**YouTube-VIS/OVIS**), and long-video QA (55.0 on **Video-MME** without subtitles)—replacing task-specific offline encoders."
       },
       "breakthrough": "Integrates causal temporal attention and KV-cache streaming inference into pre-trained ViTs (SigLIP/TimeSformer) trained via unified multi-granularity multitask visual-language alignment across global, temporal, and spatial patch levels.",
       "metrics": "Delivers strong low-latency frame-by-frame performance across Online Action Detection (THUMOS14), Online Video Instance Segmentation (YouTube-VIS/OVIS), and long-video QA (55.0 on Video-MME without subtitles).",
@@ -1123,7 +1192,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Powers real-time action detection, instance segmentation, and streaming video QA."
         }
-      ]
+      ],
+      "hasOriginalFigure": true
     },
     {
       "id": 14,
@@ -1155,12 +1225,12 @@ window.CONFERENCES["iccv2025"] = {
       "simpleConcept": "Rare MRI scan types rarely have enough labeled training data for medical AI; MRGen is a controllable diffusion data engine that generates realistic MRI scans matching exact anatomical masks and clinical text prompts.",
       "priorParadigm": {
         "tag": "Annotation-Starved Rare MRI Segmentation",
-        "limitations": "Medical segmentation models rely heavily on manual voxel-wise labels that exist primarily for common MRI sequences (e.g., T1/T2 brain scans), leaving rare organs and underrepresented clinical MRI modalities with little or no annotated training data. Generic synthetic augmentation or style-transfer models frequently hallucinate anatomical boundaries, corrupting mask-image alignment needed for clinical segmentation."
+        "limitations": "Medical segmentation models rely heavily on manual **voxel-wise labels** that exist primarily for common **MRI sequences** (e.g., **T1/T2 brain scans**), leaving rare organs and underrepresented clinical MRI modalities with little or no annotated training data. Generic synthetic augmentation or **style-transfer models** frequently hallucinate **anatomical boundaries**, corrupting mask-image alignment needed for clinical segmentation."
       },
       "achievedBreakthrough": {
         "tag": "Mask- & Modality-Conditioned MRI Data Engine",
-        "mechanism": "MRGen pairs a curated radiology corpus rich in modality and organ metadata (MRGen-DB) with a controllable diffusion data engine conditioned jointly on anatomical segmentation masks and structured clinical text prompts. This enables synthesizing photorealistic, boundary-faithful paired MRI scans and masks for underrepresented sequences without manual pixel labeling.",
-        "comparedGains": "Substantially boosts zero-shot and low-resource segmentation accuracy on underrepresented clinical MRI modalities where manual annotations are completely absent, overcoming the clinical data-scarcity bottleneck."
+        "mechanism": "**MRGen** pairs a curated radiology corpus rich in modality and organ metadata (**MRGen-DB**) with a **controllable diffusion data engine** conditioned jointly on **anatomical segmentation masks** and structured **clinical text prompts**. This enables synthesizing photorealistic, boundary-faithful paired MRI scans and masks for underrepresented sequences without manual pixel labeling.",
+        "comparedGains": "Substantially boosts **zero-shot** and **low-resource segmentation** accuracy on underrepresented **clinical MRI modalities** where manual annotations are completely absent, overcoming the clinical data-scarcity bottleneck."
       },
       "breakthrough": "Curates the large-scale MRGen-DB radiology dataset with rich modality/organ metadata and trains a text- and mask-conditioned diffusion engine capable of synthesizing paired training data for unannotated, underrepresented MRI modalities.",
       "metrics": "Substantially boosts zero-shot and low-resource segmentation accuracy on underrepresented clinical MRI modalities where manual pixel-wise annotations are absent.",
@@ -1198,7 +1268,8 @@ window.CONFERENCES["iccv2025"] = {
           "color": "emerald",
           "desc": "Trains downstream segmentation models to generalize accurately to underrepresented MRI scans."
         }
-      ]
+      ],
+      "hasOriginalFigure": false
     }
   ]
 };

@@ -144,6 +144,13 @@
     }
     .pill-btn:hover { border-color: var(--accent-blue); color: var(--text-primary); }
     .pill-btn.active { background-color: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); }
+    .pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+      border-color: var(--border-main);
+      color: var(--text-muted);
+    }
 
     .conf-tab {
       background-color: var(--bg-subtle);
@@ -446,53 +453,16 @@
         return btns.join('');
       }
 
-      // Build ordered candidate URLs for a single plate ('x1.png'..'x4.png')
-      function buildPlateCandidates(arxivId, plate) {
-        if (!arxivId) return [];
-        const raw = String(arxivId).trim();
-        const baseId = raw.replace(/v\d+$/i, '');
-        const hasVer = /v\d+$/i.test(raw);
-        const urls = [];
-        const pushUnique = u => { if (u && !urls.includes(u)) urls.push(u); };
-        if (hasVer) pushUnique(`https://arxiv.org/html/${raw}/${plate}`);
-        pushUnique(`https://arxiv.org/html/${baseId}v1/${plate}`);
-        pushUnique(`https://arxiv.org/html/${baseId}v2/${plate}`);
-        pushUnique(`https://arxiv.org/html/${baseId}/${plate}`);
-        pushUnique(`https://ar5iv.labs.arxiv.org/html/${baseId}/assets/${plate}`);
-        return urls;
+      // XSS-safe rich text formatter: converts **key concept** (or <strong>) to bold spans
+      function formatRichText(str) {
+        const normalized = String(str || '').replace(/<\s*strong[^>]*>([\s\S]*?)<\s*\/\s*strong\s*>/gi, '**$1**');
+        return escapeHtml(normalized).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold" style="color: var(--text-primary);">$1</strong>');
       }
 
-      // Build full auto-fallback queue across plates + Hugging Face paper preview
-      function buildAutoFigureQueue(paper) {
-        const queue = [];
-        const pushItem = (url, plate, label) => {
-          if (url && !queue.some(q => q.url === url)) queue.push({ url, plate, label });
-        };
-
-        if (Array.isArray(paper.figureUrls)) {
-          paper.figureUrls.forEach((u, idx) => {
-            if (u) pushItem(u, paper.defaultFig || 'x1.png', `Direct Fig ${idx + 1}`);
-          });
-        }
-
-        if (paper.arxivId) {
-          const order = (paper.fallbackOrder && paper.fallbackOrder.length)
-            ? paper.fallbackOrder
-            : [paper.defaultFig || 'x1.png', 'x1.png', 'x2.png', 'x3.png', 'x4.png'];
-          const uniquePlates = [...new Set(order)];
-          uniquePlates.forEach(plate => {
-            buildPlateCandidates(paper.arxivId, plate).forEach(url => {
-              pushItem(url, plate, `Plate ${plate.replace('.png', '')}`);
-            });
-          });
-          const baseId = String(paper.arxivId).trim().replace(/v\d+$/i, '');
-          pushItem(
-            `https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/${baseId}.png`,
-            'preview',
-            'Paper Teaser Preview'
-          );
-        }
-        return queue;
+      // Return verified original paper figure URLs only (no placeholder/social fallbacks)
+      function getPaperFigureUrls(paper) {
+        if (!Array.isArray(paper.figureUrls)) return [];
+        return paper.figureUrls.filter(u => typeof u === 'string' && /^https?:\/\//.test(u));
       }
 
       // Auto-generate interactive SVG concept diagram from declarative stages
@@ -632,7 +602,7 @@
                   <span class="text-xs font-mono-tech" style="color: var(--text-muted);">Main Subject of the Year</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug">${escapeHtml(ms.headline || conf.fullTitle)}</h2>
-                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(ms.summary || '')}</p>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatRichText(ms.summary || '')}</p>
                 <div class="flex flex-wrap items-center gap-1.5 pt-1">${tagsHtml}</div>
               </div>
 
@@ -707,7 +677,7 @@
                   <h3 class="text-base sm:text-lg font-bold tracking-tight">${fMeta.label}</h3>
                   <span class="text-xs font-mono-tech px-2 py-0.5 rounded-full surface-subtle" style="color: var(--text-muted);">${list.length} ${list.length === 1 ? 'paper' : 'papers'}</span>
                 </div>
-                ${fieldSummary ? `<p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(fieldSummary)}</p>` : ''}
+                ${fieldSummary ? `<p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-secondary);">${formatRichText(fieldSummary)}</p>` : ''}
               </div>
             </div>
             <div class="field-cards space-y-6"></div>
@@ -715,7 +685,8 @@
 
           const cardsWrap = groupSection.querySelector('.field-cards');
           list.forEach(p => {
-            const hasVisualSource = Boolean(p.arxivId || (Array.isArray(p.figureUrls) && p.figureUrls.length));
+            const figUrls = getPaperFigureUrls(p);
+            const hasOrigFig = figUrls.length > 0;
             const idTag = p.arxivId ? `arXiv:${p.arxivId}` : 'Official Proceedings';
             const primaryUrl = getPrimaryPaperUrl(p);
             const schematicHtml = p.schematicSvg ? p.schematicSvg : buildConceptDiagramSVG(p.conceptDiagram);
@@ -750,7 +721,7 @@
                       <span class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider" style="color: var(--accent-emerald);">What This Research Achieved</span>
                       ${p.achievedBreakthrough && p.achievedBreakthrough.tag ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono-tech font-semibold" style="background: var(--accent-emerald-bg); color: var(--accent-emerald); border: 1px solid var(--accent-emerald-border);">${escapeHtml(p.achievedBreakthrough.tag)}</span>` : ''}
                     </div>
-                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">${escapeHtml((p.achievedBreakthrough && p.achievedBreakthrough.mechanism) || p.simpleConcept || p.breakthrough)}</p>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatRichText((p.achievedBreakthrough && p.achievedBreakthrough.mechanism) || p.simpleConcept || p.breakthrough)}</p>
                   </div>
 
                   <div class="px-4 py-3.5 rounded-xl surface-subtle">
@@ -758,7 +729,7 @@
                       <span class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Previous Paradigm &amp; Bottleneck</span>
                       ${p.priorParadigm && p.priorParadigm.tag ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono-tech font-medium" style="background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-main);">${escapeHtml(p.priorParadigm.tag)}</span>` : ''}
                     </div>
-                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${escapeHtml((p.priorParadigm && p.priorParadigm.limitations) || '')}</p>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatRichText((p.priorParadigm && p.priorParadigm.limitations) || '')}</p>
                   </div>
                 </div>
               </div>
@@ -767,25 +738,21 @@
               <div class="figure-canvas px-4 sm:px-6 py-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div class="flex items-center gap-1.5">
-                    ${hasVisualSource ? `<button class="mode-tab pill-btn active px-3 py-1 rounded-lg text-xs font-semibold" data-tab="original">Original Paper Figure</button>` : ''}
-                    <button class="mode-tab pill-btn ${hasVisualSource ? '' : 'active'} px-3 py-1 rounded-lg text-xs font-semibold" data-tab="schematic">Concept Schematic</button>
+                    <button class="mode-tab orig-tab-btn pill-btn ${hasOrigFig ? 'active' : ''} px-3 py-1 rounded-lg text-xs font-semibold" data-tab="original" ${hasOrigFig ? '' : 'disabled title="No original paper figure available"'}>Original Paper Figure</button>
+                    <button class="mode-tab schem-tab-btn pill-btn ${hasOrigFig ? '' : 'active'} px-3 py-1 rounded-lg text-xs font-semibold" data-tab="schematic">Concept Schematic</button>
                   </div>
 
-                  ${p.arxivId ? `
+                  ${figUrls.length > 1 ? `
                   <div class="plate-bar flex items-center gap-1.5">
-                    <span class="plate-status text-[11px] font-mono-tech mr-1" style="color:var(--text-muted);">Plate:</span>
-                    ${['x1.png','x2.png','x3.png','x4.png'].map(plate => `
-                      <button class="plate-btn pill-btn ${plate === (p.defaultFig || 'x1.png') ? 'active' : ''} px-2 py-0.5 rounded text-[11px] font-mono-tech" data-plate="${plate}">${plate.replace('.png','')}</button>
+                    <span class="plate-status text-[11px] font-mono-tech mr-1" style="color:var(--text-muted);">Figure:</span>
+                    ${figUrls.map((_, idx) => `
+                      <button class="plate-btn pill-btn ${idx === 0 ? 'active' : ''} px-2 py-0.5 rounded text-[11px] font-mono-tech" data-fig-idx="${idx}">Fig ${idx + 1}</button>
                     `).join('')}
                   </div>` : `
-                  <span class="text-[11px] font-mono-tech" style="color:var(--text-muted);">Interactive Concept Schematic · Original Link Below</span>`}
+                  <span class="plate-empty-label text-[11px] font-mono-tech" style="color:var(--text-muted);">${hasOrigFig ? 'Original Paper Figure' : 'No original paper figure available'}</span>`}
                 </div>
 
-                <div class="fallback-notice hidden mb-3 px-3 py-2 rounded-lg text-xs" style="background:var(--accent-amber-bg); color:var(--accent-amber); border:1px solid var(--accent-amber-border);">
-                  Direct paper figure plate unavailable — showing interactive concept schematic; open the original paper link below to inspect all figures.
-                </div>
-
-                ${hasVisualSource ? `
+                ${hasOrigFig ? `
                 <div class="pane-original">
                   <div class="paper-frame relative group flex items-center justify-center min-h-[200px]">
                     <img
@@ -800,7 +767,7 @@
                   </div>
                 </div>` : ''}
 
-                <div class="pane-schematic ${hasVisualSource ? 'hidden' : ''}">
+                <div class="pane-schematic ${hasOrigFig ? 'hidden' : ''}">
                   ${schematicHtml}
                   <div class="mt-3 px-3.5 py-2.5 rounded-lg surface-subtle text-xs flex items-start gap-2">
                     <span class="font-mono-tech font-semibold shrink-0" style="color:var(--accent-blue);">[INSPECT]</span>
@@ -825,7 +792,7 @@
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <div class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider" style="color: var(--accent-blue);">Achieved vs. Previous Methods — Key Gains &amp; Metrics</div>
                   </div>
-                  <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">${escapeHtml((p.achievedBreakthrough && p.achievedBreakthrough.comparedGains) || p.metrics)}</p>
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatRichText((p.achievedBreakthrough && p.achievedBreakthrough.comparedGains) || p.metrics)}</p>
                 </div>
               </div>
             `;
@@ -873,75 +840,72 @@
       // =======================================================================
       function wireCardInteractions(article, paper) {
         const tabBtns = article.querySelectorAll('.mode-tab');
+        const origTabBtn = article.querySelector('.orig-tab-btn');
         const paneOrig = article.querySelector('.pane-original');
         const paneSchem = article.querySelector('.pane-schematic');
         const plateBar = article.querySelector('.plate-bar');
-        const plateStatus = article.querySelector('.plate-status');
         const plateBtns = article.querySelectorAll('.plate-btn');
         const img = article.querySelector('.orig-fig-img');
-        const fallbackNotice = article.querySelector('.fallback-notice');
+        const figUrls = getPaperFigureUrls(paper);
 
         function setTab(mode) {
+          if (mode === 'original' && origTabBtn && origTabBtn.disabled) return;
           tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === mode));
           if (paneOrig) paneOrig.classList.toggle('hidden', mode !== 'original');
           if (paneSchem) paneSchem.classList.toggle('hidden', mode !== 'schematic');
           if (plateBar) plateBar.classList.toggle('hidden', mode !== 'original');
         }
 
-        tabBtns.forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
-
-        if (img) {
-          let activeQueue = buildAutoFigureQueue(paper);
-          let queueIdx = 0;
-          let currentPlate = paper.defaultFig || 'x1.png';
-          let currentUrl = activeQueue[0] ? activeQueue[0].url : '';
-
-          function syncPlateUI(item) {
-            currentPlate = item.plate;
-            currentUrl = item.url;
-            plateBtns.forEach(b => b.classList.toggle('active', b.dataset.plate === item.plate));
-            if (plateStatus) {
-              plateStatus.textContent = item.plate === 'preview' ? 'Preview:' : 'Plate:';
-            }
+        function deactivateOrigTab() {
+          if (origTabBtn) {
+            origTabBtn.disabled = true;
+            origTabBtn.classList.remove('active');
+            origTabBtn.title = 'No original paper figure available';
           }
+          if (plateBar) plateBar.classList.add('hidden');
+          if (paneOrig) paneOrig.classList.add('hidden');
+          setTab('schematic');
+        }
 
-          function loadFromQueue(idx) {
-            if (idx >= activeQueue.length) {
-              if (fallbackNotice) fallbackNotice.classList.remove('hidden');
-              setTab('schematic');
-              return;
-            }
-            queueIdx = idx;
-            const item = activeQueue[idx];
-            syncPlateUI(item);
-            img.src = item.url;
+        tabBtns.forEach(btn => btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          setTab(btn.dataset.tab);
+        }));
+
+        if (img && figUrls.length) {
+          let currentIdx = 0;
+          const failedSet = new Set();
+
+          function showFigure(idx) {
+            currentIdx = idx;
+            plateBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.figIdx) === idx));
+            img.src = figUrls[idx];
           }
 
           img.addEventListener('error', () => {
-            loadFromQueue(queueIdx + 1);
+            failedSet.add(currentIdx);
+            const nextIdx = figUrls.findIndex((_, i) => !failedSet.has(i));
+            if (nextIdx !== -1) {
+              showFigure(nextIdx);
+            } else {
+              deactivateOrigTab();
+            }
           });
 
-          if (activeQueue.length) {
-            loadFromQueue(0);
-          } else {
-            setTab('schematic');
-          }
+          showFigure(0);
 
           plateBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-              const targetPlate = btn.dataset.plate;
-              if (fallbackNotice) fallbackNotice.classList.add('hidden');
+              const idx = Number(btn.dataset.figIdx);
+              if (Number.isNaN(idx) || !figUrls[idx]) return;
               setTab('original');
-              activeQueue = buildPlateCandidates(paper.arxivId, targetPlate).map(u => ({
-                url: u,
-                plate: targetPlate,
-                label: `Plate ${targetPlate.replace('.png', '')}`
-              }));
-              loadFromQueue(0);
+              showFigure(idx);
             });
           });
 
-          img.addEventListener('click', () => openLightbox(paper, currentPlate, currentUrl));
+          img.addEventListener('click', () => openLightbox(paper, currentIdx));
+        } else if (!figUrls.length) {
+          deactivateOrigTab();
         }
 
         // Interactive SVG Node Inspector
@@ -1053,7 +1017,7 @@
               <div>
                 <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold mb-2" style="background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--accent-amber-border);">${escapeHtml(h.award)}</span>
                 <h4 class="text-sm font-bold leading-snug">${escapeHtml(h.title)}</h4>
-                <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(h.oneLiner)}</p>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">${formatRichText(h.oneLiner)}</p>
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-2 border-t" style="border-color: var(--border-main);">
                 ${matchedPaper ? `<button data-jump-paper="${matchedPaper.id}" class="jump-paper-btn px-2.5 py-1 rounded-md text-xs font-semibold transition" style="background: var(--accent-blue); color: #fff;">View Figure &amp; Card →</button>` : ''}
@@ -1068,7 +1032,7 @@
               <span class="font-mono-tech text-xs font-bold" style="color: ${accentVar(t.color)};">${escapeHtml(t.num)}</span>
               <h4 class="text-xs sm:text-sm font-bold">${escapeHtml(t.title)}</h4>
             </div>
-            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(t.desc)}</p>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${formatRichText(t.desc)}</p>
           </div>
         `).join('');
 
@@ -1077,7 +1041,7 @@
           <div class="surface-card rounded-2xl p-5 sm:p-6 border-l-4" style="border-left-color: var(--accent-blue);">
             <div class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-blue);">Main Subject of the Year</div>
             <h3 class="text-lg sm:text-2xl font-bold tracking-tight">${escapeHtml((conf.mainSubject && conf.mainSubject.headline) || conf.fullTitle)}</h3>
-            <p class="text-xs sm:text-sm mt-2 leading-relaxed max-w-4xl" style="color: var(--text-secondary);">${escapeHtml((conf.mainSubject && conf.mainSubject.summary) || '')}</p>
+            <p class="text-xs sm:text-sm mt-2 leading-relaxed max-w-4xl" style="color: var(--text-secondary);">${formatRichText((conf.mainSubject && conf.mainSubject.summary) || '')}</p>
           </div>
 
           <!-- 1. KPI Strip -->
@@ -1173,59 +1137,38 @@
         lbZoomBtn.textContent = isZoomed ? 'Zoom: 1.75×' : 'Zoom: Fit';
       }
 
-      function openLightbox(paper, plate, activeUrl) {
+      function openLightbox(paper, initialIdx) {
+        const figUrls = getPaperFigureUrls(paper);
+        if (!figUrls.length) return;
+
         lbTitle.textContent = `${paper.id}. ${paper.shortName} — ${paper.title}`;
         lbCaption.textContent = paper.caption || '';
         lbLinks.innerHTML = renderLinks(paper);
         setZoom(false);
 
-        let lbQueue = [];
-        let lbQueueIdx = 0;
-
-        function loadLbCandidates(urls, labelText) {
-          lbQueue = urls;
-          lbQueueIdx = 0;
-          lbPlateLabel.textContent = labelText;
-          if (lbQueue.length) lbImg.src = lbQueue[0];
-        }
-
-        lbImg.onerror = () => {
-          lbQueueIdx++;
-          if (lbQueueIdx < lbQueue.length) lbImg.src = lbQueue[lbQueueIdx];
-        };
-
-        function selectLbPlate(pFile) {
+        function selectLbFig(idx) {
+          const safeIdx = figUrls[idx] ? idx : 0;
+          lbPlateLabel.textContent = `${paper.arxivId ? 'arXiv:' + paper.arxivId + ' • ' : ''}Figure ${safeIdx + 1} / ${figUrls.length}`;
+          lbImg.src = figUrls[safeIdx];
           lbPlates.querySelectorAll('button').forEach(b => {
-            b.className = b.dataset.plate === pFile
+            b.className = Number(b.dataset.figIdx) === safeIdx
               ? 'px-2 py-0.5 rounded text-xs font-mono-tech bg-blue-600 text-white'
               : 'px-2 py-0.5 rounded text-xs font-mono-tech text-slate-300 hover:bg-slate-700';
           });
-          const cands = buildPlateCandidates(paper.arxivId, pFile);
-          loadLbCandidates(cands, `arXiv:${paper.arxivId} • Plate ${pFile}`);
         }
 
-        if (paper.arxivId) {
+        if (figUrls.length > 1) {
           lbPlates.classList.remove('hidden');
-          lbPlates.innerHTML = ['x1.png', 'x2.png', 'x3.png', 'x4.png'].map(pf =>
-            `<button data-plate="${pf}">${pf.replace('.png', '')}</button>`
+          lbPlates.innerHTML = figUrls.map((_, i) =>
+            `<button data-fig-idx="${i}">Fig ${i + 1}</button>`
           ).join('');
-          lbPlates.querySelectorAll('button').forEach(b => b.addEventListener('click', () => selectLbPlate(b.dataset.plate)));
-
-          if (activeUrl) {
-            lbPlates.querySelectorAll('button').forEach(b => {
-              b.className = b.dataset.plate === plate
-                ? 'px-2 py-0.5 rounded text-xs font-mono-tech bg-blue-600 text-white'
-                : 'px-2 py-0.5 rounded text-xs font-mono-tech text-slate-300 hover:bg-slate-700';
-            });
-            loadLbCandidates([activeUrl], `arXiv:${paper.arxivId} • ${plate === 'preview' ? 'Paper Preview' : 'Plate ' + plate}`);
-          } else {
-            selectLbPlate(plate || paper.defaultFig || 'x1.png');
-          }
+          lbPlates.querySelectorAll('button').forEach(b => b.addEventListener('click', () => selectLbFig(Number(b.dataset.figIdx))));
         } else {
           lbPlates.classList.add('hidden');
-          loadLbCandidates(activeUrl ? [activeUrl] : [], paper.shortName);
+          lbPlates.innerHTML = '';
         }
 
+        selectLbFig(initialIdx || 0);
         lightboxModal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       }
