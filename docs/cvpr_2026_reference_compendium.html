@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVPR 2026 Breakthroughs — Original Paper Figures &amp; Technical Compendium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-figure: #fbfdff;
+      --border-main: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-blue: #2563eb;
+      --accent-blue-bg: #eff6ff;
+      --accent-blue-border: #93c5fd;
+
+      --accent-emerald: #059669;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #6ee7b7;
+
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fcd34d;
+
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: #f5f3ff;
+      --accent-purple-border: #c4b5fd;
+
+      --accent-rose: #e11d48;
+      --accent-rose-bg: #fff1f2;
+      --accent-rose-border: #fda4af;
+
+      --accent-slate-bg: #f8fafc;
+      --accent-slate-border: #94a3b8;
+
+      --svg-stroke: #334155;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-figure: #0f172a;
+      --border-main: #1f2937;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-blue: #60a5fa;
+      --accent-blue-bg: #172554;
+      --accent-blue-border: #1d4ed8;
+
+      --accent-emerald: #34d399;
+      --accent-emerald-bg: #064e3b;
+      --accent-emerald-border: #047857;
+
+      --accent-amber: #fbbf24;
+      --accent-amber-bg: #451a03;
+      --accent-amber-border: #b45309;
+
+      --accent-purple: #a78bfa;
+      --accent-purple-bg: #2e1065;
+      --accent-purple-border: #6d28d9;
+
+      --accent-rose: #fb7185;
+      --accent-rose-bg: #4c0519;
+      --accent-rose-border: #be123c;
+
+      --accent-slate-bg: #1e293b;
+      --accent-slate-border: #475569;
+
+      --svg-stroke: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .surface-card { background-color: var(--bg-card); border: 1px solid var(--border-main); }
+    .surface-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-main); }
+    .figure-canvas {
+      background-color: var(--bg-figure);
+      border-top: 1px solid var(--border-main);
+      border-bottom: 1px solid var(--border-main);
+    }
+
+    /* Always-white academic paper frame for original figures (legible in Dark Mode) */
+    .paper-frame {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.875rem;
+    }
+
+    /* Interactive SVG Node Styling */
+    .svg-node { cursor: pointer; transition: filter 0.15s ease; }
+    .svg-node:hover > rect, .svg-node:hover > path, .svg-node:hover > circle, .svg-node:hover > polygon,
+    .svg-node.active-node > rect, .svg-node.active-node > path, .svg-node.active-node > circle, .svg-node.active-node > polygon {
+      stroke-width: 2.5 !important;
+      filter: drop-shadow(0 2px 6px rgba(37, 99, 235, 0.28));
+    }
+
+    .svg-title { fill: var(--text-primary); font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; }
+    .svg-sub { fill: var(--text-secondary); font-family: 'Inter', sans-serif; font-weight: 400; font-size: 10.5px; }
+    .svg-mono { fill: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+    .svg-mono-accent { fill: var(--accent-blue); font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 10.5px; }
+
+    .svg-arrow { stroke: var(--svg-stroke); stroke-width: 1.6; fill: none; }
+    .svg-arrow-blue { stroke: var(--accent-blue); stroke-width: 1.8; fill: none; }
+    .svg-arrow-rose { stroke: var(--accent-rose); stroke-width: 1.9; fill: none; }
+    .svg-arrow-emerald { stroke: var(--accent-emerald); stroke-width: 1.8; fill: none; }
+    .svg-arrow-dashed { stroke: var(--svg-stroke); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+
+    .box-slate { fill: var(--accent-slate-bg); stroke: var(--accent-slate-border); stroke-width: 1.4; }
+    .box-blue { fill: var(--accent-blue-bg); stroke: var(--accent-blue-border); stroke-width: 1.5; }
+    .box-emerald { fill: var(--accent-emerald-bg); stroke: var(--accent-emerald-border); stroke-width: 1.5; }
+    .box-amber { fill: var(--accent-amber-bg); stroke: var(--accent-amber-border); stroke-width: 1.5; }
+    .box-purple { fill: var(--accent-purple-bg); stroke: var(--accent-purple-border); stroke-width: 1.5; }
+    .box-rose { fill: var(--accent-rose-bg); stroke: var(--accent-rose-border); stroke-width: 1.5; }
+
+    .pill-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-main);
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+    .pill-btn.active { background-color: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Lightbox Zoom */
+    #lightboxImg.zoomed {
+      transform: scale(1.75);
+      transform-origin: top center;
+      cursor: zoom-out;
+    }
+    #lightboxImg:not(.zoomed) {
+      cursor: zoom-in;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Shared SVG Marker Definitions (Hidden) -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <marker id="arr-std" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)" />
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-blue)" />
+      </marker>
+      <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-rose)" />
+      </marker>
+      <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-emerald)" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- Top Editorial Summary Header -->
+  <div class="surface-card border-b">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-semibold" style="background: var(--accent-blue-bg); color: var(--accent-blue);">CVPR 2026 • DENVER, COLORADO • JUNE 3–7, 2026</span>
+          <span class="text-xs font-mono-tech" style="color: var(--text-muted);">Technical Compendium</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-1">
+          CVPR 2026 Technical Compendium — Review, Takeaways &amp; Breakthrough Figures
+        </h1>
+      </div>
+
+      <!-- Masthead Controls -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button id="overviewToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium surface-subtle hover:border-blue-500 transition">
+          <span id="overviewToggleLabel">Collapse Overview</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Landing Page: Overall Review & Take-Home Message of CVPR 2026 -->
+  <section id="overview-review" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-6 pb-2 space-y-5">
+    <!-- 1. Conference Snapshot KPI Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="surface-card rounded-xl p-4">
+        <div class="text-[11px] font-mono-tech uppercase tracking-wider" style="color: var(--text-muted);">Submissions</div>
+        <div class="text-xl sm:text-2xl font-bold font-mono-tech mt-1">16,092</div>
+        <div class="text-xs mt-1" style="color: var(--accent-emerald);">+24% vs. CVPR 2025</div>
+      </div>
+      <div class="surface-card rounded-xl p-4">
+        <div class="text-[11px] font-mono-tech uppercase tracking-wider" style="color: var(--text-muted);">Accepted Papers</div>
+        <div class="text-xl sm:text-2xl font-bold font-mono-tech mt-1">4,089</div>
+        <div class="text-xs mt-1" style="color: var(--text-secondary);">~25.4% accept · +42.5% vol.</div>
+      </div>
+      <div class="surface-card rounded-xl p-4">
+        <div class="text-[11px] font-mono-tech uppercase tracking-wider" style="color: var(--text-muted);">Registrants</div>
+        <div class="text-xl sm:text-2xl font-bold font-mono-tech mt-1">12,200</div>
+        <div class="text-xs mt-1" style="color: var(--text-secondary);">84 countries · 1,717 Findings</div>
+      </div>
+      <div class="surface-card rounded-xl p-4">
+        <div class="text-[11px] font-mono-tech uppercase tracking-wider" style="color: var(--text-muted);">Indexed Breakthroughs</div>
+        <div id="kpiPaperCount" class="text-xl sm:text-2xl font-bold font-mono-tech mt-1" style="color: var(--accent-blue);">21</div>
+        <div class="text-xs mt-1" style="color: var(--text-secondary);">7 core CV domains below</div>
+      </div>
+    </div>
+
+    <!-- 2. Overall Review of CVPR 2026 (2-Column Grid) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left: Executive Synthesis -->
+      <div class="lg:col-span-7 surface-card rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider px-2 py-0.5 rounded" style="background: var(--accent-blue-bg); color: var(--accent-blue);">00 · Overall Review</span>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight">Structural Shift at CVPR 2026</h2>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color: var(--text-secondary);">
+            CVPR 2026 marked a decisive structural transition away from isolated, static 2D recognition tasks toward <strong style="color: var(--text-primary);">unified feed-forward 4D geometry</strong>, <strong style="color: var(--text-primary);">multimodal spatial reasoning</strong>, and <strong style="color: var(--text-primary);">closed-loop physical world models</strong>. Rather than cascading separate depth, pose, tracking, and rendering modules, leading works consolidated perception and synthesis into single-pass transformers, native sparse 3D latents, and test-time-trained memory blocks.
+          </p>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            <strong style="color: var(--text-primary);">The Awards Signal:</strong> The Awards Committee consistently rewarded architectural unification and representation breakthroughs—<strong style="color: var(--text-primary);">D4RT</strong> (Best Paper: single query-based 4D transformer), <strong style="color: var(--text-primary);">O-Voxel / TRELLIS.2</strong> (Best Student Paper: native sparse 3D latents for arbitrary topology and PBR), <strong style="color: var(--text-primary);">SAM 3D</strong> &amp; <strong style="color: var(--text-primary);">NitroGen</strong> (Best Paper Honorable Mentions), and <strong style="color: var(--text-primary);">ChordEdit</strong> (Best Student Paper Honorable Mention: one-step low-energy transport).
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Highlight Share Shift Visual (CVPR 2025 -> 2026) -->
+      <div class="lg:col-span-5 surface-card rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-bold tracking-tight">Highlight Share Shift (2025 → 2026)</h3>
+            <span class="text-[11px] font-mono-tech" style="color: var(--text-muted);">% of Highlights</span>
+          </div>
+
+          <div class="space-y-3.5 text-xs">
+            <!-- Row 1 -->
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium">Vision-Language &amp; Multimodal LLMs</span>
+                <span class="font-mono-tech font-semibold" style="color: var(--accent-blue);">4.9% → 10.6% (+5.7 pp)</span>
+              </div>
+              <div class="space-y-1">
+                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 41%; background: var(--border-strong);"></div></div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 88%; background: var(--accent-blue);"></div></div>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium">Video Generation &amp; World Models</span>
+                <span class="font-mono-tech font-semibold" style="color: var(--accent-purple);">3.8% → 8.8% (+5.0 pp · ~2.3×)</span>
+              </div>
+              <div class="space-y-1">
+                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 32%; background: var(--border-strong);"></div></div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 73%; background: var(--accent-purple);"></div></div>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium">Classic Detection, Seg &amp; Tracking</span>
+                <span class="font-mono-tech font-semibold" style="color: var(--accent-rose);">3.8% → 1.2% (−2.6 pp)</span>
+              </div>
+              <div class="space-y-1">
+                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 32%; background: var(--border-strong);"></div></div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 10%; background: var(--accent-rose);"></div></div>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium">Traditional Depth &amp; Static Geometry</span>
+                <span class="font-mono-tech font-semibold" style="color: var(--accent-amber);">2.5% → 1.2% (−1.3 pp)</span>
+              </div>
+              <div class="space-y-1">
+                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 21%; background: var(--border-strong);"></div></div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: 10%; background: var(--accent-amber);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[11px] mt-3 pt-2.5 border-t leading-relaxed" style="color: var(--text-muted); border-color: var(--border-main);">
+          Gray bar: CVPR 2025 · Colored bar: CVPR 2026. Embodied AI / VLA gained main-track prominence while low-level vision contracted in relative share.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3. Take-Home Messages (4 Numbered Technical Principles in a 2x2 Grid) -->
+    <div>
+      <div class="flex items-center gap-2 mb-2.5">
+        <h3 class="text-sm sm:text-base font-bold tracking-tight">Take-Home Messages — Four Technical Principles</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="surface-card rounded-xl p-4">
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="font-mono-tech text-xs font-bold" style="color: var(--accent-blue);">01</span>
+            <h4 class="text-xs sm:text-sm font-bold">Unification Supersedes Multi-Stage Pipelines</h4>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+            Single feed-forward transformers with flexible query or test-time-training interfaces (<em>D4RT</em>, <em>tttLRM</em>, <em>KV-Tracker</em>) replace brittle cascades of separate depth, pose, and tracking networks.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-xl p-4">
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="font-mono-tech text-xs font-bold" style="color: var(--accent-emerald);">02</span>
+            <h4 class="text-xs sm:text-sm font-bold">Native Representations &amp; First-Principles Theory Drive Speed</h4>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+            Gains in 3D and video generation stem from compact topology-agnostic latents (<em>O-Voxel</em>), returning diffusion objectives to direct clean-data prediction (<em>Back to Basics</em>), and few-step/one-step transport &amp; caching (<em>ChordEdit</em>, <em>TMD</em>, <em>ARCache</em>).
+          </p>
+        </div>
+
+        <div class="surface-card rounded-xl p-4">
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="font-mono-tech text-xs font-bold" style="color: var(--accent-amber);">03</span>
+            <h4 class="text-xs sm:text-sm font-bold">Vision-Language Is the Default Interface—Extending Into 3D/4D &amp; Action</h4>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+            VLMs have consolidated perception into language-grounded interfaces and are pushing into hierarchical 3D/4D spatial reasoning (<em>HiSpatial</em>, <em>4D-RGPT</em>) and deliberative Vision-Language-Action control (<em>SparseWorld-TC</em>, <em>HybridDriveVLA</em>, <em>AT-VLA</em>).
+          </p>
+        </div>
+
+        <div class="surface-card rounded-xl p-4">
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="font-mono-tech text-xs font-bold" style="color: var(--accent-rose);">04</span>
+            <h4 class="text-xs sm:text-sm font-bold">The "Perspective Gap", Reliability &amp; Evaluation Are the New Bottlenecks</h4>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+            Scaling 3D/embodied world models is increasingly constrained by 3D data scarcity rather than compute alone; meanwhile, training-free statistical/Bayesian adaptation (<em>R²-Seg</em>, <em>B³-Seg</em>) and auditable reasoning benchmarks define practical deployment reliability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Control Bar -->
+  <header class="sticky top-0 z-40 surface-card border-b shadow-sm backdrop-blur-md bg-opacity-95">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Left: TOC Toggle + Search + Track Filter -->
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <button id="tocToggleBtn" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium surface-subtle hover:border-blue-500 transition" title="Toggle Table of Contents">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16"/></svg>
+            <span>TOC</span>
+          </button>
+
+          <div class="relative flex-1 sm:flex-none sm:w-64">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <input id="searchInput" type="text" placeholder="Search paper, author, arXiv ID, metric..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg surface-subtle focus:outline-none focus:ring-2 focus:ring-blue-500" style="color: var(--text-primary);" />
+          </div>
+
+          <select id="trackFilter" class="px-3 py-1.5 text-xs sm:text-sm rounded-lg surface-subtle focus:outline-none focus:ring-2 focus:ring-blue-500" style="color: var(--text-primary);">
+            <option value="all">All Tracks</option>
+            <option value="awards">Awards &amp; Hon. Mentions</option>
+            <option value="oral">Oral &amp; Highlight</option>
+          </select>
+        </div>
+
+        <!-- Right: Match Count + Theme Toggle -->
+        <div class="flex items-center gap-2.5">
+          <span id="matchCount" class="text-xs font-mono-tech" style="color: var(--text-muted);">Showing 21 / 21</span>
+          <button id="themeToggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium surface-subtle hover:border-blue-500 transition">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Field Filter Pills (Counts populated dynamically from PAPERS) -->
+      <div id="fieldPills" class="mt-2.5 pt-2 border-t flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" style="border-color: var(--border-main);">
+        <button class="pill-btn active px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="all">All</button>
+        <button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="3d4d">3D &amp; 4D Reconstruction</button>
+        <button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="3dgen">3D Generation</button>
+        <button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="genvid">Generative &amp; Video</button>
+        <button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="vlm">VLMs &amp; Multimodal</button>
+        <button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="embodied">Embodied AI &amp; Driving</button>
+        <button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="classic">Classic CV</button>
+        <button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="medical">Medical &amp; Comp. Imaging</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex gap-6 items-start">
+    <!-- Collapsible Left TOC Sidebar (Desktop) -->
+    <aside id="tocSidebar" class="hidden lg:block w-64 shrink-0 sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto surface-card rounded-xl p-4 text-xs">
+      <div class="font-semibold uppercase tracking-wider text-[11px] mb-3 pb-2 border-b" style="color: var(--text-muted); border-color: var(--border-main);">
+        Table of Contents
+      </div>
+      <nav id="tocNav" class="space-y-3"></nav>
+    </aside>
+
+    <!-- Main Paper Cards Stream -->
+    <main id="compendiumStream" class="flex-1 min-w-0 space-y-8"></main>
+  </div>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex flex-col p-3 sm:p-6" role="dialog" aria-modal="true">
+    <!-- Top Lightbox Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 text-white">
+      <div class="min-w-0">
+        <div id="lightboxTitle" class="text-sm sm:text-base font-semibold truncate"></div>
+        <div id="lightboxPlateLabel" class="text-xs font-mono-tech text-slate-300"></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="lightboxPlates" class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-lg border border-slate-700"></div>
+        <button id="lightboxZoomBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono-tech font-medium bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">
+          Zoom: Fit
+        </button>
+        <button id="lightboxCloseBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 transition">
+          Close ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable White Paper Canvas -->
+    <div class="flex-1 overflow-auto bg-white rounded-xl p-4 flex items-start justify-center border border-slate-300">
+      <img id="lightboxImg" referrerpolicy="no-referrer" alt="Original Paper Figure" class="max-w-full max-h-full object-contain transition-transform duration-200" />
+    </div>
+
+    <!-- Bottom Caption & Links -->
+    <div class="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-200">
+      <p id="lightboxCaption" class="leading-relaxed max-w-4xl"></p>
+      <div id="lightboxLinks" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // =======================================================================
+      // 1. FIELD METADATA & 19 VERIFIED CVPR 2026 BREAKTHROUGH PAPERS
+      // =======================================================================
+      const FIELDS = {
+        '3d4d': { label: '3D & 4D Reconstruction', color: 'var(--accent-blue)', bg: 'var(--accent-blue-bg)' },
+        '3dgen': { label: '3D Generation & Representations', color: 'var(--accent-emerald)', bg: 'var(--accent-emerald-bg)' },
+        'genvid': { label: 'Generative Models, Editing & Video', color: 'var(--accent-purple)', bg: 'var(--accent-purple-bg)' },
+        'vlm': { label: 'VLMs & Multimodal Reasoning', color: 'var(--accent-amber)', bg: 'var(--accent-amber-bg)' },
+        'embodied': { label: 'Embodied AI, Agents & Autonomous Driving', color: 'var(--accent-rose)', bg: 'var(--accent-rose-bg)' },
+        'classic': { label: 'Classic CV (Tracking, Seg & Low-Level)', color: 'var(--text-primary)', bg: 'var(--accent-slate-bg)' },
+        'medical': { label: 'Medical & Computational Imaging', color: 'var(--accent-emerald)', bg: 'var(--accent-emerald-bg)' }
+      };
+
+      const PAPERS = [
+        // --- Field 1: 3D & 4D Reconstruction ---
+        {
+          id: 1, key: 'd4rt', field: '3d4d', track: ['awards'],
+          shortName: 'D4RT',
+          title: 'Efficiently Reconstructing Dynamic Scenes One D4RT at a Time',
+          badge: '★ Best Paper', badgeType: 'award',
+          authors: 'Chuhan Zhang, Guillaume Le Moing, Skanda Koppula, Ignacio Rocco, ..., Andrew Zisserman, Junlin Zhang, Mehdi S. M. Sajjadi (Google DeepMind, UCL, Oxford)',
+          arxivHtmlId: '2512.08924v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.08924v1',
+            pdf: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Efficiently_Reconstructing_Dynamic_Scenes_One_D4RT_at_a_Time_CVPR_2026_paper.pdf',
+            project: 'https://d4rt-paper.github.io/'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): D4RT encodes a video into a latent Global Scene Representation F via interleaved local/global self-attention; a lightweight query decoder maps independent queries q = (u, v, t_src, t_tgt, t_cam) plus local patch embeddings to 3D point positions P ∈ R^3, unifying point clouds, 3D tracking, depth, and camera pose.',
+          breakthrough: 'Unifies dynamic 4D reconstruction, 3D point tracking, depth estimation, and camera pose/intrinsics into a single feed-forward encoder E(V)→F paired with an independent query decoder D(q, F)→ℝ³ that executes queries in parallel with zero inter-query self-attention.',
+          metrics: '>200 FPS pose estimation on A100 (9× faster than VGGT, 100× faster than MegaSaM); 18–300× higher 3D tracking throughput.'
+        },
+        {
+          id: 2, key: 'sam3d', field: '3d4d', track: ['awards'],
+          shortName: 'SAM 3D',
+          title: 'SAM 3D: 3Dfy Anything in Images',
+          badge: 'Best Paper Honorable Mention', badgeType: 'hm',
+          authors: 'Meta AI Research',
+          arxivHtmlId: '2511.16624v2', defaultFig: 'x1.png', fallbackOrder: ['x1.png','x2.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2511.16624v2',
+            pdf: 'https://arxiv.org/pdf/2511.16624'
+          },
+          caption: 'Fig. 1 (x1) / Architecture (x2–x4): SAM 3D lifts a single RGB image and object mask (I, M) into a composable 3D scene by predicting per-object geometry (S), texture (T), and camera-space layout (R, t, s) via a two-stage Geometry + Texture & Refinement pipeline trained with an iterative Model-in-the-Loop (MITL) data engine.',
+          breakthrough: 'Extends the Segment Anything paradigm to single-image composable 3D lifting using a two-stage Flow Matching pipeline (1.2B Geometry + Layout p(O,R,t,s|I,M) and 600M Sparse Latent Texture/Refinement p(S,T|I,M,O)) with dual Mesh and 3DGS decoders.',
+          metrics: '≥5:1 win rate in human preference evaluations on real-world objects/scenes; introduces SA-3DAO benchmark.'
+        },
+        {
+          id: 3, key: 'tttlrm', field: '3d4d', track: [],
+          shortName: 'tttLRM',
+          title: 'tttLRM: Test-Time Training for Long Context and Autoregressive 3D Reconstruction',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Chen Wang, Hao Tan, Wang Yifan, Zhiqin Chen, Yuheng Liu, Kalyan Sunkavalli, Sai Bi, Lingjie Liu, Yiwei Hu (UPenn, Adobe Research, UCI)',
+          arxivHtmlId: '2602.20160v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2602.20160v1',
+            pdf: 'https://arxiv.org/pdf/2602.20160',
+            project: 'https://cwchenwang.github.io/tttLRM/'
+          },
+          caption: 'Pipeline (x2 / x1): Posed input images are patchified into tokens and passed through 24 Large Chunk Test-Time Training (LaCT) blocks that compress multi-view observations into fast weights W ← W − η∇L_MSE(f_W(k), v) in O(L) linear complexity; virtual query tokens read out W into explicit 3D Gaussian Splats (3DGS).',
+          breakthrough: 'Replaces quadratic O(L²) multi-view attention with 24 Large Chunk Test-Time Training (LaCT) blocks that update fast weights W online in O(L) linear complexity, enabling streaming autoregressive 3DGS reconstruction.',
+          metrics: 'Linear complexity in context length (chunks up to 1M tokens); supports streaming autoregressive 3DGS refinement on Objaverse, GSO, DL3DV-10K.'
+        },
+        {
+          id: 4, key: 'erayzer', field: '3d4d', track: [],
+          shortName: 'E-RayZer',
+          title: 'E-RayZer: Self-supervised 3D Reconstruction as Spatial Visual Pre-training',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Qitao Zhao et al.',
+          arxivHtmlId: '2512.10950v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.10950v1',
+            pdf: 'https://arxiv.org/pdf/2512.10950'
+          },
+          caption: 'Overview (x2 / x1): E-RayZer learns genuinely 3D-aware visual representations directly from unlabeled multi-view images via self-supervised 3D reconstruction without 3D ground truth or pose labels.',
+          breakthrough: 'Enforces an explicit 3D geometric inductive bias during self-supervised pretraining by predicting explicit 3D Gaussians and self-predicted target cameras from unlabeled multi-view splits, supervised solely by differentiable photometric rendering loss.',
+          metrics: 'Outperforms DINOv3, CroCo v2, VideoMAE V2, and RayZer on downstream 3D geometric tasks.'
+        },
+
+        // --- Field 2: 3D Generation & Representations ---
+        {
+          id: 5, key: 'ovoxel', field: '3dgen', track: ['awards'],
+          shortName: 'O-Voxel / TRELLIS.2',
+          title: 'Native and Compact Structured Latents for 3D Generation',
+          badge: '★ Best Student Paper', badgeType: 'award',
+          authors: 'Microsoft Research',
+          arxivHtmlId: '2512.14692v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.14692v1',
+            pdf: 'https://arxiv.org/pdf/2512.14692',
+            code: 'https://github.com/microsoft/TRELLIS.2'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): Field-free sparse O-Voxel representation f = {(f_i^shape, f_i^mat, p_i)} encodes open surfaces, non-manifold geometry, enclosed interiors, and PBR attributes (Base Color, Roughness, Metallic, Opacity), compressed by a 16× Sparse Compression VAE and generated by a 4B Flow DiT.',
+          breakthrough: 'Solves the watertight iso-surface bottleneck via field-free sparse O-Voxels combining Flexible Dual Grids (arbitrary/non-manifold topology) and full PBR material channels, compressed 16× by SC-VAE for a 4B Flow DiT.',
+          metrics: '512³ in ~3s, 1024³ in ~17s, 1536³ in ~60s on H100; Mesh→O-Voxel <10s CPU, O-Voxel→Mesh <100ms CUDA.'
+        },
+
+        // --- Field 3: Generative Models, Editing & Video ---
+        {
+          id: 6, key: 'chordedit', field: 'genvid', track: ['awards', 'oral'],
+          shortName: 'ChordEdit',
+          title: 'ChordEdit: One-Step Low-Energy Transport for Image Editing',
+          badge: 'Oral / Honorable Mention', badgeType: 'hm',
+          authors: 'Liangsi Lu, Xuhang Chen, Minzhe Guo, Shichu Li, Jingchao Wang, Yang Shi (GDUT, Huizhou Univ., SZU, PKU)',
+          arxivHtmlId: '2602.19083v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2602.19083v1',
+            pdf: 'https://arxiv.org/pdf/2602.19083',
+            project: 'https://chordedit.github.io/',
+            code: 'https://github.com/ChordEdit/ChordEdit'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): Comparison of Editing Field Stability. Naive one-step drift differences create volatile, high-energy transport trajectories; ChordEdit derives a time-weighted Chord Control Field that smooths source/target drifts into a stable low-energy single-step transport.',
+          breakthrough: 'Formulates one-step image editing as low-energy Optimal Transport using time-averaged observable fields to construct a smooth straight Chord Control Field, eliminating 1-NFE overshoot and background drift.',
+          metrics: 'Training-free real-time single-step editing on SD-Turbo; superior semantic fidelity and background preservation on PIE-Bench.'
+        },
+        {
+          id: 7, key: 'jit', field: 'genvid', track: [],
+          shortName: 'Back to Basics (JiT)',
+          title: 'Back to Basics: Let Denoising Generative Models Denoise',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Tianhong Li, Kaiming He (MIT)',
+          arxivHtmlId: '2511.13720v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2511.13720v1',
+            pdf: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Back_to_Basics_Let_Denoising_Generative_Models_Denoise_CVPR_2026_paper.pdf',
+            code: 'https://github.com/LTH14/JiT'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): Manifold experiment comparing x-prediction, ε-prediction, and v-prediction as ambient dimension D grows (while intrinsic data lies on a low-dimensional manifold). Only direct clean-data x-prediction remains stable, enabling plain "Just image Transformers" (JiT) on raw high-res pixel patches without VAEs or auxiliary losses.',
+          breakthrough: 'Demonstrates that decoupling network output space (clean-data x-prediction projecting onto the low-dimensional manifold M) from loss space eliminates the need for latent VAEs in plain pixel-space ViT diffusion.',
+          metrics: 'Self-contained pixel-space Transformer diffusion on 16×16 / 32×32 patches; enumerates all 9 (prediction, loss) space combinations.'
+        },
+        {
+          id: 8, key: 'tmd', field: 'genvid', track: [],
+          shortName: 'TMD',
+          title: 'Transition Matching Distillation for Fast Video Generation',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Weili Nie, Julius Berner et al. (NVIDIA)',
+          arxivHtmlId: '2601.09881v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2601.09881v1',
+            pdf: 'https://arxiv.org/pdf/2601.09881',
+            code: 'https://github.com/NVlabs/FastGen'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): Decoupled Transition Matching Distillation (TMD) architecture distilling multi-step video diffusion teachers into few-step generators with preserved temporal fidelity and prompt adherence.',
+          breakthrough: 'Decouples the heavy video diffusion backbone m_θ from a lightweight inner flow head f_θ, running few large outer transitions paired with cheap inner rollouts on cached backbone features.',
+          metrics: 'Few-step 5s 480p video synthesis outperforming prior distilled video models at matched inference budgets (built on FastGen).'
+        },
+        {
+          id: 9, key: 'arcache', field: 'genvid', track: ['oral'],
+          shortName: 'ARCache',
+          title: 'ARCache: Accelerating Autoregressive Video Diffusion via History-Guided Cache and Residual Correction',
+          badge: 'Highlight', badgeType: 'oral',
+          authors: 'Nan et al.',
+          arxivHtmlId: null, defaultFig: null, fallbackOrder: [],
+          links: {
+            pdf: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Nan_Accelerating_Autoregressive_Video_Diffusion_via_History-Guided_Cache_and_Residual_Correction_CVPR_2026_paper.pdf'
+          },
+          caption: 'Reconstructed from CVPR 2026 Open Access: Reuses historical KV/feature states across autoregressive video diffusion steps via a History-Guided Cache paired with Residual Error Correction to prevent drift.',
+          breakthrough: 'Eliminates redundant DiT evaluations in autoregressive video diffusion by selectively reusing historical feature/KV states and compensating approximation drift with lightweight residual correction.',
+          metrics: '1.87×–3.13× inference speedups on FramePack-F1, SkyReels-V2, and Matrix-Game with negligible quality degradation.'
+        },
+
+        // --- Field 4: VLMs & Multimodal Reasoning ---
+        {
+          id: 10, key: 'hispatial', field: 'vlm', track: ['oral'],
+          shortName: 'HiSpatial',
+          title: 'HiSpatial: Taming Hierarchical 3D Spatial Understanding in Vision-Language Models',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Huizhi Liang, Yichao Shen, Yu Deng, Sicheng Xu, Zhiyuan Feng, Tong Zhang, Yaobo Liang, Jiaolong Yang (MSRA)',
+          arxivHtmlId: '2603.25411v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2603.25411v1',
+            pdf: 'https://arxiv.org/pdf/2603.25411',
+            project: 'https://microsoft.github.io/HiSpatial/',
+            code: 'https://github.com/microsoft/HiSpatial'
+          },
+          caption: 'Model & Hierarchy (x2 / x1): RGB-XYZ VLM ingesting MoGe2 metric monocular point maps trained across a 4-level spatial cognitive hierarchy (Level 0 Geometric Perception → Level 1 Object → Level 2 Relational → Level 3 Abstract Perspective-Taking) over 5M images / 2B VQA pairs.',
+          breakthrough: 'Pairs an RGB-XYZ VLM ingesting MoGe2 metric monocular point maps with a structured 4-level spatial cognitive curriculum (L0 Geometric → L3 Abstract Perspective-Taking).',
+          metrics: 'HiSpatial-3B achieves 97.58 CV-Bench-3D, 86.18 RoboSpatial, 80.71 EmbSpatial, 63.81 3DSRBench—surpassing much larger proprietary VLMs.'
+        },
+        {
+          id: 11, key: '4drgpt', field: 'vlm', track: ['oral'],
+          shortName: '4D-RGPT',
+          title: '4D-RGPT: Toward Region-level 4D Understanding via Perceptual Distillation',
+          badge: 'Highlight', badgeType: 'oral',
+          authors: 'Chiao-An Yang, Ryo Hachiuma, Sifei Liu, Subhashree Radhakrishnan, Raymond A. Yeh, Yu-Chiang Frank Wang, Min-Hung Chen (NVIDIA Research)',
+          arxivHtmlId: '2512.17012v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.17012v1',
+            pdf: 'https://arxiv.org/pdf/2512.17012',
+            code: 'https://github.com/NVlabs/4D-RGPT'
+          },
+          caption: 'Architecture (x2 / x1): Adds sinusoidal Timestamp Positional Encoding (TPE) to per-frame visual tokens and distills a frozen 4D perception teacher via training-only latent (L_LD) and explicit (L_ED: depth, 2D optical flow, dynamic masks) perceptual heads.',
+          breakthrough: 'Injects sinusoidal Timestamp Positional Encoding (TPE) into frame tokens and distills a frozen 4D teacher via training-only latent (L_LD) and explicit (L_ED) heads—requiring zero extra modules at inference.',
+          metrics: '+5.3% avg across 6 non-region 3D/4D benchmarks and +4.3% on region-prompted R4D-Bench with zero extra inference modules.'
+        },
+
+        // --- Field 5: Embodied AI, Agents & Autonomous Driving ---
+        {
+          id: 12, key: 'nitrogen', field: 'embodied', track: ['awards'],
+          shortName: 'NitroGen',
+          title: 'NitroGen: An Open Foundation Model for Generalist Gaming Agents',
+          badge: 'Best Paper Honorable Mention', badgeType: 'hm',
+          authors: 'Loïc Magne et al. (NVIDIA / MineDojo)',
+          arxivHtmlId: '2601.02427v1', defaultFig: 'x1.png', fallbackOrder: ['x1.png','x2.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2601.02427v1',
+            pdf: 'https://arxiv.org/pdf/2601.02427',
+            code: 'https://github.com/MineDojo/NitroGen'
+          },
+          caption: 'Fig. 1 (x1) / Action Pipeline (x2): Mines 40,000 hours of internet gameplay across 1,000+ games by detecting on-screen gamepad overlays (template matching + SegFormer button/joystick parsing: 96% button accuracy, R²=0.84 stick) to train a 500M-parameter pixel-to-gamepad DiT policy.',
+          breakthrough: 'Scales generalist System-1 agents by automatically mining 40,000h of internet gameplay overlays across 1,000+ games to train a 500M-parameter pixel-to-gamepad Flow Matching DiT policy.',
+          metrics: 'Up to +52% relative task success rate improvement when fine-tuned on unseen games vs. training from scratch.'
+        },
+        {
+          id: 13, key: 'sparseworld', field: 'embodied', track: ['oral'],
+          shortName: 'SparseWorld-TC',
+          title: 'SparseWorld-TC: Trajectory-Conditioned Sparse Occupancy World Model',
+          badge: 'Oral', badgeType: 'oral',
+          authors: 'Jiayuan Du, Yiming Zhao, Zhenglong Guo, Yong Pan, Wenbo Hou, Zhihui Hao, Kun Zhan, Qijun Chen (Tongji Univ.)',
+          arxivHtmlId: '2511.22039v3', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2511.22039v3',
+            pdf: 'https://arxiv.org/pdf/2511.22039',
+            code: 'https://github.com/MrPicklesGG/SparseWorld-TC'
+          },
+          caption: 'Architecture (x2 / x1): Pure attention transformer that iteratively refines sparse 3D occupancy queries directly from raw multi-view image features—bypassing dense BEV grids and discrete tokens—steered by embedded future trajectory conditioning.',
+          breakthrough: 'Eliminates dense BEV grids and discrete VQ-VAE tokens by refining sparse 3D occupancy anchors directly from raw multi-view features via pure attention conditioned on future ego-trajectories.',
+          metrics: 'SOTA 1–3s multi-frame 3D occupancy forecasting on nuScenes under arbitrary future trajectory conditioning.'
+        },
+        {
+          id: 14, key: 'geniedrive', field: 'embodied', track: ['oral'],
+          shortName: 'GenieDrive',
+          title: 'GenieDrive: Towards Physics-Aware Driving World Model with 4D Occupancy Guided Video Generation',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Zhenya Yang, Zhe Liu, Yuxiang Lu, ..., Xiang Bai, Hengshuang Zhao (HKU, Huawei Noah\'s Ark Lab, HUST)',
+          arxivHtmlId: '2512.12751v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.12751v1',
+            pdf: 'https://arxiv.org/pdf/2512.12751',
+            project: 'https://huster-yzy.github.io/geniedrive_project_page/'
+          },
+          caption: 'Framework (x2 / x1): Forecasts physics-aware future 4D occupancy conditioned on user driving controls (turn left / straight / turn right) and scene edits, renders multi-view semantic maps, and synthesizes consistent multi-view driving videos via Multi-View Attention (MVA) DiT blocks.',
+          breakthrough: 'Grounds multi-view driving video synthesis in an explicit physics-aware 4D occupancy world model, rendering multi-view semantic maps to guide Multi-View Attention (MVA) DiT blocks.',
+          metrics: 'Maintains physical and geometric multi-view consistency across divergent steering controls where video-only world models fail.'
+        },
+        {
+          id: 15, key: 'hybriddrive', field: 'embodied', track: ['oral'],
+          shortName: 'HybridDriveVLA',
+          title: 'HybridDriveVLA: Vision-Language-Action Model with Visual CoT reasoning and ToT Evaluation for Autonomous Driving',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Yipene Cedric Francois Bassole, Sungwoo Kim, Jiwoo Jung, Yunsick Sung',
+          arxivHtmlId: null, defaultFig: null, fallbackOrder: [],
+          links: {
+            pdf: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Bassole_HybridDriveVLA_Vision-Language-Action_Model_with_Visual_CoT_reasoning_and_ToT_Evaluation_CVPR_2026_paper.pdf'
+          },
+          caption: 'Reconstructed from CVPR 2026 Open Access Fig. 2–3: Integrates Vision Encoder, LLM, and MoVQGAN encoder-decoder for Visual Chain-of-Thought (autoregressive future goal-image anticipation I_{t+6α}) paired with Tree-of-Thought waypoint evaluation across Safety, Progress, and Comfort criteria (L = L_V-CoT + L_ToT-Eval).',
+          breakthrough: 'Pairs Visual Chain-of-Thought (autoregressive future goal-image anticipation via MoVQGAN) with deliberative Tree-of-Thought waypoint scoring across Safety, Progress, and Comfort criteria.',
+          metrics: 'Performs deliberative visual-domain anticipation and multi-criterion waypoint scoring on nuScenes.'
+        },
+        {
+          id: 16, key: 'atvla', field: 'embodied', track: [],
+          shortName: 'AT-VLA',
+          title: 'AT-VLA: Adaptive Tactile Injection for Enhanced Feedback Reaction in Vision-Language-Action Models',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'AT-VLA Authors',
+          arxivHtmlId: '2605.07308v2', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2605.07308v2',
+            pdf: 'https://arxiv.org/pdf/2605.07308'
+          },
+          caption: 'Architecture (x2 / x1): Adaptively gates high-frequency tactile sensor embeddings into a Vision-Language-Action (VLA) policy during contact-rich manipulation for closed-loop physical feedback reaction.',
+          breakthrough: 'Injects high-frequency tactile feedback into pretrained VLA policies through an adaptive contact-aware gate, enabling rapid closed-loop force adjustment without degrading visual-language generalization.',
+          metrics: 'Substantial success-rate improvements on contact-rich manipulation tasks requiring slip recovery and force control.'
+        },
+
+        // --- Field 6: Classic CV ---
+        {
+          id: 17, key: 'kvtracker', field: 'classic', track: [],
+          shortName: 'KV-Tracker',
+          title: 'KV-Tracker: Real-Time Pose Tracking with Transformers',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Marwan Taher, Ignacio Alzugaray, Kirill Mazur, Xin Kong, Andrew J. Davison (Imperial College London)',
+          arxivHtmlId: '2512.22581v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.22581v1',
+            pdf: 'https://arxiv.org/pdf/2512.22581',
+            project: 'https://marwan99.github.io/kv_tracker/'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): Interleaves two training-free stages over a pretrained multi-view geometry transformer (π³): Mapping computes full bidirectional self-attention over keyframes to build an implicit KV-cache scene map; Tracking estimates live RGB frame poses via cross-attention against the cached KV pairs.',
+          breakthrough: 'Converts an offline multi-view geometry transformer (π³) into a live real-time tracker with zero retraining by splitting bidirectional keyframe Mapping (shared KV cache) from one-way cross-attention Tracking.',
+          metrics: 'Up to ~27 FPS real-time RGB-only scene & on-the-fly object pose tracking without depth sensors or object priors (TUM RGB-D, 7-Scenes, Arctic, OnePose).'
+        },
+        {
+          id: 18, key: 'b3seg', field: 'classic', track: [],
+          shortName: 'B³-Seg',
+          title: 'B³-Seg: Camera-Free, Training-Free 3DGS Segmentation via Analytic EIG and Beta–Bernoulli Bayesian Updates',
+          badge: 'Main Track', badgeType: 'main',
+          authors: 'Hiromichi Kamata, Samuel Arthur Munro, Fuminori Homma (Sony Group Corp., Pixomondo)',
+          arxivHtmlId: '2602.17134v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2602.17134v1',
+            pdf: 'https://arxiv.org/pdf/2602.17134',
+            project: 'https://sony.github.io/B3-Seg-project/'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): Samples N_cand spherical viewpoints around a pre-built 3DGS asset, selects the next-best view v★ via closed-form Analytic Expected Information Gain (EIG), runs Grounded SAM2 + CLIP reranking, and updates per-Gaussian Beta(a_i, b_i) posteriors over 20 steps with a provable (1 − 1/e) greedy submodular guarantee.',
+          breakthrough: 'Performs active 3DGS segmentation without original training cameras or per-scene optimization by selecting views via closed-form Analytic EIG and updating per-Gaussian Beta-Bernoulli posteriors.',
+          metrics: '84.5 / 95.1 mIoU on LERF-Mask / 3D-OVS in 12.1s on RTX A6000—camera-free and training-free.'
+        },
+        {
+          id: 19, key: 'unreflect', field: 'classic', track: ['oral'],
+          shortName: 'UnReflectAnything',
+          title: 'UnReflectAnything: RGB-Only Highlight Removal by Rendering Synthetic Specular Supervision',
+          badge: 'Oral', badgeType: 'oral',
+          authors: 'Alberto Rota et al.',
+          arxivHtmlId: '2512.09583v1', defaultFig: 'x1.png', fallbackOrder: ['x1.png','x2.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.09583v1',
+            pdf: 'https://arxiv.org/pdf/2512.09583',
+            project: 'https://alberto-rota.github.io/UnReflectAnything/',
+            code: 'https://github.com/alberto-rota/UnReflectAnything'
+          },
+          caption: 'Fig. 1 (x1) / Method (x2): Removes specular highlights from single RGB images across natural indoor and endoscopic/surgical non-Lambertian scenes using synthetically rendered specular supervision aligned in DINOv3 feature space.',
+          breakthrough: 'Overcomes the lack of paired diffuse/specular ground truth by rendering physically plausible synthetic specularities supervised jointly by pixel albedo loss and frozen DINOv3 feature alignment.',
+          metrics: 'Zero-shot generalization across natural and surgical/endoscopic domains; single-image RGB diffuse recovery.'
+        },
+
+        // --- Field 7: Medical & Computational Imaging ---
+        {
+          id: 20, key: 'r2seg', field: 'medical', track: ['oral'],
+          shortName: 'R²-Seg',
+          title: 'R²-Seg: Training-Free OOD Medical Tumor Segmentation via Anatomical Reasoning and Statistical Rejection',
+          badge: 'Oral', badgeType: 'oral',
+          authors: 'Shuaike Shen, Ke Liu, Jiaqing Xie, Shangde Gao, Chunhua Shen, Ge Liu, Mireia Crispin-Ortuzar, Shangqi Gao (CMU, Cambridge, ZJU)',
+          arxivHtmlId: '2511.12691v1', defaultFig: 'x2.png', fallbackOrder: ['x2.png','x1.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2511.12691v1',
+            pdf: 'https://arxiv.org/pdf/2511.12691',
+            project: 'https://eurekashen.github.io/R2Seg/',
+            code: 'https://github.com/Eurekashen/R2Seg'
+          },
+          caption: 'Fig. 2 (x2) / Fig. 1 (x1): Three-stage training-free Reason-and-Reject pipeline: (1) LLM anatomical planner proposes anchor organs and hierarchical ROIs, (2) BioMedParse generates candidate tumor components within ROIs, (3) GPU-backed two-sample MMD permutation tests + Benjamini–Hochberg FDR control reject false-positive OOD fragments.',
+          breakthrough: 'Combines LLM anatomical ROI planning with GPU-backed two-sample MMD permutation testing and Benjamini–Hochberg FDR control to eliminate OOD tumor false positives without retraining.',
+          metrics: 'Substantial gains in Dice, specificity, and sensitivity across multi-center, multi-modal OOD tumor benchmarks with zero parameter updates.'
+        },
+        {
+          id: 21, key: 'kaleido', field: 'medical', track: ['oral'],
+          shortName: 'Kaleidoscopic Scintillation',
+          title: 'Kaleidoscopic Scintillation Event Imaging',
+          badge: 'Highlight', badgeType: 'oral',
+          authors: 'Alex Bocchieri, John Mamish, David Appleyard, Andreas Velten (UW–Madison, Georgia Tech, Ubicept)',
+          arxivHtmlId: '2512.03216v2', defaultFig: 'x1.png', fallbackOrder: ['x1.png','x2.png','x3.png','x4.png'],
+          links: {
+            html: 'https://arxiv.org/html/2512.03216v2',
+            pdf: 'https://arxiv.org/pdf/2512.03216',
+            project: 'https://bocchs.github.io/kaleidoscopic_scintillator',
+            code: 'https://github.com/bocchs/kaleidoscopic_scintillator'
+          },
+          caption: 'Fig. 1 (x1) / Reflections & GMM (x2–x4): A square-pyramid specular kaleidoscopic scintillator increases photon collection onto a commercial CMOS SPAD camera while preserving 3D spatial information via mirror reflections; a physics-embedded Gaussian Mixture Model (GMM) recovers single high-energy particle 3D event locations by maximum likelihood.',
+          breakthrough: 'Reformulates 3D high-energy γ-ray localization as multi-view mirror computational vision using a square-pyramid specular scintillator, a commercial CMOS SPAD camera, and a physics-embedded (K+1)-component GMM.',
+          metrics: 'Validated on gamma-ray single-photon SPAD captures; enables 3D radiation event localization from very few photons.'
+        }
+      ];
+
+      // =======================================================================
+      // 2. DEDICATED INTERACTIVE SVG SCHEMATICS FOR ALL 19 PAPERS
+      // =======================================================================
+      function getSchematicSVG(key) {
+        switch (key) {
+          case 'd4rt':
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-mono-tech font-semibold" style="color: var(--text-secondary);">Interactive 4-Mode Query Selector — Vary q = (u, v, t_src, t_tgt, t_cam)</span>
+                <div class="d4rt-modes flex flex-wrap gap-1.5">
+                  <button class="pill-btn active px-2.5 py-1 rounded-md text-[11px] font-medium" data-mode="tracks">(a) 3D Point Track</button>
+                  <button class="pill-btn px-2.5 py-1 rounded-md text-[11px] font-medium" data-mode="depth">(b) Depth Map</button>
+                  <button class="pill-btn px-2.5 py-1 rounded-md text-[11px] font-medium" data-mode="cloud">(c) Point Cloud</button>
+                  <button class="pill-btn px-2.5 py-1 rounded-md text-[11px] font-medium" data-mode="pose">(d) Camera Pose</button>
+                </div>
+              </div>
+              <svg viewBox="0 0 860 270" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[320px]">
+                <g class="svg-node" data-title="Input Video V ∈ ℝ^(T×H×W×3)" data-desc="Monocular dynamic RGB video sequence encoded once in a single forward pass.">
+                  <rect x="14" y="28" width="120" height="74" rx="8" class="box-slate"/>
+                  <text x="74" y="54" text-anchor="middle" class="svg-title">Input Video V</text>
+                  <text x="74" y="72" text-anchor="middle" class="svg-mono">∈ ℝ^(T×H×W×3)</text>
+                  <text x="74" y="88" text-anchor="middle" class="svg-sub">Dynamic RGB</text>
+                </g>
+                <line x1="134" y1="65" x2="170" y2="65" class="svg-arrow" marker-end="url(#arr-std)"/>
+                <g class="svg-node" data-title="ViT Scene Encoder E" data-desc="Interleaved local/global self-attention encodes video V once into Global Scene Representation F.">
+                  <rect x="172" y="28" width="130" height="74" rx="8" class="box-blue"/>
+                  <text x="237" y="52" text-anchor="middle" class="svg-title">ViT Encoder E</text>
+                  <text x="237" y="70" text-anchor="middle" class="svg-sub">Local/Global Attn</text>
+                  <text x="237" y="86" text-anchor="middle" class="svg-mono">Runs Once</text>
+                </g>
+                <line x1="302" y1="65" x2="338" y2="65" class="svg-arrow" marker-end="url(#arr-std)"/>
+                <g class="svg-node" data-title="Global Scene Representation F" data-desc="Frozen latent 4D scene representation shared across all independent downstream space-time queries.">
+                  <rect x="340" y="28" width="146" height="74" rx="8" class="box-purple"/>
+                  <text x="413" y="52" text-anchor="middle" class="svg-title">Global Scene Rep F</text>
+                  <text x="413" y="70" text-anchor="middle" class="svg-mono">∈ ℝ^(N×C)</text>
+                  <text x="413" y="86" text-anchor="middle" class="svg-sub">Frozen Context</text>
+                </g>
+                <path d="M 486 65 L 526 65 L 526 122 L 546 122" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+                <g class="svg-node" data-title="4D Space-Time Query q" data-desc="Specifies pixel (u,v), source frame t_src, target frame t_tgt, and reference camera t_cam plus local RGB patch embedding.">
+                  <rect x="172" y="150" width="314" height="94" rx="8" class="box-amber"/>
+                  <text x="329" y="174" text-anchor="middle" class="svg-title">Query q = (u, v, t_src, t_tgt, t_cam)</text>
+                  <text x="329" y="192" text-anchor="middle" class="svg-sub">+ Local RGB Patch Embedding</text>
+                  <text id="d4rtEq" x="329" y="216" text-anchor="middle" class="svg-mono-accent">Fix (u,v,t_src), sweep t_tgt = t_cam ∈ {1..T}</text>
+                  <text id="d4rtSub" x="329" y="232" text-anchor="middle" class="svg-mono">Independent parallel batching</text>
+                </g>
+                <path d="M 486 197 L 526 197 L 526 154 L 546 154" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+                <g class="svg-node" data-title="Lightweight Cross-Attention Decoder D(q, F)" data-desc="Decodes each query independently via cross-attention against F with zero inter-query attention (>200 FPS).">
+                  <rect x="548" y="90" width="150" height="94" rx="8" class="box-emerald"/>
+                  <text x="623" y="118" text-anchor="middle" class="svg-title">Decoder D(q, F)</text>
+                  <text x="623" y="138" text-anchor="middle" class="svg-sub">Independent Cross-Attn</text>
+                  <text x="623" y="158" text-anchor="middle" class="svg-mono">O(1) / query</text>
+                </g>
+                <line x1="698" y1="137" x2="728" y2="137" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+                <g class="svg-node" data-title="3D Point Output P = (px, py, pz) ∈ ℝ³" data-desc="3D coordinates in camera frame t_cam yielding tracks, depth, global clouds, or camera pose via Umeyama SVD.">
+                  <rect x="730" y="82" width="116" height="110" rx="8" class="box-rose"/>
+                  <text x="788" y="108" text-anchor="middle" class="svg-title">3D Point P</text>
+                  <text x="788" y="126" text-anchor="middle" class="svg-mono">(px, py, pz)</text>
+                  <line x1="742" y1="140" x2="834" y2="140" stroke="var(--accent-rose-border)"/>
+                  <text id="d4rtOutTitle" x="788" y="160" text-anchor="middle" class="svg-title" style="font-size:11px;">3D Point Tracks</text>
+                  <text id="d4rtOutEq" x="788" y="178" text-anchor="middle" class="svg-mono" style="font-size:9.5px;">Trajectories over T</text>
+                </g>
+              </svg>`;
+
+          case 'sam3d':
+            return `<svg viewBox="0 0 860 245" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[300px]">
+              <g class="svg-node" data-title="Input RGB Image I + Mask M" data-desc="Single cluttered RGB image paired with an object mask M.">
+                <rect x="14" y="72" width="110" height="86" rx="8" class="box-slate"/>
+                <text x="69" y="106" text-anchor="middle" class="svg-title">RGB Image I</text>
+                <text x="69" y="124" text-anchor="middle" class="svg-title">+ Mask M</text>
+                <text x="69" y="144" text-anchor="middle" class="svg-mono">Single View</text>
+              </g>
+              <line x1="124" y1="115" x2="152" y2="115" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="DINOv2 4-Stream Conditioning" data-desc="Extracts Cropped RGB/Mask and Full Image RGB/Mask tokens for local detail and global scene context.">
+                <rect x="154" y="56" width="132" height="118" rx="8" class="box-blue"/>
+                <text x="220" y="82" text-anchor="middle" class="svg-title">DINOv2 Encoder</text>
+                <text x="220" y="104" text-anchor="middle" class="svg-sub">Crop RGB + Mask</text>
+                <text x="220" y="122" text-anchor="middle" class="svg-sub">Full RGB + Mask</text>
+                <text x="220" y="148" text-anchor="middle" class="svg-mono">4 Token Streams</text>
+              </g>
+              <line x1="286" y1="115" x2="314" y2="115" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Stage 1: Geometry + Layout Model" data-desc="1.2B MoT Flow Matching predicting coarse 64³ shape O and camera-space layout (R, t, s).">
+                <rect x="316" y="46" width="158" height="138" rx="8" class="box-purple"/>
+                <text x="395" y="72" text-anchor="middle" class="svg-title">Stage 1: Geometry</text>
+                <text x="395" y="92" text-anchor="middle" class="svg-mono-accent">p(O, R, t, s | I, M)</text>
+                <text x="395" y="116" text-anchor="middle" class="svg-sub">64³ Coarse Shape O</text>
+                <text x="395" y="136" text-anchor="middle" class="svg-sub">Layout: 6D R, t, s</text>
+                <text x="395" y="162" text-anchor="middle" class="svg-mono">MITL Data Engine</text>
+              </g>
+              <line x1="474" y1="115" x2="502" y2="115" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Stage 2: Texture & Refinement" data-desc="600M Sparse Latent Flow Matching predicting high-res geometry S and texture T over active voxels.">
+                <rect x="504" y="56" width="154" height="118" rx="8" class="box-amber"/>
+                <text x="581" y="82" text-anchor="middle" class="svg-title">Stage 2: Refine</text>
+                <text x="581" y="104" text-anchor="middle" class="svg-mono-accent">p(S, T | I, M, O)</text>
+                <text x="581" y="128" text-anchor="middle" class="svg-sub">Sparse Latent Flow</text>
+                <text x="581" y="150" text-anchor="middle" class="svg-mono">Fine S + Texture T</text>
+              </g>
+              <path d="M 658 94 L 692 94 L 692 68 L 712 68" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <path d="M 658 136 L 692 136 L 692 162 L 712 162" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Mesh VAE Decoder" data-desc="Decodes shared sparse latent into a textured 3D mesh positioned by (R, t, s).">
+                <rect x="714" y="34" width="132" height="68" rx="8" class="box-emerald"/>
+                <text x="780" y="64" text-anchor="middle" class="svg-title">Textured Mesh</text>
+                <text x="780" y="84" text-anchor="middle" class="svg-mono">Shared-Latent VAE</text>
+              </g>
+              <g class="svg-node" data-title="3DGS VAE Decoder" data-desc="Decodes the same sparse latent into composable 3D Gaussian Splats.">
+                <rect x="714" y="128" width="132" height="68" rx="8" class="box-rose"/>
+                <text x="780" y="158" text-anchor="middle" class="svg-title">3D Gaussians</text>
+                <text x="780" y="178" text-anchor="middle" class="svg-mono">Composable Scene</text>
+              </g>
+            </svg>`;
+
+          case 'tttlrm':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Streaming Posed Multi-View Images" data-desc="Arbitrary-length multi-view image stream tokenized into 8×8 spatial patches.">
+                <rect x="16" y="62" width="152" height="96" rx="8" class="box-slate"/>
+                <text x="92" y="94" text-anchor="middle" class="svg-title">Posed View Stream</text>
+                <text x="92" y="114" text-anchor="middle" class="svg-mono">8×8 Patch Tokens</text>
+                <text x="92" y="136" text-anchor="middle" class="svg-sub">Up to 1M tokens</text>
+              </g>
+              <line x1="168" y1="110" x2="206" y2="110" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="24 Large Chunk TTT (LaCT) Blocks" data-desc="Updates fast weights W ← W − η∇L_MSE(f_W(k), v) in O(L) linear complexity, compressing views into a fixed-size 3D latent memory.">
+                <rect x="208" y="42" width="268" height="136" rx="8" class="box-purple"/>
+                <text x="342" y="70" text-anchor="middle" class="svg-title">24 LaCT Test-Time Training Blocks</text>
+                <text x="342" y="96" text-anchor="middle" class="svg-mono-accent">W ← W − η∇L_MSE(f_W(k), v)</text>
+                <text x="342" y="122" text-anchor="middle" class="svg-sub">Online Fast-Weight Compression</text>
+                <text x="342" y="148" text-anchor="middle" class="svg-mono">O(L) Linear Context Complexity</text>
+              </g>
+              <line x1="476" y1="110" x2="514" y2="110" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Virtual Query Token Readout" data-desc="Reads out the compressed fast-weight 3D state W without revisiting raw historical image tokens.">
+                <rect x="516" y="62" width="150" height="96" rx="8" class="box-amber"/>
+                <text x="591" y="94" text-anchor="middle" class="svg-title">Virtual Queries</text>
+                <text x="591" y="116" text-anchor="middle" class="svg-mono">Readout f_W(q)</text>
+                <text x="591" y="136" text-anchor="middle" class="svg-sub">Autoregressive</text>
+              </g>
+              <line x1="666" y1="110" x2="700" y2="110" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Explicit 3DGS Output" data-desc="Decodes explicit 3D Gaussian Splats for high-resolution novel-view rendering.">
+                <rect x="702" y="62" width="142" height="96" rx="8" class="box-emerald"/>
+                <text x="773" y="98" text-anchor="middle" class="svg-title">Explicit 3DGS</text>
+                <text x="773" y="120" text-anchor="middle" class="svg-sub">Streaming 3D</text>
+                <text x="773" y="138" text-anchor="middle" class="svg-mono">Refinement</text>
+              </g>
+            </svg>`;
+
+          case 'erayzer':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Unlabeled Multi-View Split" data-desc="Splits unlabeled images into Reference Views (I_ref) and Target Views (I_tgt) with zero 3D ground truth or pose labels.">
+                <rect x="16" y="62" width="156" height="96" rx="8" class="box-slate"/>
+                <text x="94" y="92" text-anchor="middle" class="svg-title">Unlabeled Views</text>
+                <text x="94" y="114" text-anchor="middle" class="svg-mono">I_ref  |  I_tgt</text>
+                <text x="94" y="136" text-anchor="middle" class="svg-sub">Zero 3D / Pose Labels</text>
+              </g>
+              <line x1="172" y1="110" x2="212" y2="110" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Feed-Forward 3DGS + Pose Predictor" data-desc="Predicts explicit 3D Gaussian primitives from I_ref and self-predicts target camera extrinsics for I_tgt.">
+                <rect x="214" y="52" width="218" height="116" rx="8" class="box-blue"/>
+                <text x="323" y="84" text-anchor="middle" class="svg-title">Self-Supervised 3D Encoder</text>
+                <text x="323" y="108" text-anchor="middle" class="svg-sub">Explicit 3D Gaussians (from I_ref)</text>
+                <text x="323" y="128" text-anchor="middle" class="svg-sub">Self-Predicted Target Cams</text>
+                <text x="323" y="150" text-anchor="middle" class="svg-mono">Explicit 3D Inductive Bias</text>
+              </g>
+              <line x1="432" y1="110" x2="472" y2="110" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Differentiable 3DGS Rasterizer" data-desc="Renders predicted 3DGS from self-predicted target cameras to compute photometric loss against I_tgt.">
+                <rect x="474" y="52" width="206" height="116" rx="8" class="box-amber"/>
+                <text x="577" y="84" text-anchor="middle" class="svg-title">3DGS Rasterizer</text>
+                <text x="577" y="110" text-anchor="middle" class="svg-mono-accent">L_photo(Render, I_tgt)</text>
+                <text x="577" y="136" text-anchor="middle" class="svg-sub">Pure Photometric Signal</text>
+              </g>
+              <line x1="680" y1="110" x2="714" y2="110" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Spatial Visual Pretrained Backbone" data-desc="Outperforms DINOv3, CroCo v2, VideoMAE V2, and RayZer on downstream 3D geometric benchmarks.">
+                <rect x="716" y="62" width="130" height="96" rx="8" class="box-emerald"/>
+                <text x="781" y="96" text-anchor="middle" class="svg-title">3D-Aware Rep</text>
+                <text x="781" y="118" text-anchor="middle" class="svg-sub">&gt; DINOv3 / CroCo</text>
+                <text x="781" y="136" text-anchor="middle" class="svg-mono">Spatial Pretrain</text>
+              </g>
+            </svg>`;
+
+          case 'ovoxel':
+            return `<svg viewBox="0 0 860 250" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[300px]">
+              <g class="svg-node" data-title="Arbitrary Textured Mesh" data-desc="Open surfaces, non-manifold edges, and enclosed interiors without watertight SDF constraints.">
+                <rect x="14" y="52" width="136" height="146" rx="8" class="box-slate"/>
+                <text x="82" y="82" text-anchor="middle" class="svg-title">Arbitrary Mesh</text>
+                <text x="82" y="108" text-anchor="middle" class="svg-sub">• Open Cloth</text>
+                <text x="82" y="128" text-anchor="middle" class="svg-sub">• Non-Manifold</text>
+                <text x="82" y="148" text-anchor="middle" class="svg-sub">• Enclosed Interior</text>
+                <text x="82" y="176" text-anchor="middle" class="svg-mono">&lt;100ms CUDA</text>
+              </g>
+              <line x1="150" y1="125" x2="196" y2="125" class="svg-arrow-blue" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Field-Free Sparse O-Voxel" data-desc="f = {(f_i^shape, f_i^mat, p_i)} combining Flexible Dual Grids geometry with Base Color, Roughness, Metallic, and Opacity PBR channels.">
+                <rect x="198" y="34" width="212" height="182" rx="8" class="box-purple"/>
+                <text x="304" y="60" text-anchor="middle" class="svg-title">O-Voxel Sparse Grid</text>
+                <text x="304" y="78" text-anchor="middle" class="svg-mono">{(f_i^shape, f_i^mat, p_i)}</text>
+                <rect x="214" y="92" width="180" height="48" rx="6" class="box-blue"/>
+                <text x="304" y="112" text-anchor="middle" class="svg-title" style="font-size:11px;">f_i^shape: Dual Grids</text>
+                <text x="304" y="128" text-anchor="middle" class="svg-sub">Sharp edges, any topology</text>
+                <rect x="214" y="148" width="180" height="52" rx="6" class="box-amber"/>
+                <text x="304" y="168" text-anchor="middle" class="svg-title" style="font-size:11px;">f_i^mat: PBR Channels</text>
+                <text x="304" y="186" text-anchor="middle" class="svg-sub">Albedo • Metal • Rough • α</text>
+              </g>
+              <line x1="410" y1="125" x2="444" y2="125" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="16× Sparse Compression VAE" data-desc="Compresses sparse O-Voxels by 16× into compact structured latent tokens.">
+                <rect x="446" y="66" width="136" height="118" rx="8" class="box-emerald"/>
+                <text x="514" y="98" text-anchor="middle" class="svg-title">SC-VAE (3D)</text>
+                <text x="514" y="120" text-anchor="middle" class="svg-mono-accent">16× Spatial</text>
+                <text x="514" y="140" text-anchor="middle" class="svg-sub">Compression</text>
+              </g>
+              <line x1="582" y1="125" x2="614" y2="125" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="4B Flow Matching DiT" data-desc="Generates 512³ in ~3s, 1024³ in ~17s, and 1536³ in ~60s on H100.">
+                <rect x="616" y="66" width="118" height="118" rx="8" class="box-blue"/>
+                <text x="675" y="96" text-anchor="middle" class="svg-title">4B Flow DiT</text>
+                <text x="675" y="118" text-anchor="middle" class="svg-mono">512³: ~3s</text>
+                <text x="675" y="136" text-anchor="middle" class="svg-mono">1024³: ~17s</text>
+                <text x="675" y="154" text-anchor="middle" class="svg-mono">1536³: ~60s</text>
+              </g>
+              <line x1="734" y1="125" x2="762" y2="125" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="PBR-Ready GLB Asset" data-desc="Direct production export with full PBR materials.">
+                <rect x="764" y="80" width="84" height="90" rx="8" class="box-rose"/>
+                <text x="806" y="118" text-anchor="middle" class="svg-title">PBR GLB</text>
+                <text x="806" y="138" text-anchor="middle" class="svg-sub">3D Asset</text>
+              </g>
+            </svg>`;
+
+          case 'chordedit':
+            return `<svg viewBox="0 0 860 235" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Naive 1-Step Proxy Field" data-desc="Volatile high-energy drift differences cause 1-step overshoot and background distortion.">
+                <rect x="16" y="18" width="398" height="198" rx="10" class="box-slate"/>
+                <text x="215" y="42" text-anchor="middle" class="svg-title">Naive One-Step Drift (High Energy)</text>
+                <circle cx="88" cy="156" r="18" class="box-blue"/><text x="88" y="160" text-anchor="middle" class="svg-mono-accent">x_src</text>
+                <circle cx="330" cy="148" r="20" class="box-emerald"/><text x="330" y="152" text-anchor="middle" class="svg-mono">x_tar</text>
+                <path d="M 106 146 Q 196 62 362 84" class="svg-arrow-rose" marker-end="url(#arr-rose)"/>
+                <text x="260" y="76" text-anchor="middle" class="svg-mono" style="fill:var(--accent-rose);">Overshoot / Background Drift</text>
+              </g>
+              <g class="svg-node" data-title="ChordEdit Low-Energy Chord Control Field" data-desc="Time-weighted Chord Control Field smooths source/target drifts into a straight 1-NFE transport on SD-Turbo.">
+                <rect x="446" y="18" width="398" height="198" rx="10" class="box-slate"/>
+                <text x="645" y="42" text-anchor="middle" class="svg-title" style="fill:var(--accent-blue);">ChordEdit: Low-Energy Chord Field</text>
+                <circle cx="518" cy="136" r="18" class="box-blue"/><text x="518" y="140" text-anchor="middle" class="svg-mono-accent">x_src</text>
+                <circle cx="766" cy="136" r="20" class="box-emerald"/><text x="766" y="140" text-anchor="middle" class="svg-mono">x_tar</text>
+                <line x1="538" y1="136" x2="742" y2="136" class="svg-arrow-rose" stroke-width="2.5" marker-end="url(#arr-rose)"/>
+                <text x="640" y="120" text-anchor="middle" class="svg-mono" style="fill:var(--accent-rose);font-weight:600;">Stable 1-NFE Straight Chord</text>
+                <text x="645" y="186" text-anchor="middle" class="svg-sub">Training-Free • SD-Turbo • PIE-Bench SOTA</text>
+              </g>
+            </svg>`;
+
+          case 'jit':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <rect x="16" y="16" width="516" height="198" rx="10" class="box-slate"/>
+              <text x="32" y="38" class="svg-mono">High-Dimensional Ambient Pixel Space ℝ^D</text>
+              <g class="svg-node" data-title="Low-Dimensional Clean Data Manifold M" data-desc="Natural images reside on a low-dimensional manifold M; predicting clean x stays stable as ambient dimension D grows.">
+                <path d="M 48 176 Q 180 110 310 162 T 500 138" fill="none" stroke="var(--accent-emerald)" stroke-width="5" stroke-linecap="round"/>
+                <text x="444" y="172" class="svg-title" style="fill:var(--accent-emerald);">Manifold M</text>
+              </g>
+              <g class="svg-node" data-title="Noisy Sample x_t" data-desc="Corrupted pixel-space observation off the clean manifold.">
+                <circle cx="204" cy="68" r="14" class="box-rose"/><text x="204" y="72" text-anchor="middle" class="svg-mono">x_t</text>
+              </g>
+              <g class="svg-node" data-title="ε / v Prediction (Unstable in High D)" data-desc="Off-manifold targets force plain ViTs to model high-dimensional noise.">
+                <line x1="218" y1="64" x2="352" y2="54" class="svg-arrow-dashed" marker-end="url(#arr-std)"/>
+                <text x="414" y="58" text-anchor="middle" class="svg-mono">ε / v-pred (off-manifold)</text>
+              </g>
+              <g class="svg-node" data-title="x-Prediction (Direct Clean Denoising)" data-desc="Projects x_t directly onto M; decouples prediction space from loss space.">
+                <line x1="204" y1="82" x2="204" y2="132" class="svg-arrow-emerald" stroke-width="2.6" marker-end="url(#arr-em)"/>
+                <rect x="86" y="96" width="108" height="24" rx="5" class="box-emerald"/>
+                <text x="140" y="112" text-anchor="middle" class="svg-mono" style="fill:var(--accent-emerald);font-weight:600;">x-pred (Clean)</text>
+              </g>
+              <line x1="532" y1="115" x2="566" y2="115" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Just image Transformers (JiT)" data-desc="Self-contained plain ViT operating directly on raw 16×16 or 32×32 pixel patches without VAEs or auxiliary losses.">
+                <rect x="568" y="42" width="276" height="146" rx="10" class="box-blue"/>
+                <text x="706" y="76" text-anchor="middle" class="svg-title">Just image Transformers (JiT)</text>
+                <text x="706" y="100" text-anchor="middle" class="svg-sub">Raw 16×16 / 32×32 Pixel Patches</text>
+                <text x="706" y="124" text-anchor="middle" class="svg-mono-accent">9 (Prediction, Loss) Combos</text>
+                <text x="706" y="152" text-anchor="middle" class="svg-sub">Zero Latent VAE Required</text>
+              </g>
+            </svg>`;
+
+          case 'tmd':
+            return `<svg viewBox="0 0 860 235" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Outer Discrete Transitions" data-desc="Runs the heavy video diffusion backbone m_θ only a few times across large outer steps.">
+                <rect x="16" y="24" width="828" height="72" rx="8" class="box-slate"/>
+                <text x="34" y="46" class="svg-title" style="fill:var(--accent-blue);">Outer Process: Few Large Discrete Transitions (x_1 → x_{t_i} → x_{t_{i-1}} → x_0)</text>
+                <text x="34" y="72" class="svg-mono">Heavy Video Backbone m_θ runs once per outer step &amp; caches spatiotemporal features</text>
+              </g>
+              <line x1="430" y1="96" x2="430" y2="124" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Inner Lightweight Flow Head f_θ" data-desc="Performs cheap multi-step inner flow rollouts on cached m_θ features to preserve temporal fidelity.">
+                <rect x="16" y="126" width="420" height="90" rx="8" class="box-purple"/>
+                <text x="226" y="156" text-anchor="middle" class="svg-title">Decoupled Inner Flow Head f_θ</text>
+                <text x="226" y="178" text-anchor="middle" class="svg-mono-accent">Cheap Inner Rollout on Cached Features</text>
+                <text x="226" y="198" text-anchor="middle" class="svg-sub">Preserves temporal motion &amp; prompt adherence</text>
+              </g>
+              <line x1="436" y1="171" x2="474" y2="171" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="FastGen Few-Step Video Output" data-desc="Synthesizes 5s 480p video in few steps, outperforming prior distilled video models at matched NFE budgets.">
+                <rect x="476" y="126" width="368" height="90" rx="8" class="box-emerald"/>
+                <text x="660" y="156" text-anchor="middle" class="svg-title">Few-Step 5s 480p Video</text>
+                <text x="660" y="178" text-anchor="middle" class="svg-mono">Transition Matching Distillation</text>
+                <text x="660" y="198" text-anchor="middle" class="svg-sub">Built on NVIDIA FastGen</text>
+              </g>
+            </svg>`;
+
+          case 'arcache':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Autoregressive Video Diffusion Stream" data-desc="Generates long video chunks sequentially where consecutive denoising steps exhibit high temporal/feature redundancy.">
+                <rect x="14" y="58" width="174" height="108" rx="8" class="box-slate"/>
+                <text x="101" y="92" text-anchor="middle" class="svg-title">AR Video Stream</text>
+                <text x="101" y="114" text-anchor="middle" class="svg-mono">Chunk t-1 → Chunk t</text>
+                <text x="101" y="136" text-anchor="middle" class="svg-sub">FramePack / SkyReels</text>
+              </g>
+              <line x1="188" y1="112" x2="226" y2="112" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="History-Guided Cache" data-desc="Selectively reuses historical KV and intermediate DiT feature states across autoregressive denoising steps.">
+                <rect x="228" y="42" width="212" height="140" rx="8" class="box-blue"/>
+                <text x="334" y="76" text-anchor="middle" class="svg-title">History-Guided Cache</text>
+                <text x="334" y="102" text-anchor="middle" class="svg-mono-accent">KV + DiT Feature Reuse</text>
+                <text x="334" y="128" text-anchor="middle" class="svg-sub">Skips redundant full passes</text>
+                <text x="334" y="152" text-anchor="middle" class="svg-mono">Temporal Stability Gate</text>
+              </g>
+              <line x1="440" y1="112" x2="478" y2="112" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Residual Error Correction" data-desc="Compensates cache approximation error with a lightweight residual correction branch to prevent autoregressive drift.">
+                <rect x="480" y="42" width="194" height="140" rx="8" class="box-amber"/>
+                <text x="577" y="76" text-anchor="middle" class="svg-title">Residual Correction</text>
+                <text x="577" y="102" text-anchor="middle" class="svg-mono">h_corr = h_cache + Δr</text>
+                <text x="577" y="130" text-anchor="middle" class="svg-sub">Prevents Long-Horizon</text>
+                <text x="577" y="148" text-anchor="middle" class="svg-sub">Autoregressive Drift</text>
+              </g>
+              <line x1="674" y1="112" x2="708" y2="112" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Accelerated Video Synthesis" data-desc="1.87×–3.13× speedup on FramePack-F1, SkyReels-V2, and Matrix-Game.">
+                <rect x="710" y="58" width="136" height="108" rx="8" class="box-emerald"/>
+                <text x="778" y="96" text-anchor="middle" class="svg-title">1.87–3.13×</text>
+                <text x="778" y="118" text-anchor="middle" class="svg-mono">Speedup</text>
+                <text x="778" y="138" text-anchor="middle" class="svg-sub">Matrix-Game</text>
+              </g>
+            </svg>`;
+
+          case 'atvla':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="RGB Vision + Language Instruction" data-desc="Standard visual-language inputs feeding the pretrained VLA backbone.">
+                <rect x="14" y="28" width="184" height="72" rx="8" class="box-slate"/>
+                <text x="106" y="58" text-anchor="middle" class="svg-title">Vision + Language</text>
+                <text x="106" y="78" text-anchor="middle" class="svg-sub">RGB Obs + Task Prompt</text>
+              </g>
+              <g class="svg-node" data-title="High-Frequency Tactile Stream" data-desc="Contact force and tactile array signals captured during physical interaction.">
+                <rect x="14" y="124" width="184" height="72" rx="8" class="box-rose"/>
+                <text x="106" y="154" text-anchor="middle" class="svg-title">Tactile Sensors</text>
+                <text x="106" y="174" text-anchor="middle" class="svg-mono">High-Freq Force/Slip</text>
+              </g>
+              <path d="M 198 64 L 254 96" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <path d="M 198 160 L 254 128" class="svg-arrow-rose" marker-end="url(#arr-rose)"/>
+              <g class="svg-node" data-title="Adaptive Tactile Injection Gate" data-desc="Dynamically weights tactile tokens based on contact state, preserving pretrained VLA priors in free space and boosting feedback in contact.">
+                <rect x="258" y="48" width="218" height="128" rx="8" class="box-amber"/>
+                <text x="367" y="80" text-anchor="middle" class="svg-title">Adaptive Tactile Gate</text>
+                <text x="367" y="106" text-anchor="middle" class="svg-mono-accent">g(contact) ⊙ E_tactile</text>
+                <text x="367" y="134" text-anchor="middle" class="svg-sub">Contact-Aware Modulation</text>
+                <text x="367" y="154" text-anchor="middle" class="svg-mono">Zero Free-Space Drift</text>
+              </g>
+              <line x1="476" y1="112" x2="514" y2="112" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="VLA Policy Backbone" data-desc="Generates reactive closed-loop robot actions conditioned on fused vision-language-tactile tokens.">
+                <rect x="516" y="56" width="166" height="112" rx="8" class="box-purple"/>
+                <text x="599" y="92" text-anchor="middle" class="svg-title">VLA Backbone</text>
+                <text x="599" y="114" text-anchor="middle" class="svg-sub">Closed-Loop Policy</text>
+                <text x="599" y="136" text-anchor="middle" class="svg-mono">Reactive Control</text>
+              </g>
+              <line x1="682" y1="112" x2="714" y2="112" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Contact-Rich Manipulation" data-desc="Enhanced feedback reaction for slip recovery and delicate force control.">
+                <rect x="716" y="56" width="130" height="112" rx="8" class="box-emerald"/>
+                <text x="781" y="96" text-anchor="middle" class="svg-title">Force-Safe</text>
+                <text x="781" y="116" text-anchor="middle" class="svg-title">Action Δa</text>
+                <text x="781" y="138" text-anchor="middle" class="svg-mono">Slip Recovery</text>
+              </g>
+            </svg>`;
+
+          case 'hispatial':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="RGB + MoGe2 Metric Point Map (XYZ)" data-desc="Fuses RGB imagery with dense metric monocular 3D point maps from MoGe2.">
+                <rect x="14" y="58" width="170" height="106" rx="8" class="box-blue"/>
+                <text x="99" y="92" text-anchor="middle" class="svg-title">RGB-XYZ Input</text>
+                <text x="99" y="114" text-anchor="middle" class="svg-mono">MoGe2 Metric 3D</text>
+                <text x="99" y="136" text-anchor="middle" class="svg-sub">Monocular Point Map</text>
+              </g>
+              <line x1="184" y1="111" x2="218" y2="111" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="4-Level Spatial Cognitive Hierarchy" data-desc="Trained over 5M images / 2B VQA pairs across L0 Geometric → L1 Object → L2 Relational → L3 Abstract Perspective-Taking.">
+                <rect x="220" y="34" width="388" height="154" rx="8" class="box-purple"/>
+                <text x="414" y="60" text-anchor="middle" class="svg-title">4-Level Spatial Cognitive Hierarchy (5M Imgs / 2B VQA)</text>
+                <rect x="236" y="74" width="82" height="94" rx="6" class="box-slate"/><text x="277" y="114" text-anchor="middle" class="svg-title" style="font-size:11px;">L0</text><text x="277" y="132" text-anchor="middle" class="svg-sub" style="font-size:9.5px;">Geometric</text>
+                <rect x="328" y="74" width="82" height="94" rx="6" class="box-slate"/><text x="369" y="114" text-anchor="middle" class="svg-title" style="font-size:11px;">L1</text><text x="369" y="132" text-anchor="middle" class="svg-sub" style="font-size:9.5px;">Object</text>
+                <rect x="420" y="74" width="82" height="94" rx="6" class="box-slate"/><text x="461" y="114" text-anchor="middle" class="svg-title" style="font-size:11px;">L2</text><text x="461" y="132" text-anchor="middle" class="svg-sub" style="font-size:9.5px;">Relational</text>
+                <rect x="512" y="74" width="82" height="94" rx="6" class="box-amber"/><text x="553" y="114" text-anchor="middle" class="svg-title" style="font-size:11px;">L3</text><text x="553" y="132" text-anchor="middle" class="svg-sub" style="font-size:9.5px;">Perspective</text>
+              </g>
+              <line x1="608" y1="111" x2="642" y2="111" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="HiSpatial-3B Results" data-desc="97.58 CV-Bench-3D, 86.18 RoboSpatial, 80.71 EmbSpatial, 63.81 3DSRBench.">
+                <rect x="644" y="48" width="202" height="126" rx="8" class="box-emerald"/>
+                <text x="745" y="76" text-anchor="middle" class="svg-title">HiSpatial-3B VLM</text>
+                <text x="745" y="100" text-anchor="middle" class="svg-mono">97.58 CV-Bench-3D</text>
+                <text x="745" y="120" text-anchor="middle" class="svg-mono">86.18 RoboSpatial</text>
+                <text x="745" y="140" text-anchor="middle" class="svg-mono">80.71 EmbSpatial</text>
+                <text x="745" y="158" text-anchor="middle" class="svg-mono">63.81 3DSRBench</text>
+              </g>
+            </svg>`;
+
+          case '4drgpt':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Video Frames + Timestamp Positional Encoding (TPE)" data-desc="Adds sinusoidal Timestamp Positional Encoding (TPE) to per-frame visual tokens plus region prompts.">
+                <rect x="14" y="58" width="168" height="106" rx="8" class="box-slate"/>
+                <text x="98" y="90" text-anchor="middle" class="svg-title">Video + Regions</text>
+                <text x="98" y="112" text-anchor="middle" class="svg-mono-accent">+ Sinusoidal TPE</text>
+                <text x="98" y="134" text-anchor="middle" class="svg-sub">Per-Frame Tokens</text>
+              </g>
+              <line x1="182" y1="111" x2="218" y2="111" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Student 4D-RGPT MLLM" data-desc="Trained end-to-end with SFT + Latent (L_LD) + Explicit (L_ED) distillation; zero extra modules at inference.">
+                <rect x="220" y="58" width="176" height="106" rx="8" class="box-blue"/>
+                <text x="308" y="90" text-anchor="middle" class="svg-title">4D-RGPT MLLM</text>
+                <text x="308" y="112" text-anchor="middle" class="svg-mono">L_SFT + L_LD + L_ED</text>
+                <text x="308" y="136" text-anchor="middle" class="svg-sub">Zero Extra Inf. Cost</text>
+              </g>
+              <g class="svg-node" data-title="Frozen 4D Perception Teacher (Training-Only)" data-desc="Distills latent 4D features (L_LD) and explicit depth, 2D optical flow, and dynamic masks (L_ED).">
+                <rect x="436" y="42" width="214" height="138" rx="8" class="box-amber"/>
+                <text x="543" y="70" text-anchor="middle" class="svg-title">Frozen 4D Teacher</text>
+                <text x="543" y="94" text-anchor="middle" class="svg-mono">L_LD: Latent 4D Reps</text>
+                <text x="543" y="116" text-anchor="middle" class="svg-mono">L_ED: Depth, Flow, Masks</text>
+                <text x="543" y="144" text-anchor="middle" class="svg-sub">Training-Only Heads</text>
+              </g>
+              <line x1="436" y1="111" x2="398" y2="111" class="svg-arrow-rose" marker-end="url(#arr-rose)"/>
+              <line x1="650" y1="111" x2="682" y2="111" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Region-Level 4D VQA Output" data-desc="+5.3% avg across 6 non-region 3D/4D benchmarks and +4.3% on R4D-Bench.">
+                <rect x="684" y="58" width="162" height="106" rx="8" class="box-emerald"/>
+                <text x="765" y="90" text-anchor="middle" class="svg-title">4D Region VQA</text>
+                <text x="765" y="114" text-anchor="middle" class="svg-mono-accent">+5.3% (6 Bench)</text>
+                <text x="765" y="136" text-anchor="middle" class="svg-mono">+4.3% R4D-Bench</text>
+              </g>
+            </svg>`;
+
+          case 'nitrogen':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="40,000h Gameplay Overlay Mining" data-desc="Template matching + SegFormer parses on-screen gamepad overlays across 1,000+ games (96% button acc, R²=0.84 stick).">
+                <rect x="14" y="42" width="246" height="146" rx="8" class="box-slate"/>
+                <text x="137" y="70" text-anchor="middle" class="svg-title">1. Internet Data Mining</text>
+                <text x="137" y="94" text-anchor="middle" class="svg-mono">40,000h • 1,000+ Games</text>
+                <text x="137" y="118" text-anchor="middle" class="svg-sub">Template + SegFormer Overlay</text>
+                <text x="137" y="142" text-anchor="middle" class="svg-mono-accent">96% Button • R²=0.84 Stick</text>
+              </g>
+              <line x1="260" y1="115" x2="298" y2="115" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="500M Pixel-to-Gamepad DiT Policy" data-desc="Flow Matching Diffusion Transformer mapping raw gameplay pixels directly to gamepad action chunks.">
+                <rect x="300" y="42" width="268" height="146" rx="8" class="box-purple"/>
+                <text x="434" y="70" text-anchor="middle" class="svg-title">2. 500M Pixel-to-Gamepad DiT</text>
+                <text x="434" y="98" text-anchor="middle" class="svg-mono">RGB Frame → Flow Action Head</text>
+                <text x="434" y="126" text-anchor="middle" class="svg-sub">Open Foundation Gaming Policy</text>
+                <text x="434" y="152" text-anchor="middle" class="svg-mono">System-1 Reactivity</text>
+              </g>
+              <line x1="568" y1="115" x2="606" y2="115" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Unseen Game Adaptation" data-desc="Up to +52% relative task success rate improvement when fine-tuned on unseen games vs. training from scratch.">
+                <rect x="608" y="42" width="236" height="146" rx="8" class="box-emerald"/>
+                <text x="726" y="76" text-anchor="middle" class="svg-title">3. Generalist Evaluation</text>
+                <text x="726" y="106" text-anchor="middle" class="svg-mono-accent">Up to +52% Rel. Gain</text>
+                <text x="726" y="132" text-anchor="middle" class="svg-sub">Fine-Tuned on Unseen Games</text>
+                <text x="726" y="154" text-anchor="middle" class="svg-mono">vs. From Scratch</text>
+              </g>
+            </svg>`;
+
+          case 'sparseworld':
+            return `<svg viewBox="0 0 860 235" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Raw Multi-View Image Features + Sparse 3D Queries" data-desc="Operates directly on raw multi-view features and sparse 3D occupancy queries—zero dense BEV grids.">
+                <rect x="14" y="34" width="224" height="74" rx="8" class="box-slate"/>
+                <text x="126" y="64" text-anchor="middle" class="svg-title">Raw Multi-View Features</text>
+                <text x="126" y="84" text-anchor="middle" class="svg-sub">+ Sparse 3D Occupancy Queries</text>
+              </g>
+              <g class="svg-node" data-title="Embedded Future Trajectory Conditioning" data-desc="Steers occupancy evolution using candidate future ego-trajectories.">
+                <rect x="14" y="126" width="224" height="74" rx="8" class="box-amber"/>
+                <text x="126" y="156" text-anchor="middle" class="svg-title">Trajectory Conditioning</text>
+                <text x="126" y="176" text-anchor="middle" class="svg-mono">Arbitrary Future Waypoints</text>
+              </g>
+              <path d="M 238 71 L 296 112" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <path d="M 238 163 L 296 128" class="svg-arrow-rose" marker-end="url(#arr-rose)"/>
+              <g class="svg-node" data-title="Pure-Attention Spatiotemporal Transformer" data-desc="Iteratively refines sparse 3D queries purely via attention without dense BEV grids or discrete VQ tokens.">
+                <rect x="300" y="42" width="314" height="150" rx="10" class="box-purple"/>
+                <text x="457" y="76" text-anchor="middle" class="svg-title">Pure-Attention Transformer</text>
+                <rect x="322" y="96" width="270" height="32" rx="6" class="box-rose"/>
+                <text x="457" y="116" text-anchor="middle" class="svg-mono" style="fill:var(--accent-rose);font-weight:600;">No Dense BEV / No Discrete Tokens</text>
+                <text x="457" y="156" text-anchor="middle" class="svg-sub">Iterative Sparse 3D Query Refinement</text>
+              </g>
+              <line x1="614" y1="117" x2="652" y2="117" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Future 3D Occupancy Forecast" data-desc="SOTA 1–3s multi-frame 3D occupancy forecasting on nuScenes.">
+                <rect x="654" y="60" width="192" height="114" rx="8" class="box-emerald"/>
+                <text x="750" y="96" text-anchor="middle" class="svg-title">3D Occupancy Forecast</text>
+                <text x="750" y="118" text-anchor="middle" class="svg-mono-accent">1–3s Horizon</text>
+                <text x="750" y="140" text-anchor="middle" class="svg-sub">SOTA on nuScenes</text>
+              </g>
+            </svg>`;
+
+          case 'geniedrive':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="Driving Controls & Scene Edits" data-desc="User controls (turn left / straight / turn right) and object-level scene edits.">
+                <rect x="14" y="60" width="154" height="104" rx="8" class="box-slate"/>
+                <text x="91" y="92" text-anchor="middle" class="svg-title">Controls &amp; Edits</text>
+                <text x="91" y="114" text-anchor="middle" class="svg-mono">Left / Straight / Right</text>
+                <text x="91" y="136" text-anchor="middle" class="svg-sub">+ Scene Edits</text>
+              </g>
+              <line x1="168" y1="112" x2="202" y2="112" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Physics-Aware 4D Occupancy Forecaster" data-desc="Forecasts physically consistent future 4D occupancy grids under divergent steering controls.">
+                <rect x="204" y="52" width="196" height="120" rx="8" class="box-blue"/>
+                <text x="302" y="84" text-anchor="middle" class="svg-title">4D Occupancy Model</text>
+                <text x="302" y="108" text-anchor="middle" class="svg-sub">Physics-Aware Future</text>
+                <text x="302" y="128" text-anchor="middle" class="svg-sub">4D Semantic Geometry</text>
+              </g>
+              <line x1="400" y1="112" x2="434" y2="112" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Multi-View Semantic Rendering + MVA DiT" data-desc="Renders multi-view semantic maps from 4D occupancy and synthesizes consistent multi-view driving videos via Multi-View Attention (MVA) DiT blocks.">
+                <rect x="436" y="52" width="218" height="120" rx="8" class="box-purple"/>
+                <text x="545" y="84" text-anchor="middle" class="svg-title">Multi-View Sem. Render</text>
+                <text x="545" y="108" text-anchor="middle" class="svg-mono-accent">+ MVA DiT Blocks</text>
+                <text x="545" y="132" text-anchor="middle" class="svg-sub">Cross-View Geometric Sync</text>
+              </g>
+              <line x1="654" y1="112" x2="688" y2="112" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Consistent Multi-View Driving Video" data-desc="Maintains physical and geometric consistency across cameras where video-only world models fail.">
+                <rect x="690" y="60" width="156" height="104" rx="8" class="box-emerald"/>
+                <text x="768" y="94" text-anchor="middle" class="svg-title">Multi-View Video</text>
+                <text x="768" y="116" text-anchor="middle" class="svg-sub">Physically Consistent</text>
+                <text x="768" y="136" text-anchor="middle" class="svg-mono">Driving World</text>
+              </g>
+            </svg>`;
+
+          case 'hybriddrive':
+            return `<svg viewBox="0 0 860 250" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[300px]">
+              <g class="svg-node" data-title="Vision Encoder + Driving Prompt" data-desc="Encodes front-view driving observations I_t and navigation instructions into multimodal tokens.">
+                <rect x="14" y="68" width="144" height="104" rx="8" class="box-slate"/>
+                <text x="86" y="102" text-anchor="middle" class="svg-title">Vision Encoder</text>
+                <text x="86" y="122" text-anchor="middle" class="svg-mono">Obs I_t + Prompt</text>
+              </g>
+              <line x1="158" y1="120" x2="190" y2="120" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="LLM + MoVQGAN Visual CoT" data-desc="Performs Visual Chain-of-Thought via autoregressive future goal-image anticipation I_{t+6α} decoded by MoVQGAN.">
+                <rect x="192" y="34" width="246" height="172" rx="8" class="box-blue"/>
+                <text x="315" y="62" text-anchor="middle" class="svg-title">Visual Chain-of-Thought (V-CoT)</text>
+                <text x="315" y="88" text-anchor="middle" class="svg-mono">LLM + MoVQGAN Enc/Dec</text>
+                <rect x="214" y="104" width="202" height="44" rx="6" class="box-purple"/>
+                <text x="315" y="124" text-anchor="middle" class="svg-mono-accent">Anticipate Goal Image I_{t+6α}</text>
+                <text x="315" y="140" text-anchor="middle" class="svg-sub">Autoregressive Visual Tokens</text>
+                <text x="315" y="178" text-anchor="middle" class="svg-mono">Loss: L_V-CoT</text>
+              </g>
+              <line x1="438" y1="120" x2="472" y2="120" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Tree-of-Thought (ToT) Waypoint Evaluation" data-desc="Scores candidate trajectory branches across Safety, Progress, and Comfort criteria (L = L_V-CoT + L_ToT-Eval).">
+                <rect x="474" y="34" width="220" height="172" rx="8" class="box-amber"/>
+                <text x="584" y="62" text-anchor="middle" class="svg-title">Tree-of-Thought Eval</text>
+                <text x="584" y="92" text-anchor="middle" class="svg-sub">• Safety Criterion</text>
+                <text x="584" y="114" text-anchor="middle" class="svg-sub">• Progress Criterion</text>
+                <text x="584" y="136" text-anchor="middle" class="svg-sub">• Comfort Criterion</text>
+                <text x="584" y="178" text-anchor="middle" class="svg-mono">L = L_V-CoT + L_ToT-Eval</text>
+              </g>
+              <line x1="694" y1="120" x2="724" y2="120" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Selected Driving Trajectory" data-desc="Outputs optimal deliberative waypoints on nuScenes.">
+                <rect x="726" y="68" width="120" height="104" rx="8" class="box-emerald"/>
+                <text x="786" y="106" text-anchor="middle" class="svg-title">Optimal</text>
+                <text x="786" y="124" text-anchor="middle" class="svg-title">Waypoints</text>
+                <text x="786" y="146" text-anchor="middle" class="svg-mono">nuScenes</text>
+              </g>
+            </svg>`;
+
+          case 'kvtracker':
+            return `<svg viewBox="0 0 860 235" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <rect x="12" y="16" width="382" height="202" rx="10" fill="none" stroke="var(--accent-blue-border)" stroke-dasharray="5 3"/>
+              <text x="26" y="38" class="svg-title" style="fill:var(--accent-blue);">Mapping Stage (Pretrained π³, Training-Free)</text>
+              <g class="svg-node" data-title="Keyframe Bidirectional Self-Attention" data-desc="Computes full bidirectional self-attention over keyframes to construct an implicit KV-cache scene map.">
+                <rect x="28" y="54" width="350" height="62" rx="7" class="box-blue"/>
+                <text x="203" y="80" text-anchor="middle" class="svg-title">Keyframes → Bidirectional Self-Attn</text>
+                <text x="203" y="100" text-anchor="middle" class="svg-sub">No retraining • Pretrained π³ backbone</text>
+              </g>
+              <line x1="203" y1="116" x2="203" y2="140" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="Implicit KV-Cache Scene Map" data-desc="Cached Key-Value tensors serving as compact implicit 3D scene memory.">
+                <rect x="76" y="142" width="254" height="60" rx="7" class="box-purple"/>
+                <text x="203" y="168" text-anchor="middle" class="svg-title">Shared KV Cache</text>
+                <text x="203" y="188" text-anchor="middle" class="svg-mono">Implicit 3D Scene Map</text>
+              </g>
+              <path d="M 330 172 L 444 172 L 444 128 L 478 128" class="svg-arrow-rose" marker-end="url(#arr-rose)"/>
+              <rect x="464" y="16" width="384" height="202" rx="10" fill="none" stroke="var(--accent-emerald-border)" stroke-dasharray="5 3"/>
+              <text x="478" y="38" class="svg-title" style="fill:var(--accent-emerald);">Tracking Stage (Up to ~27 FPS Live RGB)</text>
+              <g class="svg-node" data-title="Live RGB Cross-Attention Tracking" data-desc="Estimates live 6-DoF scene or object poses via one-way cross-attention against cached KV pairs without depth sensors or CAD priors.">
+                <rect x="480" y="64" width="216" height="126" rx="8" class="box-amber"/>
+                <text x="588" y="96" text-anchor="middle" class="svg-title">Live Frame Cross-Attn</text>
+                <text x="588" y="120" text-anchor="middle" class="svg-mono">Reads Cached KV</text>
+                <text x="588" y="144" text-anchor="middle" class="svg-sub">No Depth / No Object Priors</text>
+              </g>
+              <line x1="696" y1="127" x2="722" y2="127" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="6-DoF Pose Output" data-desc="Real-time RGB-only scene & on-the-fly object tracking at ~27 FPS.">
+                <rect x="724" y="76" width="110" height="102" rx="8" class="box-emerald"/>
+                <text x="779" y="114" text-anchor="middle" class="svg-title">6-DoF Pose</text>
+                <text x="779" y="136" text-anchor="middle" class="svg-mono">~27 FPS</text>
+              </g>
+            </svg>`;
+
+          case 'b3seg':
+            return `<svg viewBox="0 0 860 240" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="1. Spherical Candidate Viewpoints" data-desc="Samples N_cand candidate cameras around a pre-built 3DGS asset (camera-free).">
+                <rect x="24" y="22" width="226" height="68" rx="8" class="box-slate"/>
+                <text x="137" y="48" text-anchor="middle" class="svg-title">1. Sample N_cand Views</text>
+                <text x="137" y="68" text-anchor="middle" class="svg-sub">Spherical • Camera-Free</text>
+              </g>
+              <line x1="250" y1="56" x2="586" y2="56" class="svg-arrow-rose" marker-end="url(#arr-rose)"/>
+              <g class="svg-node" data-title="2. Analytic Expected Information Gain (EIG)" data-desc="Selects optimal next-best view v★ in closed form with a provable (1 − 1/e) greedy submodular guarantee.">
+                <rect x="590" y="22" width="246" height="68" rx="8" class="box-rose"/>
+                <text x="713" y="48" text-anchor="middle" class="svg-title" style="fill:var(--accent-rose);">2. Analytic EIG → v★</text>
+                <text x="713" y="68" text-anchor="middle" class="svg-mono">(1 − 1/e) Submodular Guarantee</text>
+              </g>
+              <line x1="713" y1="90" x2="713" y2="146" class="svg-arrow-blue" marker-end="url(#arr-blue)"/>
+              <g class="svg-node" data-title="3. Grounded SAM2 + CLIP Reranking" data-desc="Renders v★ and segments queried object with 2D foundation models.">
+                <rect x="590" y="150" width="246" height="68" rx="8" class="box-blue"/>
+                <text x="713" y="176" text-anchor="middle" class="svg-title">3. Grounded SAM2 + CLIP</text>
+                <text x="713" y="196" text-anchor="middle" class="svg-sub">2D Mask &amp; Reranking on v★</text>
+              </g>
+              <line x1="590" y1="184" x2="254" y2="184" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="4. Beta-Bernoulli Bayesian Update" data-desc="Updates per-Gaussian Beta(a_i, b_i) posteriors over 20 steps (84.5 / 95.1 mIoU in 12.1s).">
+                <rect x="24" y="150" width="226" height="68" rx="8" class="box-emerald"/>
+                <text x="137" y="176" text-anchor="middle" class="svg-title">4. Beta(a_i, b_i) Update</text>
+                <text x="137" y="196" text-anchor="middle" class="svg-mono">20 Steps • 12.1s A6000</text>
+              </g>
+              <line x1="137" y1="150" x2="137" y2="94" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Pre-Built 3DGS Scene" data-desc="Zero training or per-scene feature distillation required.">
+                <rect x="330" y="92" width="196" height="56" rx="8" class="box-purple"/>
+                <text x="428" y="116" text-anchor="middle" class="svg-title">3DGS Asset</text>
+                <text x="428" y="134" text-anchor="middle" class="svg-mono">84.5 / 95.1 mIoU</text>
+              </g>
+            </svg>`;
+
+          case 'unreflect':
+            return `<svg viewBox="0 0 860 225" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[280px]">
+              <g class="svg-node" data-title="Clean Diffuse Scene" data-desc="Source diffuse RGB imagery used to synthesize non-Lambertian reflections.">
+                <rect x="14" y="34" width="136" height="68" rx="8" class="box-slate"/>
+                <text x="82" y="64" text-anchor="middle" class="svg-title">Clean Diffuse</text>
+                <text x="82" y="82" text-anchor="middle" class="svg-sub">Ground Truth</text>
+              </g>
+              <line x1="150" y1="68" x2="184" y2="68" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Synthetic Specular Renderer" data-desc="Renders physically grounded specular highlights onto diffuse scenes.">
+                <rect x="186" y="34" width="160" height="68" rx="8" class="box-amber"/>
+                <text x="266" y="62" text-anchor="middle" class="svg-title">Specular Renderer</text>
+                <text x="266" y="82" text-anchor="middle" class="svg-sub">Synthetic Supervision</text>
+              </g>
+              <line x1="346" y1="68" x2="380" y2="68" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="RGB-Only Highlight Removal Net" data-desc="Recovers diffuse albedo from a single RGB image without polarization or multi-view cues.">
+                <rect x="382" y="34" width="166" height="68" rx="8" class="box-blue"/>
+                <text x="465" y="62" text-anchor="middle" class="svg-title">Highlight Removal</text>
+                <text x="465" y="82" text-anchor="middle" class="svg-sub">Single-Image RGB</text>
+              </g>
+              <line x1="548" y1="68" x2="582" y2="68" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Zero-Shot Natural & Surgical Diffuse Output" data-desc="Generalizes zero-shot across natural indoor and wet surgical/endoscopic scenes.">
+                <rect x="584" y="34" width="260" height="68" rx="8" class="box-emerald"/>
+                <text x="714" y="62" text-anchor="middle" class="svg-title">Zero-Shot Diffuse Recovery</text>
+                <text x="714" y="82" text-anchor="middle" class="svg-sub">Natural Indoor + Surgical / Endoscopic</text>
+              </g>
+              <g class="svg-node" data-title="DINOv3 Feature-Space Alignment" data-desc="Aligns predicted diffuse output with ground truth in frozen DINOv3 feature space alongside pixel albedo loss.">
+                <rect x="242" y="132" width="376" height="68" rx="8" class="box-purple"/>
+                <text x="430" y="160" text-anchor="middle" class="svg-title">Dual Supervision: Pixel Albedo + Frozen DINOv3</text>
+                <text x="430" y="180" text-anchor="middle" class="svg-mono">Prevents texture washout &amp; domain overfitting</text>
+              </g>
+              <path d="M 82 102 L 82 166 L 238 166" class="svg-arrow-dashed" marker-end="url(#arr-std)"/>
+              <path d="M 714 102 L 714 166 L 622 166" class="svg-arrow-dashed" marker-end="url(#arr-std)"/>
+            </svg>`;
+
+          case 'r2seg':
+            return `<svg viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[290px]">
+              <g class="svg-node" data-title="OOD Clinical Slice + Tumor Prompt" data-desc="Unseen multi-center CT/MRI slice paired with a natural language tumor prompt.">
+                <rect x="12" y="58" width="124" height="106" rx="8" class="box-slate"/>
+                <text x="74" y="96" text-anchor="middle" class="svg-title">OOD CT/MRI</text>
+                <text x="74" y="116" text-anchor="middle" class="svg-sub">+ Tumor Prompt</text>
+              </g>
+              <line x1="136" y1="111" x2="162" y2="111" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Stage 1: LLM Anatomical Planner" data-desc="Proposes anatomically valid anchor organs and hierarchical ROIs.">
+                <rect x="164" y="48" width="166" height="126" rx="8" class="box-blue"/>
+                <text x="247" y="80" text-anchor="middle" class="svg-title">1. LLM Planner</text>
+                <text x="247" y="104" text-anchor="middle" class="svg-sub">Anchor Organs</text>
+                <text x="247" y="124" text-anchor="middle" class="svg-sub">Hierarchical ROIs</text>
+              </g>
+              <line x1="330" y1="111" x2="356" y2="111" class="svg-arrow" marker-end="url(#arr-std)"/>
+              <g class="svg-node" data-title="Stage 2: BioMedParse Candidates" data-desc="Generates candidate tumor connected components within proposed ROIs.">
+                <rect x="358" y="48" width="150" height="126" rx="8" class="box-purple"/>
+                <text x="433" y="86" text-anchor="middle" class="svg-title">2. BioMedParse</text>
+                <text x="433" y="112" text-anchor="middle" class="svg-sub">ROI Candidate</text>
+                <text x="433" y="130" text-anchor="middle" class="svg-sub">Components</text>
+              </g>
+              <line x1="508" y1="111" x2="534" y2="111" class="svg-arrow-rose" marker-end="url(#arr-rose)"/>
+              <g class="svg-node" data-title="Stage 3: MMD Permutation + BH FDR Rejection" data-desc="GPU-backed two-sample MMD permutation tests + Benjamini-Hochberg FDR control reject false-positive OOD fragments.">
+                <rect x="536" y="40" width="188" height="142" rx="8" class="box-amber"/>
+                <text x="630" y="70" text-anchor="middle" class="svg-title">3. Statistical Reject</text>
+                <text x="630" y="96" text-anchor="middle" class="svg-mono">GPU 2-Sample MMD</text>
+                <text x="630" y="116" text-anchor="middle" class="svg-mono">Permutation Test</text>
+                <text x="630" y="140" text-anchor="middle" class="svg-sub">Benjamini–Hochberg FDR</text>
+              </g>
+              <line x1="724" y1="111" x2="748" y2="111" class="svg-arrow-emerald" marker-end="url(#arr-em)"/>
+              <g class="svg-node" data-title="Zero-Tuning OOD Tumor Mask" data-desc="High Dice, specificity, and sensitivity across OOD benchmarks with zero parameter updates.">
+                <rect x="750" y="58" width="98" height="106" rx="8" class="box-emerald"/>
+                <text x="799" y="102" text-anchor="middle" class="svg-title">OOD Mask</text>
+                <text x="799" y="124" text-anchor="middle" class="svg-mono">Zero Tuning</text>
+              </g>
+            </svg>`;
+
+        // Build Desktop TOC (including 00. Overall Review & Takeaways)
+        tocNav.innerHTML = `
+          <div class="pb-2 mb-2 border-b" style="border-color: var(--border-main);">
+            <a href="#overview-review" class="block font-semibold text-xs hover:underline" style="color: var(--accent-blue);">00. Overall Review &amp; Takeaways</a>
+          </div>
+        `;
+        Object.keys(FIELDS).forEach(fKey => {
+          if (!grouped[fKey]) return;
+          const sec = document.createElement('div');
+          sec.innerHTML = `<div class="font-semibold text-[11px] mb-1" style="color:var(--text-primary);">${FIELDS[fKey].label}</div>`;
+          const ul = document.createElement('ul');
+          ul.className = 'space-y-1 pl-2 border-l';
+          ul.style.borderColor = 'var(--border-main)';
+          grouped[fKey].forEach(p => {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="#paper-${p.id}" class="block py-0.5 hover:underline truncate" style="color:var(--text-secondary);" title="${p.title}">${p.id}. ${p.shortName}</a>`;
+            ul.appendChild(li);
+          });
+          sec.appendChild(ul);
+          tocNav.appendChild(sec);
+        });
+
+        // Dynamically sync KPI count, field pill counts, and match counter
+        const kpiCount = document.getElementById('kpiPaperCount');
+        if (kpiCount) kpiCount.textContent = PAPERS.length;
+        document.querySelectorAll('#fieldPills button').forEach(btn => {
+          const f = btn.dataset.field;
+          const base = btn.textContent.replace(/\s*\(\d+\)$/, '');
+          const cnt = f === 'all' ? PAPERS.length : (grouped[f] ? grouped[f].length : 0);
+          btn.textContent = `${base} (${cnt})`;
+        });
+        const mc = document.getElementById('matchCount');
+        if (mc) mc.textContent = `Showing ${PAPERS.length} / ${PAPERS.length}`;
+      }
+        return '';
+      }
+
+      // =======================================================================
+      // 3. RENDER ALL 19 PAPER CARDS + TOC
+      // =======================================================================
+      const stream = document.getElementById('compendiumStream');
+      const tocNav = document.getElementById('tocNav');
+
+      function badgeStyle(type) {
+        if (type === 'award') return 'background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--accent-amber-border);';
+        if (type === 'hm') return 'background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid var(--accent-purple-border);';
+        if (type === 'oral') return 'background: var(--accent-emerald-bg); color: var(--accent-emerald); border: 1px solid var(--accent-emerald-border);';
+        return 'background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-main);';
+      }
+
+      function renderLinks(links) {
+        const btns = [];
+        if (links.html) btns.push(`<a href="${links.html}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--accent-blue);">arXiv HTML ↗</a>`);
+        if (links.pdf) btns.push(`<a href="${links.pdf}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--text-primary);">PDF ↗</a>`);
+        if (links.project) btns.push(`<a href="${links.project}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--accent-emerald);">Project Page ↗</a>`);
+        if (links.code) btns.push(`<a href="${links.code}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--accent-purple);">Code ↗</a>`);
+        return btns.join('');
+      }
+
+      function renderApp() {
+        const grouped = {};
+        PAPERS.forEach(p => {
+          if (!grouped[p.field]) grouped[p.field] = [];
+          grouped[p.field].push(p);
+
+          const fMeta = FIELDS[p.field];
+          const hasArxiv = Boolean(p.arxivHtmlId);
+          const arxivTag = hasArxiv ? `arXiv:${p.arxivHtmlId}` : 'CVF Open Access PDF';
+
+          const article = document.createElement('article');
+          article.id = `paper-${p.id}`;
+          article.className = 'paper-card surface-card rounded-xl overflow-hidden shadow-sm';
+          article.dataset.field = p.field;
+          article.dataset.track = p.track.join(',');
+          article.dataset.paperId = p.id;
+
+          article.innerHTML = `
+            <!-- Card Header -->
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wide" style="background:${fMeta.bg}; color:${fMeta.color};">${fMeta.label}</span>
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold" style="${badgeStyle(p.badgeType)}">${p.badge}</span>
+                  <span class="text-xs font-mono-tech" style="color:var(--text-muted);">${arxivTag}</span>
+                </div>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight">${p.id}. ${p.shortName} — <span class="font-semibold">${p.title}</span></h2>
+              <p class="text-xs mt-1.5 leading-relaxed" style="color:var(--text-muted);">${p.authors}</p>
+            </div>
+
+            <!-- Dual-Mode Figure Viewer -->
+            <div class="figure-canvas px-4 sm:px-6 py-4">
+              <!-- Viewer Top Bar: Mode Tabs + Plate Selector -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5">
+                  ${hasArxiv ? `<button class="mode-tab pill-btn active px-3 py-1 rounded-lg text-xs font-semibold" data-tab="original">Original Paper Figure</button>` : ''}
+                  <button class="mode-tab pill-btn ${hasArxiv ? '' : 'active'} px-3 py-1 rounded-lg text-xs font-semibold" data-tab="schematic">Interactive Schematic</button>
+                </div>
+
+                ${hasArxiv ? `
+                <div class="plate-bar flex items-center gap-1.5">
+                  <span class="text-[11px] font-mono-tech mr-1" style="color:var(--text-muted);">Plate:</span>
+                  ${['x1.png','x2.png','x3.png','x4.png'].map(plate => `
+                    <button class="plate-btn pill-btn ${plate === p.defaultFig ? 'active' : ''} px-2 py-0.5 rounded text-[11px] font-mono-tech" data-plate="${plate}">${plate.replace('.png','')}</button>
+                  `).join('')}
+                </div>` : `
+                <span class="text-[11px] font-mono-tech" style="color:var(--text-muted);">CVF PDF Only — Reconstructed Schematic</span>`}
+              </div>
+
+              <!-- Subtle Fallback Notice (Hidden by default) -->
+              <div class="fallback-notice hidden mb-3 px-3 py-2 rounded-lg text-xs" style="background:var(--accent-amber-bg); color:var(--accent-amber); border:1px solid var(--accent-amber-border);">
+                Direct arXiv HTML figure unavailable — switched to interactive schematic; use links below to view original paper.
+              </div>
+
+              <!-- Pane 1: Original Paper Figure -->
+              ${hasArxiv ? `
+              <div class="pane-original">
+                <div class="paper-frame relative group flex items-center justify-center min-h-[200px]">
+                  <img
+                    class="orig-fig-img max-w-full max-h-[440px] object-contain cursor-zoom-in transition-opacity duration-200"
+                    src="https://arxiv.org/html/${p.arxivHtmlId}/${p.defaultFig}"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    alt="${p.shortName} Original Paper Figure"
+                  />
+                  <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">
+                    Click to Zoom Lightbox ⤢
+                  </span>
+                </div>
+              </div>` : ''}
+
+              <!-- Pane 2: Interactive Schematic -->
+              <div class="pane-schematic ${hasArxiv ? 'hidden' : ''}">
+                ${getSchematicSVG(p.key)}
+                <div class="mt-3 px-3.5 py-2.5 rounded-lg surface-subtle text-xs flex items-start gap-2">
+                  <span class="font-mono-tech font-semibold shrink-0" style="color:var(--accent-blue);">[INSPECT]</span>
+                  <span class="readout-text" style="color:var(--text-secondary);">Hover or click any module in the schematic above to inspect its technical role.</span>
+                </div>
+              </div>
+
+              <!-- Verified Caption & Source Links -->
+              <div class="mt-3.5 pt-3 border-t flex flex-col gap-2.5" style="border-color:var(--border-main);">
+                <p class="text-xs leading-relaxed" style="color:var(--text-secondary);">
+                  <strong style="color:var(--text-primary);">Caption:</strong> ${p.caption}
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${renderLinks(p.links)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Structured Technical Summary -->
+            <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-lg surface-subtle">
+                <div class="text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-muted);">Core Technical Breakthrough</div>
+                <p class="leading-relaxed" style="color:var(--text-secondary);">${p.breakthrough}</p>
+              </div>
+              <div class="p-3.5 rounded-lg surface-subtle">
+                <div class="text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-muted);">Key Quantitative &amp; System Metrics</div>
+                <p class="leading-relaxed font-mono-tech text-xs" style="color:var(--text-primary);">${p.metrics}</p>
+              </div>
+            </div>
+          `;
+
+          stream.appendChild(article);
+          wireCardInteractions(article, p);
+        });
+
+        // Build Desktop TOC
+        tocNav.innerHTML = '';
+        Object.keys(FIELDS).forEach(fKey => {
+          if (!grouped[fKey]) return;
+          const sec = document.createElement('div');
+          sec.innerHTML = `<div class="font-semibold text-[11px] mb-1" style="color:var(--text-primary);">${FIELDS[fKey].label}</div>`;
+          const ul = document.createElement('ul');
+          ul.className = 'space-y-1 pl-2 border-l';
+          ul.style.borderColor = 'var(--border-main)';
+          grouped[fKey].forEach(p => {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="#paper-${p.id}" class="block py-0.5 hover:underline truncate" style="color:var(--text-secondary);" title="${p.title}">${p.id}. ${p.shortName}</a>`;
+            ul.appendChild(li);
+          });
+          sec.appendChild(ul);
+          tocNav.appendChild(sec);
+        });
+      }
+
+      // =======================================================================
+      // 4. PER-CARD DUAL-MODE TABS, PLATE SWITCHER, FALLBACK & SVG INSPECTOR
+      // =======================================================================
+      function wireCardInteractions(article, paper) {
+        const tabBtns = article.querySelectorAll('.mode-tab');
+        const paneOrig = article.querySelector('.pane-original');
+        const paneSchem = article.querySelector('.pane-schematic');
+        const plateBar = article.querySelector('.plate-bar');
+        const plateBtns = article.querySelectorAll('.plate-btn');
+        const img = article.querySelector('.orig-fig-img');
+        const fallbackNotice = article.querySelector('.fallback-notice');
+
+        function setTab(mode) {
+          tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === mode));
+          if (paneOrig) paneOrig.classList.toggle('hidden', mode !== 'original');
+          if (paneSchem) paneSchem.classList.toggle('hidden', mode !== 'schematic');
+          if (plateBar) plateBar.classList.toggle('hidden', mode !== 'original');
+        }
+
+        tabBtns.forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+
+        // Resilient arXiv HTML image loader + fallback
+        if (img && paper.arxivHtmlId) {
+          let currentPlate = paper.defaultFig;
+          let autoFallbackIdx = 0;
+          let manualSelect = false;
+
+          function loadPlate(plate, isManual) {
+            manualSelect = isManual;
+            currentPlate = plate;
+            plateBtns.forEach(b => b.classList.toggle('active', b.dataset.plate === plate));
+            img.src = `https://arxiv.org/html/${paper.arxivHtmlId}/${plate}`;
+          }
+
+          img.addEventListener('error', () => {
+            if (!manualSelect) {
+              autoFallbackIdx++;
+              if (autoFallbackIdx < paper.fallbackOrder.length) {
+                loadPlate(paper.fallbackOrder[autoFallbackIdx], false);
+                return;
+              }
+            }
+            // All candidates failed -> show subtle notice and switch to Interactive Schematic
+            if (fallbackNotice) fallbackNotice.classList.remove('hidden');
+            setTab('schematic');
+          });
+
+          plateBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (fallbackNotice) fallbackNotice.classList.add('hidden');
+              setTab('original');
+              loadPlate(btn.dataset.plate, true);
+            });
+          });
+
+          // Click image to open Lightbox
+          img.addEventListener('click', () => openLightbox(paper, currentPlate));
+        }
+
+        // Interactive SVG Node Inspector
+        const nodes = article.querySelectorAll('.svg-node');
+        const readout = article.querySelector('.readout-text');
+        if (readout) {
+          nodes.forEach(node => {
+            const inspect = () => {
+              nodes.forEach(n => n.classList.remove('active-node'));
+              node.classList.add('active-node');
+              readout.innerHTML = `<strong style="color:var(--text-primary);">${node.dataset.title}:</strong> ${node.dataset.desc}`;
+            };
+            node.addEventListener('mouseenter', inspect);
+            node.addEventListener('click', inspect);
+          });
+        }
+
+        // D4RT 4-Mode Interactive Query Selector
+        if (paper.key === 'd4rt') {
+          const modes = {
+            tracks: { eq: 'Fix (u,v,t_src), sweep t_tgt = t_cam ∈ {1..T}', sub: 'Independent parallel batching', outT: '3D Point Tracks', outE: 'Trajectories over T', info: 'Mode (a) 3D Point Tracks: Fixes (u, v, t_src) and sweeps t_tgt = t_cam across all frames.' },
+            depth:  { eq: 'Set t_src = t_tgt = t_cam, extract Z = pz', sub: 'Dense per-frame metric depth', outT: 'Depth Map', outE: 'Z = pz(u, v)', info: 'Mode (b) Depth Map: Queries all pixels with t_src = t_tgt = t_cam and retains Z-depth pz.' },
+            cloud:  { eq: 'Query all pixels in shared reference t_cam', sub: 'Unified global 3D coordinate frame', outT: 'Global Cloud', outE: 'Shared frame t_cam', info: 'Mode (c) Global Point Cloud: Expresses all scene points in a single reference camera frame t_cam.' },
+            pose:   { eq: 'Grid {(u_k,v_k)} in i & j → Umeyama 3×3 SVD', sub: 'Intrinsics: fx = pz(u − 0.5) / px', outT: 'Camera Pose', outE: 'R, t (SVD) + fx, fy', info: 'Mode (d) Camera Pose: Solves extrinsics via Umeyama 3×3 SVD and focal length directly from 3D queries.' }
+          };
+          const d4rtBtns = article.querySelectorAll('.d4rt-modes button');
+          d4rtBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              d4rtBtns.forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              const m = modes[btn.dataset.mode];
+              article.querySelector('#d4rtEq').textContent = m.eq;
+              article.querySelector('#d4rtSub').textContent = m.sub;
+              article.querySelector('#d4rtOutTitle').textContent = m.outT;
+              article.querySelector('#d4rtOutEq').textContent = m.outE;
+              if (readout) readout.textContent = m.info;
+            });
+          });
+        }
+      }
+
+      // =======================================================================
+      // 5. FULL-SCREEN LIGHTBOX MODAL
+      // =======================================================================
+      const modal = document.getElementById('lightboxModal');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const lbPlateLabel = document.getElementById('lightboxPlateLabel');
+      const lbPlates = document.getElementById('lightboxPlates');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCaption = document.getElementById('lightboxCaption');
+      const lbLinks = document.getElementById('lightboxLinks');
+      const lbZoomBtn = document.getElementById('lightboxZoomBtn');
+      const lbCloseBtn = document.getElementById('lightboxCloseBtn');
+
+      let isZoomed = false;
+      function setZoom(zoomed) {
+        isZoomed = zoomed;
+        lbImg.classList.toggle('zoomed', isZoomed);
+        lbZoomBtn.textContent = isZoomed ? 'Zoom: 1.75×' : 'Zoom: Fit';
+      }
+
+      function openLightbox(paper, plate) {
+        lbTitle.textContent = `${paper.id}. ${paper.shortName} — ${paper.title}`;
+        lbCaption.textContent = paper.caption;
+        lbLinks.innerHTML = renderLinks(paper.links);
+        setZoom(false);
+
+        function loadLbPlate(pFile) {
+          lbPlateLabel.textContent = `arXiv:${paper.arxivHtmlId} • Plate ${pFile}`;
+          lbImg.src = `https://arxiv.org/html/${paper.arxivHtmlId}/${pFile}`;
+          lbPlates.querySelectorAll('button').forEach(b => {
+            b.className = b.dataset.plate === pFile
+              ? 'px-2 py-0.5 rounded text-xs font-mono-tech bg-blue-600 text-white'
+              : 'px-2 py-0.5 rounded text-xs font-mono-tech text-slate-300 hover:bg-slate-700';
+          });
+        }
+
+        lbPlates.innerHTML = ['x1.png','x2.png','x3.png','x4.png'].map(pf =>
+          `<button data-plate="${pf}">${pf.replace('.png','')}</button>`
+        ).join('');
+        lbPlates.querySelectorAll('button').forEach(b => b.addEventListener('click', () => loadLbPlate(b.dataset.plate)));
+
+        loadLbPlate(plate);
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      lbZoomBtn.addEventListener('click', () => setZoom(!isZoomed));
+      lbImg.addEventListener('click', () => setZoom(!isZoomed));
+      lbCloseBtn.addEventListener('click', closeLightbox);
+      modal.addEventListener('click', e => { if (e.target === modal) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeLightbox(); });
+
+      // =======================================================================
+      // 6. THEME TOGGLE, TOC TOGGLE & LIVE FILTERING
+      // =======================================================================
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+        themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+      });
+
+      const tocToggleBtn = document.getElementById('tocToggleBtn');
+      const tocSidebar = document.getElementById('tocSidebar');
+      tocToggleBtn.addEventListener('click', () => {
+        tocSidebar.classList.toggle('lg:block');
+        tocSidebar.classList.toggle('hidden');
+      });
+
+      // Collapse / Expand Overview Review Section
+      const overviewToggleBtn = document.getElementById('overviewToggleBtn');
+      const overviewToggleLabel = document.getElementById('overviewToggleLabel');
+      const overviewSection = document.getElementById('overview-review');
+      if (overviewToggleBtn && overviewSection) {
+        overviewToggleBtn.addEventListener('click', () => {
+          const isHidden = overviewSection.classList.toggle('hidden');
+          overviewToggleLabel.textContent = isHidden ? 'Expand Overview' : 'Collapse Overview';
+        });
+      }
+
+      renderApp();
+
+      // Filtering
+      let activeField = 'all';
+      const fieldPills = document.querySelectorAll('#fieldPills button');
+      const trackFilter = document.getElementById('trackFilter');
+      const searchInput = document.getElementById('searchInput');
+      const matchCount = document.getElementById('matchCount');
+
+      function applyFilters() {
+        const track = trackFilter.value;
+        const q = searchInput.value.trim().toLowerCase();
+        const cards = document.querySelectorAll('.paper-card');
+        let visible = 0;
+
+        cards.forEach(card => {
+          const fOk = activeField === 'all' || card.dataset.field === activeField;
+          const tOk = track === 'all' || card.dataset.track.split(',').includes(track);
+          const qOk = !q || card.textContent.toLowerCase().includes(q);
+          const show = fOk && tOk && qOk;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        matchCount.textContent = `Showing ${visible} / ${cards.length}`;
+      }
+
+      fieldPills.forEach(btn => {
+        btn.addEventListener('click', () => {
+          fieldPills.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeField = btn.dataset.field;
+          applyFilters();
+        });
+      });
+      trackFilter.addEventListener('change', applyFilters);
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>

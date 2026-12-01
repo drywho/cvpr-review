@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Top AI &amp; CV Conferences — Main Subjects, Field Breakthroughs &amp; Paper Figures</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-figure: #fbfdff;
+      --border-main: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-blue: #2563eb;
+      --accent-blue-bg: #eff6ff;
+      --accent-blue-border: #93c5fd;
+
+      --accent-emerald: #059669;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #6ee7b7;
+
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fcd34d;
+
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: #f5f3ff;
+      --accent-purple-border: #c4b5fd;
+
+      --accent-rose: #e11d48;
+      --accent-rose-bg: #fff1f2;
+      --accent-rose-border: #fda4af;
+
+      --accent-slate-bg: #f8fafc;
+      --accent-slate-border: #94a3b8;
+
+      --svg-stroke: #334155;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-figure: #0f172a;
+      --border-main: #1f2937;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-blue: #60a5fa;
+      --accent-blue-bg: #172554;
+      --accent-blue-border: #1d4ed8;
+
+      --accent-emerald: #34d399;
+      --accent-emerald-bg: #064e3b;
+      --accent-emerald-border: #047857;
+
+      --accent-amber: #fbbf24;
+      --accent-amber-bg: #451a03;
+      --accent-amber-border: #b45309;
+
+      --accent-purple: #a78bfa;
+      --accent-purple-bg: #2e1065;
+      --accent-purple-border: #6d28d9;
+
+      --accent-rose: #fb7185;
+      --accent-rose-bg: #4c0519;
+      --accent-rose-border: #be123c;
+
+      --accent-slate-bg: #1e293b;
+      --accent-slate-border: #475569;
+
+      --svg-stroke: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .surface-card { background-color: var(--bg-card); border: 1px solid var(--border-main); }
+    .surface-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-main); }
+    .figure-canvas {
+      background-color: var(--bg-figure);
+      border-top: 1px solid var(--border-main);
+      border-bottom: 1px solid var(--border-main);
+    }
+
+    /* Always-white academic paper frame for original figures (legible in Dark Mode) */
+    .paper-frame {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.875rem;
+    }
+
+    /* Interactive SVG Node Styling */
+    .svg-node { cursor: pointer; transition: filter 0.15s ease; }
+    .svg-node:hover > rect, .svg-node:hover > path, .svg-node:hover > circle, .svg-node:hover > polygon,
+    .svg-node.active-node > rect, .svg-node.active-node > path, .svg-node.active-node > circle, .svg-node.active-node > polygon {
+      stroke-width: 2.5 !important;
+      filter: drop-shadow(0 2px 6px rgba(37, 99, 235, 0.28));
+    }
+
+    .svg-title { fill: var(--text-primary); font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; }
+    .svg-sub { fill: var(--text-secondary); font-family: 'Inter', sans-serif; font-weight: 400; font-size: 10.5px; }
+    .svg-mono { fill: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+    .svg-mono-accent { fill: var(--accent-blue); font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 10.5px; }
+
+    .svg-arrow { stroke: var(--svg-stroke); stroke-width: 1.6; fill: none; }
+    .svg-arrow-blue { stroke: var(--accent-blue); stroke-width: 1.8; fill: none; }
+    .svg-arrow-rose { stroke: var(--accent-rose); stroke-width: 1.9; fill: none; }
+    .svg-arrow-emerald { stroke: var(--accent-emerald); stroke-width: 1.8; fill: none; }
+    .svg-arrow-dashed { stroke: var(--svg-stroke); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+
+    .box-slate { fill: var(--accent-slate-bg); stroke: var(--accent-slate-border); stroke-width: 1.4; }
+    .box-blue { fill: var(--accent-blue-bg); stroke: var(--accent-blue-border); stroke-width: 1.5; }
+    .box-emerald { fill: var(--accent-emerald-bg); stroke: var(--accent-emerald-border); stroke-width: 1.5; }
+    .box-amber { fill: var(--accent-amber-bg); stroke: var(--accent-amber-border); stroke-width: 1.5; }
+    .box-purple { fill: var(--accent-purple-bg); stroke: var(--accent-purple-border); stroke-width: 1.5; }
+    .box-rose { fill: var(--accent-rose-bg); stroke: var(--accent-rose-border); stroke-width: 1.5; }
+
+    .pill-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-main);
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+    .pill-btn.active { background-color: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); }
+
+    .conf-tab {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-main);
+      transition: all 0.15s ease;
+    }
+    .conf-tab:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+    .conf-tab.active {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .card-highlight-pulse {
+      animation: pulseRing 1.1s ease-out 2;
+      border-color: var(--accent-blue) !important;
+    }
+
+    /* Lightbox Zoom */
+    #lightboxImg.zoomed {
+      transform: scale(1.75);
+      transform-origin: top center;
+      cursor: zoom-out;
+    }
+    #lightboxImg:not(.zoomed) {
+      cursor: zoom-in;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Shared SVG Marker Definitions (Hidden) -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <marker id="arr-std" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)" />
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-blue)" />
+      </marker>
+      <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-rose)" />
+      </marker>
+      <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-emerald)" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- Top Editorial Masthead & Multi-Conference Switcher -->
+  <div class="surface-card border-b">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-semibold uppercase tracking-wider" style="background: var(--accent-blue-bg); color: var(--accent-blue);">AI &amp; Vision Review Atlas</span>
+            <span id="totalArchiveStats" class="text-xs font-mono-tech" style="color: var(--text-muted);">Loading conferences...</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-1">
+            Top AI &amp; Computer Vision Conference Breakthroughs
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium surface-subtle hover:border-blue-500 transition">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Conference Switcher Tabs -->
+      <nav id="conferenceTabs" aria-label="Select Conference" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5"></nav>
+    </div>
+  </div>
+
+  <!-- Main Subject Hero Banner (Simple & Focused) -->
+  <section id="conferenceHero" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 pb-2"></section>
+
+  <!-- Sticky Control Bar -->
+  <header class="sticky top-0 z-40 surface-card border-b shadow-sm backdrop-blur-md bg-opacity-95 mt-3">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Left: TOC Toggle + Search + Track Filter + Overall Review Trigger -->
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <button id="tocToggleBtn" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium surface-subtle hover:border-blue-500 transition" title="Toggle Table of Contents">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16"/></svg>
+            <span>TOC</span>
+          </button>
+
+          <div class="relative flex-1 sm:flex-none sm:w-64">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <input id="searchInput" type="text" placeholder="Search paper, concept, author, arXiv..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg surface-subtle focus:outline-none focus:ring-2 focus:ring-blue-500" style="color: var(--text-primary);" />
+          </div>
+
+          <select id="trackFilter" class="px-3 py-1.5 text-xs sm:text-sm rounded-lg surface-subtle focus:outline-none focus:ring-2 focus:ring-blue-500" style="color: var(--text-primary);">
+            <option value="all">All Tracks</option>
+            <option value="awards">Awards &amp; Hon. Mentions</option>
+            <option value="oral">Oral &amp; Highlight</option>
+          </select>
+
+          <button id="stickyReviewBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition border" style="background: var(--accent-blue-bg); color: var(--accent-blue); border-color: var(--accent-blue-border);">
+            <span>Overall Review &amp; Highlights ⤢</span>
+          </button>
+        </div>
+
+        <!-- Right: Match Count -->
+        <div class="flex items-center gap-2.5">
+          <span id="matchCount" class="text-xs font-mono-tech" style="color: var(--text-muted);">Showing 0 / 0</span>
+        </div>
+      </div>
+
+      <!-- CV Field Filter Pills -->
+      <div id="fieldPills" class="mt-2.5 pt-2 border-t flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" style="border-color: var(--border-main);"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex gap-6 items-start">
+    <!-- Collapsible Left TOC Sidebar (Desktop) -->
+    <aside id="tocSidebar" class="hidden lg:block w-64 shrink-0 sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto surface-card rounded-xl p-4 text-xs">
+      <div class="font-semibold uppercase tracking-wider text-[11px] mb-3 pb-2 border-b" style="color: var(--text-muted); border-color: var(--border-main);">
+        Table of Contents
+      </div>
+      <nav id="tocNav" class="space-y-3"></nav>
+    </aside>
+
+    <!-- Main Field-Grouped Paper Cards Stream -->
+    <main id="compendiumStream" class="flex-1 min-w-0 space-y-10"></main>
+  </div>
+
+  <!-- Full-Screen Conference Overall Review & Highlights Popover -->
+  <div id="reviewPopoverModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="popoverConfTitle">
+    <div class="min-h-screen w-full flex flex-col">
+      <!-- Sticky Popover Header -->
+      <div class="sticky top-0 z-10 surface-card border-b shadow-sm">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="popoverConfBadge" class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-semibold" style="background: var(--accent-blue-bg); color: var(--accent-blue);"></span>
+              <span class="text-xs font-mono-tech" style="color: var(--text-muted);">Full-Screen Conference Review &amp; Highlights</span>
+            </div>
+            <h2 id="popoverConfTitle" class="text-base sm:text-xl font-bold tracking-tight mt-0.5 truncate"></h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="popoverConfSwitcher" class="flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+            <button id="reviewPopoverCloseBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition shrink-0">
+              Close Review ✕
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen Popover Body -->
+      <div class="flex-1" style="background-color: var(--bg-page);">
+        <div id="reviewPopoverBody" class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Figure Lightbox Modal (z-60 sits above popover if needed) -->
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-slate-950/85 backdrop-blur-sm flex flex-col p-3 sm:p-6" role="dialog" aria-modal="true">
+    <!-- Top Lightbox Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 text-white">
+      <div class="min-w-0">
+        <div id="lightboxTitle" class="text-sm sm:text-base font-semibold truncate"></div>
+        <div id="lightboxPlateLabel" class="text-xs font-mono-tech text-slate-300"></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="lightboxPlates" class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-lg border border-slate-700"></div>
+        <button id="lightboxZoomBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono-tech font-medium bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">
+          Zoom: Fit
+        </button>
+        <button id="lightboxCloseBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 transition">
+          Close ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable White Paper Canvas -->
+    <div class="flex-1 overflow-auto bg-white rounded-xl p-4 flex items-start justify-center border border-slate-300">
+      <img id="lightboxImg" referrerpolicy="no-referrer" alt="Original Paper Figure" class="max-w-full max-h-full object-contain transition-transform duration-200" />
+    </div>
+
+    <!-- Bottom Caption & Links -->
+    <div class="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-200">
+      <p id="lightboxCaption" class="leading-relaxed max-w-4xl"></p>
+      <div id="lightboxLinks" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Modular Per-Conference Data Files (file:// & HTTP compatible, populated via subagents) -->
+  <script src="data/cvpr2026.js"></script>
+  <script src="data/eccv2026.js"></script>
+  <script src="data/iccv2025.js"></script>
+  <script src="data/aaai2026.js"></script>
+  <script src="data/neurips2026.js"></script>
+  <script src="data/iclr2026.js"></script>
+
+  <script>
+    (function () {
+      // =======================================================================
+      // 1. CANONICAL CV FIELDS & CONFERENCE REGISTRY
+      // =======================================================================
+      const FIELDS = {
+        '3d4d':     { num: '01', short: '3D & 4D Recon',      label: '3D & 4D Reconstruction',                    color: 'var(--accent-blue)',    bg: 'var(--accent-blue-bg)',    border: 'var(--accent-blue-border)' },
+        '3dgen':    { num: '02', short: '3D Generation',      label: '3D Generation & Representations',           color: 'var(--accent-emerald)', bg: 'var(--accent-emerald-bg)', border: 'var(--accent-emerald-border)' },
+        'genvid':   { num: '03', short: 'Generative & Video', label: 'Generative Models, Editing & Video',        color: 'var(--accent-purple)',  bg: 'var(--accent-purple-bg)',  border: 'var(--accent-purple-border)' },
+        'vlm':      { num: '04', short: 'VLMs & Multimodal',  label: 'VLMs & Multimodal Reasoning',               color: 'var(--accent-amber)',   bg: 'var(--accent-amber-bg)',   border: 'var(--accent-amber-border)' },
+        'embodied': { num: '05', short: 'Embodied & Driving', label: 'Embodied AI, Agents & Driving',             color: 'var(--accent-rose)',    bg: 'var(--accent-rose-bg)',    border: 'var(--accent-rose-border)' },
+        'classic':  { num: '06', short: 'Classic CV',         label: 'Classic CV (Tracking, Seg & Low-Level)',    color: 'var(--text-primary)',   bg: 'var(--accent-slate-bg)',   border: 'var(--accent-slate-border)' },
+        'medical':  { num: '07', short: 'Medical & Science',  label: 'Medical, Science & Comp. Imaging',          color: 'var(--accent-emerald)', bg: 'var(--accent-emerald-bg)', border: 'var(--accent-emerald-border)' }
+      };
+
+      const CONFERENCE_ORDER = ['cvpr2026', 'eccv2026', 'iccv2025', 'aaai2026', 'neurips2026', 'iclr2026'];
+      const registry = window.CONFERENCES || {};
+      const availableConfIds = CONFERENCE_ORDER.filter(id => Boolean(registry[id]));
+      Object.keys(registry).forEach(id => {
+        if (!availableConfIds.includes(id)) availableConfIds.push(id);
+      });
+
+      let activeConfId = availableConfIds[0] || 'cvpr2026';
+      let activeField = 'all';
+
+      // Parse URL hash (? or #conf=eccv2026)
+      function parseHashConf() {
+        const m = window.location.hash.match(/conf=([a-z0-9_-]+)/i);
+        if (m && registry[m[1]]) return m[1];
+        return null;
+      }
+      const initialHashConf = parseHashConf();
+      if (initialHashConf) activeConfId = initialHashConf;
+
+      // =======================================================================
+      // 2. HELPERS: ACCENT TOKENS, LINKS, ARXIV FIGURE CANDIDATE CHAINS & SVG
+      // =======================================================================
+      function accentVar(color) {
+        const map = {
+          blue: 'var(--accent-blue)',
+          emerald: 'var(--accent-emerald)',
+          purple: 'var(--accent-purple)',
+          amber: 'var(--accent-amber)',
+          rose: 'var(--accent-rose)',
+          secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)'
+        };
+        return map[color] || 'var(--accent-blue)';
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function badgeStyle(type) {
+        if (type === 'award') return 'background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--accent-amber-border);';
+        if (type === 'hm') return 'background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid var(--accent-purple-border);';
+        if (type === 'oral') return 'background: var(--accent-emerald-bg); color: var(--accent-emerald); border: 1px solid var(--accent-emerald-border);';
+        return 'background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-main);';
+      }
+
+      function getPrimaryPaperUrl(paper) {
+        const links = paper.links || {};
+        return links.paper || links.pdf || links.html || (paper.arxivId ? `https://arxiv.org/abs/${paper.arxivId.replace(/v\d+$/, '')}` : '#');
+      }
+
+      function renderLinks(paper) {
+        const links = paper.links || {};
+        const primaryUrl = getPrimaryPaperUrl(paper);
+        const btns = [];
+        if (primaryUrl && primaryUrl !== '#') {
+          btns.push(`<a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-semibold transition border" style="background: var(--accent-blue-bg); color: var(--accent-blue); border-color: var(--accent-blue-border);">Original Paper ↗</a>`);
+        }
+        if (links.pdf && links.pdf !== primaryUrl) {
+          btns.push(`<a href="${escapeHtml(links.pdf)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--text-primary);">PDF ↗</a>`);
+        }
+        if (links.html && links.html !== primaryUrl) {
+          btns.push(`<a href="${escapeHtml(links.html)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--accent-blue);">arXiv HTML ↗</a>`);
+        }
+        if (links.project) {
+          btns.push(`<a href="${escapeHtml(links.project)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--accent-emerald);">Project Page ↗</a>`);
+        }
+        if (links.code) {
+          btns.push(`<a href="${escapeHtml(links.code)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color:var(--accent-purple);">Code ↗</a>`);
+        }
+        return btns.join('');
+      }
+
+      // Build ordered candidate URLs for a single plate ('x1.png'..'x4.png')
+      function buildPlateCandidates(arxivId, plate) {
+        if (!arxivId) return [];
+        const raw = String(arxivId).trim();
+        const baseId = raw.replace(/v\d+$/i, '');
+        const hasVer = /v\d+$/i.test(raw);
+        const urls = [];
+        const pushUnique = u => { if (u && !urls.includes(u)) urls.push(u); };
+        if (hasVer) pushUnique(`https://arxiv.org/html/${raw}/${plate}`);
+        pushUnique(`https://arxiv.org/html/${baseId}v1/${plate}`);
+        pushUnique(`https://arxiv.org/html/${baseId}v2/${plate}`);
+        pushUnique(`https://arxiv.org/html/${baseId}/${plate}`);
+        pushUnique(`https://ar5iv.labs.arxiv.org/html/${baseId}/assets/${plate}`);
+        return urls;
+      }
+
+      // Build full auto-fallback queue across plates + Hugging Face paper preview
+      function buildAutoFigureQueue(paper) {
+        const queue = [];
+        const pushItem = (url, plate, label) => {
+          if (url && !queue.some(q => q.url === url)) queue.push({ url, plate, label });
+        };
+
+        if (Array.isArray(paper.figureUrls)) {
+          paper.figureUrls.forEach((u, idx) => {
+            if (u) pushItem(u, paper.defaultFig || 'x1.png', `Direct Fig ${idx + 1}`);
+          });
+        }
+
+        if (paper.arxivId) {
+          const order = (paper.fallbackOrder && paper.fallbackOrder.length)
+            ? paper.fallbackOrder
+            : [paper.defaultFig || 'x1.png', 'x1.png', 'x2.png', 'x3.png', 'x4.png'];
+          const uniquePlates = [...new Set(order)];
+          uniquePlates.forEach(plate => {
+            buildPlateCandidates(paper.arxivId, plate).forEach(url => {
+              pushItem(url, plate, `Plate ${plate.replace('.png', '')}`);
+            });
+          });
+          const baseId = String(paper.arxivId).trim().replace(/v\d+$/i, '');
+          pushItem(
+            `https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/${baseId}.png`,
+            'preview',
+            'Paper Teaser Preview'
+          );
+        }
+        return queue;
+      }
+
+      // Auto-generate interactive SVG concept diagram from declarative stages
+      function buildConceptDiagramSVG(stages) {
+        if (!Array.isArray(stages) || !stages.length) {
+          return '<div class="text-xs py-6 text-center" style="color:var(--text-muted);">No schematic data available.</div>';
+        }
+        const n = Math.min(stages.length, 5);
+        const W = 860;
+        const H = 210;
+        const padX = 16;
+        const gap = n >= 5 ? 24 : 32;
+        const boxW = Math.floor((W - padX * 2 - gap * (n - 1)) / n);
+        const boxH = 148;
+        const boxY = 30;
+        const validBoxes = ['slate', 'blue', 'purple', 'amber', 'emerald', 'rose'];
+
+        const trunc = (s, max) => {
+          const str = String(s || '');
+          return str.length > max ? str.slice(0, max - 1) + '…' : str;
+        };
+
+        let body = '';
+        for (let i = 0; i < n; i++) {
+          const st = stages[i];
+          const x = padX + i * (boxW + gap);
+          const cx = x + boxW / 2;
+          const boxClass = validBoxes.includes(st.color) ? `box-${st.color}` : 'box-blue';
+          const titleChars = n >= 5 ? 18 : 22;
+          const monoChars = n >= 5 ? 20 : 25;
+          const subChars = n >= 5 ? 22 : 27;
+
+          body += `
+            <g class="svg-node" data-title="${escapeHtml(st.title)}" data-desc="${escapeHtml(st.desc || st.sub || st.mono || '')}">
+              <rect x="${x}" y="${boxY}" width="${boxW}" height="${boxH}" rx="10" class="${boxClass}"/>
+              <text x="${cx}" y="${boxY + 26}" text-anchor="middle" class="svg-mono" style="opacity:0.85;">${escapeHtml(trunc(st.tag || `Stage ${i + 1}`, 18)).toUpperCase()}</text>
+              <text x="${cx}" y="${boxY + 56}" text-anchor="middle" class="svg-title">${escapeHtml(trunc(st.title, titleChars))}</text>
+              <line x1="${x + 16}" y1="${boxY + 72}" x2="${x + boxW - 16}" y2="${boxY + 72}" stroke="var(--border-strong)" stroke-opacity="0.6"/>
+              <text x="${cx}" y="${boxY + 98}" text-anchor="middle" class="svg-mono-accent">${escapeHtml(trunc(st.mono || '', monoChars))}</text>
+              <text x="${cx}" y="${boxY + 124}" text-anchor="middle" class="svg-sub">${escapeHtml(trunc(st.sub || '', subChars))}</text>
+            </g>`;
+
+          if (i < n - 1) {
+            const x1 = x + boxW;
+            const x2 = x + boxW + gap - 4;
+            const yMid = boxY + boxH / 2;
+            const isLastArrow = i === n - 2;
+            body += `<line x1="${x1}" y1="${yMid}" x2="${x2}" y2="${yMid}" class="${isLastArrow ? 'svg-arrow-emerald' : 'svg-arrow-blue'}" marker-end="url(#${isLastArrow ? 'arr-em' : 'arr-blue'})"/>`;
+          }
+        }
+
+        return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-h-[260px]">${body}</svg>`;
+      }
+
+      // =======================================================================
+      // 3. DOM REFERENCES
+      // =======================================================================
+      const totalArchiveStats = document.getElementById('totalArchiveStats');
+      const conferenceTabsEl = document.getElementById('conferenceTabs');
+      const conferenceHeroEl = document.getElementById('conferenceHero');
+      const fieldPillsEl = document.getElementById('fieldPills');
+      const streamEl = document.getElementById('compendiumStream');
+      const tocNavEl = document.getElementById('tocNav');
+      const matchCountEl = document.getElementById('matchCount');
+      const trackFilterEl = document.getElementById('trackFilter');
+      const searchInputEl = document.getElementById('searchInput');
+      const stickyReviewBtn = document.getElementById('stickyReviewBtn');
+
+      // Popover DOM
+      const reviewModal = document.getElementById('reviewPopoverModal');
+      const popoverConfBadge = document.getElementById('popoverConfBadge');
+      const popoverConfTitle = document.getElementById('popoverConfTitle');
+      const popoverConfSwitcher = document.getElementById('popoverConfSwitcher');
+      const reviewPopoverBody = document.getElementById('reviewPopoverBody');
+      const reviewPopoverCloseBtn = document.getElementById('reviewPopoverCloseBtn');
+
+      // Lightbox DOM
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const lbPlateLabel = document.getElementById('lightboxPlateLabel');
+      const lbPlates = document.getElementById('lightboxPlates');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCaption = document.getElementById('lightboxCaption');
+      const lbLinks = document.getElementById('lightboxLinks');
+      const lbZoomBtn = document.getElementById('lightboxZoomBtn');
+      const lbCloseBtn = document.getElementById('lightboxCloseBtn');
+
+      // =======================================================================
+      // 4. RENDER CONFERENCE TABS & ARCHIVE STATS
+      // =======================================================================
+      function updateArchiveStats() {
+        const totalPapers = availableConfIds.reduce((acc, id) => acc + ((registry[id].papers || []).length), 0);
+        totalArchiveStats.textContent = `${availableConfIds.length} Top Conferences · ${totalPapers} Verified CV Breakthroughs`;
+      }
+
+      function renderConferenceTabs() {
+        conferenceTabsEl.innerHTML = availableConfIds.map(id => {
+          const c = registry[id];
+          const isActive = id === activeConfId;
+          const cnt = (c.papers || []).length;
+          return `
+            <button data-conf="${id}" class="conf-tab ${isActive ? 'active' : ''} px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2">
+              <span>${escapeHtml(c.shortTitle)}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono-tech" style="${isActive ? 'background:rgba(255,255,255,0.2);color:#fff;' : 'background:var(--bg-card);color:var(--text-muted);'}">${cnt}</span>
+            </button>`;
+        }).join('');
+
+        conferenceTabsEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => switchConference(btn.dataset.conf));
+        });
+      }
+
+      // =======================================================================
+      // 5. RENDER MAIN SUBJECT HERO BANNER
+      // =======================================================================
+      function renderHero(conf) {
+        const ms = conf.mainSubject || {};
+        const tagsHtml = (ms.tags || []).map(t =>
+          `<span class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech surface-subtle" style="color: var(--text-secondary);">${escapeHtml(t)}</span>`
+        ).join('');
+
+        const kpiMini = (conf.kpis || []).slice(0, 3).map(k => {
+          const val = k.value === 'AUTO' ? String((conf.papers || []).length) : k.value;
+          return `
+            <div class="px-3 py-1.5 rounded-lg surface-subtle flex items-baseline gap-2">
+              <span class="text-[10px] font-mono-tech uppercase tracking-wider" style="color: var(--text-muted);">${escapeHtml(k.label)}</span>
+              <span class="text-xs sm:text-sm font-bold font-mono-tech" style="color: ${k.accent === 'emerald' ? 'var(--accent-emerald)' : 'var(--text-primary)'};">${escapeHtml(val)}</span>
+            </div>`;
+        }).join('');
+
+        conferenceHeroEl.innerHTML = `
+          <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+              <div class="space-y-2.5 max-w-4xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded text-[11px] font-mono-tech font-semibold" style="background: var(--accent-blue-bg); color: var(--accent-blue);">${escapeHtml(conf.badgeText)}</span>
+                  <span class="text-xs font-mono-tech" style="color: var(--text-muted);">Main Subject of the Year</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug">${escapeHtml(ms.headline || conf.fullTitle)}</h2>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(ms.summary || '')}</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">${tagsHtml}</div>
+              </div>
+
+              <div class="flex flex-col items-stretch sm:items-end gap-3 shrink-0">
+                <button id="openReviewBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:opacity-95" style="background: var(--accent-blue);">
+                  <span>Overall Review &amp; Highlights</span>
+                  <span class="font-mono-tech text-xs opacity-90">⤢</span>
+                </button>
+                <div class="flex flex-wrap sm:justify-end gap-2">${kpiMini}</div>
+              </div>
+            </div>
+          </div>`;
+
+        const openBtn = document.getElementById('openReviewBtn');
+        if (openBtn) openBtn.addEventListener('click', () => openReviewPopover(conf.id));
+      }
+
+      // =======================================================================
+      // 6. RENDER FIELD PILLS, TOC & FIELD-GROUPED BREAKTHROUGH STREAM
+      // =======================================================================
+      function renderConferenceView(conf) {
+        activeField = 'all';
+        trackFilterEl.value = 'all';
+        searchInputEl.value = '';
+
+        renderConferenceTabs();
+        renderHero(conf);
+
+        const papers = conf.papers || [];
+        const grouped = {};
+        Object.keys(FIELDS).forEach(k => { grouped[k] = []; });
+        papers.forEach(p => {
+          const fk = FIELDS[p.field] ? p.field : 'classic';
+          grouped[fk].push(p);
+        });
+
+        // Render Field Filter Pills
+        const pills = [`<button class="pill-btn active px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="all">All (${papers.length})</button>`];
+        Object.keys(FIELDS).forEach(fKey => {
+          const cnt = grouped[fKey].length;
+          if (!cnt) return;
+          pills.push(`<button class="pill-btn px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" data-field="${fKey}">${FIELDS[fKey].short} (${cnt})</button>`);
+        });
+        fieldPillsEl.innerHTML = pills.join('');
+        fieldPillsEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            fieldPillsEl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeField = btn.dataset.field;
+            applyFilters();
+          });
+        });
+
+        // Render Field-Grouped Paper Cards Stream
+        streamEl.innerHTML = '';
+        Object.keys(FIELDS).forEach(fKey => {
+          const list = grouped[fKey];
+          if (!list.length) return;
+          const fMeta = FIELDS[fKey];
+          const fieldSummary = (conf.fieldSummaries && conf.fieldSummaries[fKey]) || '';
+
+          const groupSection = document.createElement('section');
+          groupSection.className = 'field-group space-y-5';
+          groupSection.dataset.fieldGroup = fKey;
+          groupSection.id = `field-${fKey}`;
+
+          groupSection.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-2.5 border-b" style="border-color: var(--border-main);">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono-tech font-bold" style="background:${fMeta.bg}; color:${fMeta.color};">${fMeta.num}</span>
+                  <h3 class="text-base sm:text-lg font-bold tracking-tight">${fMeta.label}</h3>
+                  <span class="text-xs font-mono-tech px-2 py-0.5 rounded-full surface-subtle" style="color: var(--text-muted);">${list.length} ${list.length === 1 ? 'paper' : 'papers'}</span>
+                </div>
+                ${fieldSummary ? `<p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(fieldSummary)}</p>` : ''}
+              </div>
+            </div>
+            <div class="field-cards space-y-6"></div>
+          `;
+
+          const cardsWrap = groupSection.querySelector('.field-cards');
+          list.forEach(p => {
+            const hasVisualSource = Boolean(p.arxivId || (Array.isArray(p.figureUrls) && p.figureUrls.length));
+            const idTag = p.arxivId ? `arXiv:${p.arxivId}` : 'Official Proceedings';
+            const primaryUrl = getPrimaryPaperUrl(p);
+            const schematicHtml = p.schematicSvg ? p.schematicSvg : buildConceptDiagramSVG(p.conceptDiagram);
+
+            const article = document.createElement('article');
+            article.id = `paper-${p.id}`;
+            article.className = 'paper-card surface-card rounded-xl overflow-hidden shadow-sm transition-colors';
+            article.dataset.field = fKey;
+            article.dataset.track = (p.track || []).join(',');
+            article.dataset.paperKey = p.key;
+
+            article.innerHTML = `
+              <!-- Card Header -->
+              <div class="p-5 sm:p-6 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wide" style="background:${fMeta.bg}; color:${fMeta.color};">${fMeta.short}</span>
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold" style="${badgeStyle(p.badgeType)}">${escapeHtml(p.badge || 'Main Track')}</span>
+                    <span class="text-xs font-mono-tech" style="color:var(--text-muted);">${escapeHtml(idTag)}</span>
+                  </div>
+                  <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition border shrink-0" style="background: var(--accent-blue-bg); color: var(--accent-blue); border-color: var(--accent-blue-border);">
+                    <span>Original Paper ↗</span>
+                  </a>
+                </div>
+                <h4 class="text-lg sm:text-xl font-bold tracking-tight">${p.id}. ${escapeHtml(p.shortName)} — <span class="font-semibold">${escapeHtml(p.title)}</span></h4>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:var(--text-muted);">${escapeHtml(p.authors)}</p>
+
+                <!-- Paradigm Contrast: Previous Methods vs. What This Research Achieved -->
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  <div class="px-4 py-3.5 rounded-xl surface-subtle border-l-4" style="border-left-color: var(--accent-rose);">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                      <span class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider" style="color: var(--accent-rose);">Previous Paradigm &amp; Bottleneck</span>
+                      ${p.priorParadigm && p.priorParadigm.tag ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono-tech font-semibold" style="background: var(--accent-rose-bg); color: var(--accent-rose); border: 1px solid var(--accent-rose-border);">${escapeHtml(p.priorParadigm.tag)}</span>` : ''}
+                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${escapeHtml((p.priorParadigm && p.priorParadigm.limitations) || '')}</p>
+                  </div>
+
+                  <div class="px-4 py-3.5 rounded-xl surface-subtle border-l-4" style="border-left-color: var(--accent-emerald);">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                      <span class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider" style="color: var(--accent-emerald);">What This Research Achieved</span>
+                      ${p.achievedBreakthrough && p.achievedBreakthrough.tag ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono-tech font-semibold" style="background: var(--accent-emerald-bg); color: var(--accent-emerald); border: 1px solid var(--accent-emerald-border);">${escapeHtml(p.achievedBreakthrough.tag)}</span>` : ''}
+                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">${escapeHtml((p.achievedBreakthrough && p.achievedBreakthrough.mechanism) || p.simpleConcept || p.breakthrough)}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dual-Mode Figure & Concept Schematic Viewer -->
+              <div class="figure-canvas px-4 sm:px-6 py-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-1.5">
+                    ${hasVisualSource ? `<button class="mode-tab pill-btn active px-3 py-1 rounded-lg text-xs font-semibold" data-tab="original">Original Paper Figure</button>` : ''}
+                    <button class="mode-tab pill-btn ${hasVisualSource ? '' : 'active'} px-3 py-1 rounded-lg text-xs font-semibold" data-tab="schematic">Concept Schematic</button>
+                  </div>
+
+                  ${p.arxivId ? `
+                  <div class="plate-bar flex items-center gap-1.5">
+                    <span class="plate-status text-[11px] font-mono-tech mr-1" style="color:var(--text-muted);">Plate:</span>
+                    ${['x1.png','x2.png','x3.png','x4.png'].map(plate => `
+                      <button class="plate-btn pill-btn ${plate === (p.defaultFig || 'x1.png') ? 'active' : ''} px-2 py-0.5 rounded text-[11px] font-mono-tech" data-plate="${plate}">${plate.replace('.png','')}</button>
+                    `).join('')}
+                  </div>` : `
+                  <span class="text-[11px] font-mono-tech" style="color:var(--text-muted);">Interactive Concept Schematic · Original Link Below</span>`}
+                </div>
+
+                <div class="fallback-notice hidden mb-3 px-3 py-2 rounded-lg text-xs" style="background:var(--accent-amber-bg); color:var(--accent-amber); border:1px solid var(--accent-amber-border);">
+                  Direct paper figure plate unavailable — showing interactive concept schematic; open the original paper link below to inspect all figures.
+                </div>
+
+                ${hasVisualSource ? `
+                <div class="pane-original">
+                  <div class="paper-frame relative group flex items-center justify-center min-h-[200px]">
+                    <img
+                      class="orig-fig-img max-w-full max-h-[440px] object-contain cursor-zoom-in transition-opacity duration-200"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      alt="${escapeHtml(p.shortName)} Original Paper Figure"
+                    />
+                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">
+                      Click to Zoom Lightbox ⤢
+                    </span>
+                  </div>
+                </div>` : ''}
+
+                <div class="pane-schematic ${hasVisualSource ? 'hidden' : ''}">
+                  ${schematicHtml}
+                  <div class="mt-3 px-3.5 py-2.5 rounded-lg surface-subtle text-xs flex items-start gap-2">
+                    <span class="font-mono-tech font-semibold shrink-0" style="color:var(--accent-blue);">[INSPECT]</span>
+                    <span class="readout-text" style="color:var(--text-secondary);">Hover or click any module in the schematic above to inspect its role.</span>
+                  </div>
+                </div>
+
+                <!-- Caption & Verified Paper Links -->
+                <div class="mt-3.5 pt-3 border-t flex flex-col gap-2.5" style="border-color:var(--border-main);">
+                  <p class="text-xs leading-relaxed" style="color:var(--text-secondary);">
+                    <strong style="color:var(--text-primary);">Figure Note:</strong> ${escapeHtml(p.caption)}
+                  </p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${renderLinks(p)}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Comparative Gains vs. Previous Methods -->
+              <div class="p-5 sm:p-6">
+                <div class="p-4 rounded-xl surface-subtle border-l-4" style="border-left-color: var(--accent-blue);">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <div class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider" style="color: var(--accent-blue);">Achieved vs. Previous Methods — Key Gains &amp; Metrics</div>
+                  </div>
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">${escapeHtml((p.achievedBreakthrough && p.achievedBreakthrough.comparedGains) || p.metrics)}</p>
+                </div>
+              </div>
+            `;
+
+            cardsWrap.appendChild(article);
+            wireCardInteractions(article, p);
+          });
+
+          streamEl.appendChild(groupSection);
+        });
+
+        // Build Desktop TOC
+        tocNavEl.innerHTML = `
+          <div class="pb-2.5 mb-2 border-b" style="border-color: var(--border-main);">
+            <button id="tocOpenReviewBtn" class="w-full text-left font-semibold text-xs hover:underline flex items-center justify-between" style="color: var(--accent-blue);">
+              <span>00. Overall Review &amp; Highlights</span>
+              <span>⤢</span>
+            </button>
+          </div>
+        `;
+        const tocRevBtn = document.getElementById('tocOpenReviewBtn');
+        if (tocRevBtn) tocRevBtn.addEventListener('click', () => openReviewPopover(conf.id));
+
+        Object.keys(FIELDS).forEach(fKey => {
+          if (!grouped[fKey].length) return;
+          const sec = document.createElement('div');
+          sec.innerHTML = `<a href="#field-${fKey}" class="block font-semibold text-[11px] mb-1 hover:underline" style="color:var(--text-primary);">${FIELDS[fKey].num}. ${FIELDS[fKey].short}</a>`;
+          const ul = document.createElement('ul');
+          ul.className = 'space-y-1 pl-2 border-l';
+          ul.style.borderColor = 'var(--border-main)';
+          grouped[fKey].forEach(p => {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="#paper-${p.id}" class="block py-0.5 hover:underline truncate" style="color:var(--text-secondary);" title="${escapeHtml(p.title)}">${p.id}. ${escapeHtml(p.shortName)}</a>`;
+            ul.appendChild(li);
+          });
+          sec.appendChild(ul);
+          tocNavEl.appendChild(sec);
+        });
+
+        matchCountEl.textContent = `Showing ${papers.length} / ${papers.length}`;
+      }
+
+      // =======================================================================
+      // 7. PER-CARD INTERACTIONS, RESILIENT FIGURE LOADER & SVG INSPECTOR
+      // =======================================================================
+      function wireCardInteractions(article, paper) {
+        const tabBtns = article.querySelectorAll('.mode-tab');
+        const paneOrig = article.querySelector('.pane-original');
+        const paneSchem = article.querySelector('.pane-schematic');
+        const plateBar = article.querySelector('.plate-bar');
+        const plateStatus = article.querySelector('.plate-status');
+        const plateBtns = article.querySelectorAll('.plate-btn');
+        const img = article.querySelector('.orig-fig-img');
+        const fallbackNotice = article.querySelector('.fallback-notice');
+
+        function setTab(mode) {
+          tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === mode));
+          if (paneOrig) paneOrig.classList.toggle('hidden', mode !== 'original');
+          if (paneSchem) paneSchem.classList.toggle('hidden', mode !== 'schematic');
+          if (plateBar) plateBar.classList.toggle('hidden', mode !== 'original');
+        }
+
+        tabBtns.forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+
+        if (img) {
+          let activeQueue = buildAutoFigureQueue(paper);
+          let queueIdx = 0;
+          let currentPlate = paper.defaultFig || 'x1.png';
+          let currentUrl = activeQueue[0] ? activeQueue[0].url : '';
+
+          function syncPlateUI(item) {
+            currentPlate = item.plate;
+            currentUrl = item.url;
+            plateBtns.forEach(b => b.classList.toggle('active', b.dataset.plate === item.plate));
+            if (plateStatus) {
+              plateStatus.textContent = item.plate === 'preview' ? 'Preview:' : 'Plate:';
+            }
+          }
+
+          function loadFromQueue(idx) {
+            if (idx >= activeQueue.length) {
+              if (fallbackNotice) fallbackNotice.classList.remove('hidden');
+              setTab('schematic');
+              return;
+            }
+            queueIdx = idx;
+            const item = activeQueue[idx];
+            syncPlateUI(item);
+            img.src = item.url;
+          }
+
+          img.addEventListener('error', () => {
+            loadFromQueue(queueIdx + 1);
+          });
+
+          if (activeQueue.length) {
+            loadFromQueue(0);
+          } else {
+            setTab('schematic');
+          }
+
+          plateBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              const targetPlate = btn.dataset.plate;
+              if (fallbackNotice) fallbackNotice.classList.add('hidden');
+              setTab('original');
+              activeQueue = buildPlateCandidates(paper.arxivId, targetPlate).map(u => ({
+                url: u,
+                plate: targetPlate,
+                label: `Plate ${targetPlate.replace('.png', '')}`
+              }));
+              loadFromQueue(0);
+            });
+          });
+
+          img.addEventListener('click', () => openLightbox(paper, currentPlate, currentUrl));
+        }
+
+        // Interactive SVG Node Inspector
+        const nodes = article.querySelectorAll('.svg-node');
+        const readout = article.querySelector('.readout-text');
+        if (readout) {
+          nodes.forEach(node => {
+            const inspect = () => {
+              nodes.forEach(n => n.classList.remove('active-node'));
+              node.classList.add('active-node');
+              readout.innerHTML = `<strong style="color:var(--text-primary);">${escapeHtml(node.dataset.title)}:</strong> ${escapeHtml(node.dataset.desc)}`;
+            };
+            node.addEventListener('mouseenter', inspect);
+            node.addEventListener('click', inspect);
+          });
+        }
+
+        // Preserve D4RT 4-Mode Interactive Query Selector (CVPR 2026)
+        if (paper.key === 'd4rt') {
+          const modes = {
+            tracks: { eq: 'Fix (u,v,t_src), sweep t_tgt = t_cam ∈ {1..T}', sub: 'Independent parallel batching', outT: '3D Point Tracks', outE: 'Trajectories over T', info: 'Mode (a) 3D Point Tracks: Fixes (u, v, t_src) and sweeps t_tgt = t_cam across all frames.' },
+            depth:  { eq: 'Set t_src = t_tgt = t_cam, extract Z = pz', sub: 'Dense per-frame metric depth', outT: 'Depth Map', outE: 'Z = pz(u, v)', info: 'Mode (b) Depth Map: Queries all pixels with t_src = t_tgt = t_cam and retains Z-depth pz.' },
+            cloud:  { eq: 'Query all pixels in shared reference t_cam', sub: 'Unified global 3D coordinate frame', outT: 'Global Cloud', outE: 'Shared frame t_cam', info: 'Mode (c) Global Point Cloud: Expresses all scene points in a single reference camera frame t_cam.' },
+            pose:   { eq: 'Grid {(u_k,v_k)} in i & j → Umeyama 3×3 SVD', sub: 'Intrinsics: fx = pz(u − 0.5) / px', outT: 'Camera Pose', outE: 'R, t (SVD) + fx, fy', info: 'Mode (d) Camera Pose: Solves extrinsics via Umeyama 3×3 SVD and focal length directly from 3D queries.' }
+          };
+          const d4rtBtns = article.querySelectorAll('.d4rt-modes button');
+          d4rtBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              d4rtBtns.forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              const m = modes[btn.dataset.mode];
+              const eqEl = article.querySelector('#d4rtEq');
+              const subEl = article.querySelector('#d4rtSub');
+              const outTEl = article.querySelector('#d4rtOutTitle');
+              const outEEl = article.querySelector('#d4rtOutEq');
+              if (eqEl) eqEl.textContent = m.eq;
+              if (subEl) subEl.textContent = m.sub;
+              if (outTEl) outTEl.textContent = m.outT;
+              if (outEEl) outEEl.textContent = m.outE;
+              if (readout) readout.textContent = m.info;
+            });
+          });
+        }
+      }
+
+      // =======================================================================
+      // 8. FULL-SCREEN CONFERENCE REVIEW & HIGHLIGHTS POPOVER
+      // =======================================================================
+      function renderReviewPopover(confId) {
+        const conf = registry[confId];
+        if (!conf) return;
+
+        popoverConfBadge.textContent = conf.badgeText;
+        popoverConfTitle.textContent = `${conf.shortTitle} — Overall Review, Trends & Highlights`;
+
+        // In-popover quick conference switcher
+        popoverConfSwitcher.innerHTML = availableConfIds.map(id => {
+          const c = registry[id];
+          const isCurr = id === confId;
+          return `<button data-pop-conf="${id}" class="pill-btn ${isCurr ? 'active' : ''} px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap">${escapeHtml(c.shortTitle)}</button>`;
+        }).join('');
+        popoverConfSwitcher.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.popConf;
+            if (targetId !== activeConfId) switchConference(targetId);
+            renderReviewPopover(targetId);
+            reviewModal.scrollTop = 0;
+          });
+        });
+
+        const papers = conf.papers || [];
+        const kpiHtml = (conf.kpis || []).map(k => {
+          const val = k.value === 'AUTO' ? String(papers.length) : k.value;
+          const valColor = k.accent === 'blue' ? 'var(--accent-blue)' : 'var(--text-primary)';
+          const subColor = k.accent === 'emerald' ? 'var(--accent-emerald)' : 'var(--text-secondary)';
+          return `
+            <div class="surface-card rounded-xl p-4">
+              <div class="text-[11px] font-mono-tech uppercase tracking-wider" style="color: var(--text-muted);">${escapeHtml(k.label)}</div>
+              <div class="text-xl sm:text-2xl font-bold font-mono-tech mt-1" style="color: ${valColor};">${escapeHtml(val)}</div>
+              <div class="text-xs mt-1" style="color: ${subColor};">${escapeHtml(k.sub || '')}</div>
+            </div>`;
+        }).join('');
+
+        const rev = conf.overallReview || {};
+        const paragraphsHtml = (rev.paragraphs || []).map(p =>
+          `<p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${p}</p>`
+        ).join('');
+
+        const trendBarsHtml = (rev.trendBars || []).map(b => {
+          const col = accentVar(b.color);
+          return `
+            <div>
+              <div class="flex justify-between gap-2 mb-1">
+                <span class="font-medium">${escapeHtml(b.label)}</span>
+                <span class="font-mono-tech font-semibold shrink-0" style="color: ${col};">${escapeHtml(b.deltaText)}</span>
+              </div>
+              <div class="space-y-1">
+                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: ${Number(b.prevWidth) || 0}%; background: var(--border-strong);"></div></div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="h-full rounded-full" style="width: ${Number(b.currWidth) || 0}%; background: ${col};"></div></div>
+              </div>
+            </div>`;
+        }).join('');
+
+        const highlightsHtml = (conf.highlights || []).map(h => {
+          const matchedPaper = papers.find(p => p.key === h.paperKey);
+          const paperLink = matchedPaper ? getPrimaryPaperUrl(matchedPaper) : '';
+          return `
+            <div class="surface-card rounded-xl p-4 flex flex-col justify-between gap-3">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold mb-2" style="background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--accent-amber-border);">${escapeHtml(h.award)}</span>
+                <h4 class="text-sm font-bold leading-snug">${escapeHtml(h.title)}</h4>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(h.oneLiner)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t" style="border-color: var(--border-main);">
+                ${matchedPaper ? `<button data-jump-paper="${matchedPaper.id}" class="jump-paper-btn px-2.5 py-1 rounded-md text-xs font-semibold transition" style="background: var(--accent-blue); color: #fff;">View Figure &amp; Card →</button>` : ''}
+                ${paperLink ? `<a href="${escapeHtml(paperLink)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium surface-subtle hover:border-blue-500 transition" style="color: var(--accent-blue);">Original Paper ↗</a>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+
+        const takeawaysHtml = (conf.takeaways || []).map(t => `
+          <div class="surface-card rounded-xl p-4">
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="font-mono-tech text-xs font-bold" style="color: ${accentVar(t.color)};">${escapeHtml(t.num)}</span>
+              <h4 class="text-xs sm:text-sm font-bold">${escapeHtml(t.title)}</h4>
+            </div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(t.desc)}</p>
+          </div>
+        `).join('');
+
+        reviewPopoverBody.innerHTML = `
+          <!-- Main Subject Callout -->
+          <div class="surface-card rounded-2xl p-5 sm:p-6 border-l-4" style="border-left-color: var(--accent-blue);">
+            <div class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-blue);">Main Subject of the Year</div>
+            <h3 class="text-lg sm:text-2xl font-bold tracking-tight">${escapeHtml((conf.mainSubject && conf.mainSubject.headline) || conf.fullTitle)}</h3>
+            <p class="text-xs sm:text-sm mt-2 leading-relaxed max-w-4xl" style="color: var(--text-secondary);">${escapeHtml((conf.mainSubject && conf.mainSubject.summary) || '')}</p>
+          </div>
+
+          <!-- 1. KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${kpiHtml}</div>
+
+          <!-- 2. Overall Review & Trend Shift -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 surface-card rounded-xl p-5 sm:p-6 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-mono-tech font-semibold uppercase tracking-wider px-2 py-0.5 rounded" style="background: var(--accent-blue-bg); color: var(--accent-blue);">00 · Overall Review</span>
+                <h3 class="text-base sm:text-lg font-bold tracking-tight">${escapeHtml(rev.title || 'Conference Overview')}</h3>
+              </div>
+              <div class="space-y-3">${paragraphsHtml}</div>
+            </div>
+
+            <div class="lg:col-span-5 surface-card rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="text-sm sm:text-base font-bold tracking-tight">${escapeHtml(rev.trendTitle || 'Topic Shift')}</h3>
+                  <span class="text-[11px] font-mono-tech" style="color: var(--text-muted);">${escapeHtml(rev.trendUnit || '')}</span>
+                </div>
+                <div class="space-y-3.5 text-xs">${trendBarsHtml}</div>
+              </div>
+              <p class="text-[11px] mt-3 pt-2.5 border-t leading-relaxed" style="color: var(--text-muted); border-color: var(--border-main);">
+                ${escapeHtml(rev.trendFootnote || '')}
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Flagship Highlights & Award Winners -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm sm:text-base font-bold tracking-tight">Conference Highlights &amp; Flagship Breakthroughs</h3>
+              <span class="text-xs font-mono-tech" style="color: var(--text-muted);">Click any highlight to jump to its figure</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">${highlightsHtml}</div>
+          </div>
+
+          <!-- 4. Take-Home Technical Principles -->
+          <div>
+            <h3 class="text-sm sm:text-base font-bold tracking-tight mb-3">Take-Home Messages — Four Technical Principles</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${takeawaysHtml}</div>
+          </div>
+        `;
+
+        // Wire "View Figure & Card" buttons
+        reviewPopoverBody.querySelectorAll('.jump-paper-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const paperId = btn.dataset.jumpPaper;
+            closeReviewPopover();
+            // Reset filters if card is hidden
+            activeField = 'all';
+            trackFilterEl.value = 'all';
+            searchInputEl.value = '';
+            fieldPillsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.field === 'all'));
+            applyFilters();
+
+            const targetEl = document.getElementById(`paper-${paperId}`);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              targetEl.classList.remove('card-highlight-pulse');
+              void targetEl.offsetWidth;
+              targetEl.classList.add('card-highlight-pulse');
+            }
+          });
+        });
+      }
+
+      function openReviewPopover(confId) {
+        renderReviewPopover(confId || activeConfId);
+        reviewModal.classList.remove('hidden');
+        reviewModal.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeReviewPopover() {
+        reviewModal.classList.add('hidden');
+        if (lightboxModal.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      stickyReviewBtn.addEventListener('click', () => openReviewPopover(activeConfId));
+      reviewPopoverCloseBtn.addEventListener('click', closeReviewPopover);
+
+      // =======================================================================
+      // 9. FULL-SCREEN FIGURE ZOOM LIGHTBOX
+      // =======================================================================
+      let isZoomed = false;
+      function setZoom(zoomed) {
+        isZoomed = zoomed;
+        lbImg.classList.toggle('zoomed', isZoomed);
+        lbZoomBtn.textContent = isZoomed ? 'Zoom: 1.75×' : 'Zoom: Fit';
+      }
+
+      function openLightbox(paper, plate, activeUrl) {
+        lbTitle.textContent = `${paper.id}. ${paper.shortName} — ${paper.title}`;
+        lbCaption.textContent = paper.caption || '';
+        lbLinks.innerHTML = renderLinks(paper);
+        setZoom(false);
+
+        let lbQueue = [];
+        let lbQueueIdx = 0;
+
+        function loadLbCandidates(urls, labelText) {
+          lbQueue = urls;
+          lbQueueIdx = 0;
+          lbPlateLabel.textContent = labelText;
+          if (lbQueue.length) lbImg.src = lbQueue[0];
+        }
+
+        lbImg.onerror = () => {
+          lbQueueIdx++;
+          if (lbQueueIdx < lbQueue.length) lbImg.src = lbQueue[lbQueueIdx];
+        };
+
+        function selectLbPlate(pFile) {
+          lbPlates.querySelectorAll('button').forEach(b => {
+            b.className = b.dataset.plate === pFile
+              ? 'px-2 py-0.5 rounded text-xs font-mono-tech bg-blue-600 text-white'
+              : 'px-2 py-0.5 rounded text-xs font-mono-tech text-slate-300 hover:bg-slate-700';
+          });
+          const cands = buildPlateCandidates(paper.arxivId, pFile);
+          loadLbCandidates(cands, `arXiv:${paper.arxivId} • Plate ${pFile}`);
+        }
+
+        if (paper.arxivId) {
+          lbPlates.classList.remove('hidden');
+          lbPlates.innerHTML = ['x1.png', 'x2.png', 'x3.png', 'x4.png'].map(pf =>
+            `<button data-plate="${pf}">${pf.replace('.png', '')}</button>`
+          ).join('');
+          lbPlates.querySelectorAll('button').forEach(b => b.addEventListener('click', () => selectLbPlate(b.dataset.plate)));
+
+          if (activeUrl) {
+            lbPlates.querySelectorAll('button').forEach(b => {
+              b.className = b.dataset.plate === plate
+                ? 'px-2 py-0.5 rounded text-xs font-mono-tech bg-blue-600 text-white'
+                : 'px-2 py-0.5 rounded text-xs font-mono-tech text-slate-300 hover:bg-slate-700';
+            });
+            loadLbCandidates([activeUrl], `arXiv:${paper.arxivId} • ${plate === 'preview' ? 'Paper Preview' : 'Plate ' + plate}`);
+          } else {
+            selectLbPlate(plate || paper.defaultFig || 'x1.png');
+          }
+        } else {
+          lbPlates.classList.add('hidden');
+          loadLbCandidates(activeUrl ? [activeUrl] : [], paper.shortName);
+        }
+
+        lightboxModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        if (reviewModal.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      lbZoomBtn.addEventListener('click', () => setZoom(!isZoomed));
+      lbImg.addEventListener('click', () => setZoom(!isZoomed));
+      lbCloseBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeLightbox(); });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (!lightboxModal.classList.contains('hidden')) {
+            closeLightbox();
+          } else if (!reviewModal.classList.contains('hidden')) {
+            closeReviewPopover();
+          }
+        }
+      });
+
+      // =======================================================================
+      // 10. FILTERING, THEME TOGGLE, TOC TOGGLE & CONFERENCE SWITCHING
+      // =======================================================================
+      function applyFilters() {
+        const track = trackFilterEl.value;
+        const q = searchInputEl.value.trim().toLowerCase();
+        const cards = streamEl.querySelectorAll('.paper-card');
+        let visible = 0;
+
+        cards.forEach(card => {
+          const fOk = activeField === 'all' || card.dataset.field === activeField;
+          const tOk = track === 'all' || card.dataset.track.split(',').includes(track);
+          const qOk = !q || card.textContent.toLowerCase().includes(q);
+          const show = fOk && tOk && qOk;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        // Hide field section headers that have 0 visible cards
+        streamEl.querySelectorAll('.field-group').forEach(grp => {
+          const anyVisible = grp.querySelector('.paper-card:not(.hidden)') !== null;
+          grp.classList.toggle('hidden', !anyVisible);
+        });
+
+        matchCountEl.textContent = `Showing ${visible} / ${cards.length}`;
+      }
+
+      trackFilterEl.addEventListener('change', applyFilters);
+      searchInputEl.addEventListener('input', applyFilters);
+
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+        themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+      });
+
+      const tocToggleBtn = document.getElementById('tocToggleBtn');
+      const tocSidebar = document.getElementById('tocSidebar');
+      tocToggleBtn.addEventListener('click', () => {
+        tocSidebar.classList.toggle('lg:block');
+        tocSidebar.classList.toggle('hidden');
+      });
+
+      function switchConference(confId) {
+        if (!registry[confId]) return;
+        activeConfId = confId;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', `#conf=${confId}`);
+        }
+        renderConferenceView(registry[confId]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      window.addEventListener('hashchange', () => {
+        const h = parseHashConf();
+        if (h && h !== activeConfId) switchConference(h);
+      });
+
+      // Boot
+      updateArchiveStats();
+      if (registry[activeConfId]) {
+        renderConferenceView(registry[activeConfId]);
+      } else {
+        streamEl.innerHTML = '<div class="surface-card rounded-xl p-8 text-center text-sm" style="color:var(--text-muted);">No conference data modules loaded.</div>';
+      }
+    })();
+  </script>
+</body>
+</html>
